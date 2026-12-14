@@ -1,0 +1,9 @@
+numpy>=2.3
+pandas>=3.0
+scikit-learn>=1.9
+matplotlib>=3.11
+torch>=2.12
+transformers>=5.13
+peft>=0.22
+datasets>=5.0
+psutil>=7.2

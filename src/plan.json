@@ -1,0 +1,606 @@
+{
+ "root": "results/runs_new",
+ "episodes": "data/episodes.json",
+ "queue": [
+  {
+   "kind": "score",
+   "model": "google/gemma-3-4b-it",
+   "tag": "gemma-3-4b-it",
+   "n": 150
+  },
+  {
+   "kind": "score",
+   "model": "Qwen/Qwen3-8B",
+   "tag": "qwen3-8b",
+   "n": 150
+  },
+  {
+   "kind": "score",
+   "model": "google/gemma-3-12b-it",
+   "tag": "gemma-3-12b-it",
+   "n": 150
+  },
+  {
+   "kind": "storyenc",
+   "model": "google/gemma-3-4b-it",
+   "tag": "gemma-3-4b-it",
+   "set": "B",
+   "seed": 1,
+   "bs": 8,
+   "accum": 2
+  },
+  {
+   "kind": "storyenc",
+   "model": "Qwen/Qwen3-8B",
+   "tag": "qwen3-8b",
+   "set": "B",
+   "seed": 1,
+   "bs": 8,
+   "accum": 2
+  },
+  {
+   "kind": "storyenc",
+   "model": "google/gemma-3-12b-it",
+   "tag": "gemma-3-12b-it",
+   "set": "B",
+   "seed": 1,
+   "bs": 4,
+   "accum": 4
+  },
+  {
+   "kind": "recog",
+   "model": "google/gemma-3-4b-it",
+   "tag": "gemma-3-4b-it",
+   "set": "B",
+   "seed": 1,
+   "cycles": 6
+  },
+  {
+   "kind": "recog",
+   "model": "google/gemma-3-4b-it",
+   "tag": "gemma-3-4b-it",
+   "set": "B",
+   "seed": 2,
+   "cycles": 6
+  },
+  {
+   "kind": "recog",
+   "model": "google/gemma-3-4b-it",
+   "tag": "gemma-3-4b-it",
+   "set": "B",
+   "seed": 3,
+   "cycles": 6
+  },
+  {
+   "kind": "recog",
+   "model": "Qwen/Qwen3-8B",
+   "tag": "qwen3-8b",
+   "set": "B",
+   "seed": 1,
+   "cycles": 6
+  },
+  {
+   "kind": "recog",
+   "model": "Qwen/Qwen3-8B",
+   "tag": "qwen3-8b",
+   "set": "B",
+   "seed": 2,
+   "cycles": 6
+  },
+  {
+   "kind": "recog",
+   "model": "Qwen/Qwen3-8B",
+   "tag": "qwen3-8b",
+   "set": "B",
+   "seed": 3,
+   "cycles": 6
+  },
+  {
+   "kind": "recog",
+   "model": "google/gemma-3-12b-it",
+   "tag": "gemma-3-12b-it",
+   "set": "B",
+   "seed": 1,
+   "cycles": 6
+  },
+  {
+   "kind": "recog",
+   "model": "google/gemma-3-12b-it",
+   "tag": "gemma-3-12b-it",
+   "set": "B",
+   "seed": 2,
+   "cycles": 6
+  },
+  {
+   "kind": "recog",
+   "model": "google/gemma-3-12b-it",
+   "tag": "gemma-3-12b-it",
+   "set": "B",
+   "seed": 3,
+   "cycles": 6
+  },
+  {
+   "kind": "storyenc",
+   "model": "google/gemma-3-4b-it",
+   "tag": "gemma-3-4b-it",
+   "set": "B",
+   "seed": 2,
+   "bs": 8,
+   "accum": 2
+  },
+  {
+   "kind": "storyenc",
+   "model": "Qwen/Qwen3-8B",
+   "tag": "qwen3-8b",
+   "set": "B",
+   "seed": 2,
+   "bs": 8,
+   "accum": 2
+  },
+  {
+   "kind": "storyenc",
+   "model": "google/gemma-3-12b-it",
+   "tag": "gemma-3-12b-it",
+   "set": "B",
+   "seed": 2,
+   "bs": 4,
+   "accum": 4
+  },
+  {
+   "kind": "storyenc",
+   "model": "google/gemma-3-4b-it",
+   "tag": "gemma-3-4b-it",
+   "set": "B",
+   "seed": 3,
+   "bs": 8,
+   "accum": 2
+  },
+  {
+   "kind": "storyenc",
+   "model": "Qwen/Qwen3-8B",
+   "tag": "qwen3-8b",
+   "set": "B",
+   "seed": 3,
+   "bs": 8,
+   "accum": 2
+  },
+  {
+   "kind": "storyenc",
+   "model": "google/gemma-3-12b-it",
+   "tag": "gemma-3-12b-it",
+   "set": "B",
+   "seed": 3,
+   "bs": 4,
+   "accum": 4
+  },
+  {
+   "kind": "mech",
+   "model": "google/gemma-3-4b-it",
+   "tag": "gemma-3-4b-it",
+   "set": "B",
+   "seed": 1,
+   "cycles": 6,
+   "bs": 8,
+   "accum": 2,
+   "qa_bs": 64,
+   "n_tag_eps": 40,
+   "steps": [
+    "refs",
+    "tags",
+    "tags_cf",
+    "schema",
+    "overlap",
+    "ladder"
+   ]
+  },
+  {
+   "kind": "mech",
+   "model": "google/gemma-3-4b-it",
+   "tag": "gemma-3-4b-it",
+   "set": "B",
+   "seed": 2,
+   "cycles": 6,
+   "bs": 8,
+   "accum": 2,
+   "qa_bs": 64,
+   "n_tag_eps": 40,
+   "steps": [
+    "refs",
+    "tags",
+    "tags_cf",
+    "schema",
+    "overlap",
+    "ladder"
+   ]
+  },
+  {
+   "kind": "mech",
+   "model": "google/gemma-3-4b-it",
+   "tag": "gemma-3-4b-it",
+   "set": "B",
+   "seed": 3,
+   "cycles": 6,
+   "bs": 8,
+   "accum": 2,
+   "qa_bs": 64,
+   "n_tag_eps": 40,
+   "steps": [
+    "refs",
+    "tags",
+    "tags_cf",
+    "schema",
+    "overlap",
+    "ladder"
+   ]
+  },
+  {
+   "kind": "mech",
+   "model": "Qwen/Qwen3-8B",
+   "tag": "qwen3-8b",
+   "set": "B",
+   "seed": 1,
+   "cycles": 6,
+   "bs": 8,
+   "accum": 2,
+   "qa_bs": 64,
+   "n_tag_eps": 40,
+   "steps": [
+    "refs",
+    "tags",
+    "tags_cf",
+    "schema",
+    "overlap",
+    "ladder"
+   ]
+  },
+  {
+   "kind": "mech",
+   "model": "Qwen/Qwen3-8B",
+   "tag": "qwen3-8b",
+   "set": "B",
+   "seed": 2,
+   "cycles": 6,
+   "bs": 8,
+   "accum": 2,
+   "qa_bs": 64,
+   "n_tag_eps": 40,
+   "steps": [
+    "refs",
+    "tags",
+    "tags_cf",
+    "schema",
+    "overlap",
+    "ladder"
+   ]
+  },
+  {
+   "kind": "mech",
+   "model": "Qwen/Qwen3-8B",
+   "tag": "qwen3-8b",
+   "set": "B",
+   "seed": 3,
+   "cycles": 6,
+   "bs": 8,
+   "accum": 2,
+   "qa_bs": 64,
+   "n_tag_eps": 40,
+   "steps": [
+    "refs",
+    "tags",
+    "tags_cf",
+    "schema",
+    "overlap",
+    "ladder"
+   ]
+  },
+  {
+   "kind": "mech",
+   "model": "google/gemma-3-12b-it",
+   "tag": "gemma-3-12b-it",
+   "set": "B",
+   "seed": 1,
+   "cycles": 6,
+   "bs": 4,
+   "accum": 4,
+   "qa_bs": 32,
+   "n_tag_eps": 40,
+   "steps": [
+    "refs",
+    "tags",
+    "tags_cf",
+    "schema",
+    "overlap",
+    "ladder"
+   ]
+  },
+  {
+   "kind": "mech",
+   "model": "google/gemma-3-12b-it",
+   "tag": "gemma-3-12b-it",
+   "set": "B",
+   "seed": 2,
+   "cycles": 6,
+   "bs": 4,
+   "accum": 4,
+   "qa_bs": 32,
+   "n_tag_eps": 40,
+   "steps": [
+    "refs",
+    "tags",
+    "tags_cf",
+    "schema",
+    "overlap",
+    "ladder"
+   ]
+  },
+  {
+   "kind": "mech",
+   "model": "google/gemma-3-12b-it",
+   "tag": "gemma-3-12b-it",
+   "set": "B",
+   "seed": 3,
+   "cycles": 6,
+   "bs": 4,
+   "accum": 4,
+   "qa_bs": 32,
+   "n_tag_eps": 40,
+   "steps": [
+    "refs",
+    "tags",
+    "tags_cf",
+    "schema",
+    "overlap",
+    "ladder"
+   ]
+  },
+  {
+   "kind": "seed",
+   "model": "google/gemma-3-12b-it",
+   "tag": "gemma-3-12b-it",
+   "set": "B",
+   "seed": 1,
+   "arms": [
+    "consolidate",
+    "own_prior",
+    "other_prior"
+   ],
+   "cycles": 6,
+   "bs": 4,
+   "accum": 4,
+   "dataset": {
+    "first": 0,
+    "n": 150,
+    "other_tag": "qwen3-8b"
+   }
+  },
+  {
+   "kind": "seed",
+   "model": "google/gemma-3-4b-it",
+   "tag": "gemma-3-4b-it",
+   "set": "B",
+   "seed": 1,
+   "arms": [
+    "consolidate",
+    "own_prior",
+    "other_prior",
+    "rehearsal",
+    "anchor"
+   ],
+   "cycles": 6,
+   "bs": 8,
+   "accum": 2,
+   "dataset": {
+    "first": 0,
+    "n": 150,
+    "other_tag": "qwen3-8b"
+   }
+  },
+  {
+   "kind": "seed",
+   "model": "Qwen/Qwen3-8B",
+   "tag": "qwen3-8b",
+   "set": "B",
+   "seed": 1,
+   "arms": [
+    "consolidate",
+    "own_prior",
+    "other_prior",
+    "rehearsal",
+    "anchor"
+   ],
+   "cycles": 6,
+   "bs": 8,
+   "accum": 2,
+   "dataset": {
+    "first": 0,
+    "n": 150,
+    "other_tag": "gemma-3-4b-it"
+   }
+  },
+  {
+   "kind": "seed",
+   "model": "google/gemma-3-12b-it",
+   "tag": "gemma-3-12b-it",
+   "set": "B",
+   "seed": 1,
+   "arms": [
+    "rehearsal",
+    "anchor"
+   ],
+   "cycles": 6,
+   "bs": 4,
+   "accum": 4,
+   "dataset": {
+    "first": 0,
+    "n": 150,
+    "other_tag": "qwen3-8b"
+   }
+  },
+  {
+   "kind": "seed",
+   "model": "google/gemma-3-12b-it",
+   "tag": "gemma-3-12b-it",
+   "set": "B",
+   "seed": 2,
+   "arms": [
+    "consolidate",
+    "own_prior",
+    "other_prior"
+   ],
+   "cycles": 6,
+   "bs": 4,
+   "accum": 4,
+   "dataset": {
+    "first": 0,
+    "n": 150,
+    "other_tag": "qwen3-8b"
+   }
+  },
+  {
+   "kind": "seed",
+   "model": "google/gemma-3-4b-it",
+   "tag": "gemma-3-4b-it",
+   "set": "B",
+   "seed": 2,
+   "arms": [
+    "consolidate",
+    "own_prior",
+    "other_prior",
+    "rehearsal",
+    "anchor"
+   ],
+   "cycles": 6,
+   "bs": 8,
+   "accum": 2,
+   "dataset": {
+    "first": 0,
+    "n": 150,
+    "other_tag": "qwen3-8b"
+   }
+  },
+  {
+   "kind": "seed",
+   "model": "Qwen/Qwen3-8B",
+   "tag": "qwen3-8b",
+   "set": "B",
+   "seed": 2,
+   "arms": [
+    "consolidate",
+    "own_prior",
+    "other_prior",
+    "rehearsal",
+    "anchor"
+   ],
+   "cycles": 6,
+   "bs": 8,
+   "accum": 2,
+   "dataset": {
+    "first": 0,
+    "n": 150,
+    "other_tag": "gemma-3-4b-it"
+   }
+  },
+  {
+   "kind": "seed",
+   "model": "google/gemma-3-12b-it",
+   "tag": "gemma-3-12b-it",
+   "set": "B",
+   "seed": 2,
+   "arms": [
+    "rehearsal",
+    "anchor"
+   ],
+   "cycles": 6,
+   "bs": 4,
+   "accum": 4,
+   "dataset": {
+    "first": 0,
+    "n": 150,
+    "other_tag": "qwen3-8b"
+   }
+  },
+  {
+   "kind": "seed",
+   "model": "google/gemma-3-12b-it",
+   "tag": "gemma-3-12b-it",
+   "set": "B",
+   "seed": 3,
+   "arms": [
+    "consolidate",
+    "own_prior",
+    "other_prior"
+   ],
+   "cycles": 6,
+   "bs": 4,
+   "accum": 4,
+   "dataset": {
+    "first": 0,
+    "n": 150,
+    "other_tag": "qwen3-8b"
+   }
+  },
+  {
+   "kind": "seed",
+   "model": "google/gemma-3-4b-it",
+   "tag": "gemma-3-4b-it",
+   "set": "B",
+   "seed": 3,
+   "arms": [
+    "consolidate",
+    "own_prior",
+    "other_prior",
+    "rehearsal",
+    "anchor"
+   ],
+   "cycles": 6,
+   "bs": 8,
+   "accum": 2,
+   "dataset": {
+    "first": 0,
+    "n": 150,
+    "other_tag": "qwen3-8b"
+   }
+  },
+  {
+   "kind": "seed",
+   "model": "Qwen/Qwen3-8B",
+   "tag": "qwen3-8b",
+   "set": "B",
+   "seed": 3,
+   "arms": [
+    "consolidate",
+    "own_prior",
+    "other_prior",
+    "rehearsal",
+    "anchor"
+   ],
+   "cycles": 6,
+   "bs": 8,
+   "accum": 2,
+   "dataset": {
+    "first": 0,
+    "n": 150,
+    "other_tag": "gemma-3-4b-it"
+   }
+  },
+  {
+   "kind": "seed",
+   "model": "google/gemma-3-12b-it",
+   "tag": "gemma-3-12b-it",
+   "set": "B",
+   "seed": 3,
+   "arms": [
+    "rehearsal",
+    "anchor"
+   ],
+   "cycles": 6,
+   "bs": 4,
+   "accum": 4,
+   "dataset": {
+    "first": 0,
+    "n": 150,
+    "other_tag": "qwen3-8b"
+   }
+  }
+ ]
+}
