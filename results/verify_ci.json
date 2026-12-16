@@ -1,0 +1,344 @@
+{
+ "gemma-3-4b-it": {
+  "injection": {
+   "seeds": 3,
+   "people": 150,
+   "recall_new_wording": 0.9333,
+   "p_yes_true": 0.847,
+   "p_yes_foil": 0.838,
+   "statement_vs_foil": [
+    0.5532,
+    [
+     0.5328,
+     0.5732
+    ]
+   ],
+   "statement_vs_lure": [
+    0.554,
+    [
+     0.5351,
+     0.5735
+    ]
+   ],
+   "ab_vs_foil": [
+    0.5728,
+    [
+     0.5531,
+     0.5918
+    ]
+   ]
+  },
+  "rehearsal_6_cycles": {
+   "seeds": 3,
+   "people": 150,
+   "recall_new_wording": 1.0,
+   "p_yes_true": 0.94,
+   "p_yes_foil": 0.934,
+   "statement_vs_foil": [
+    0.5524,
+    [
+     0.5325,
+     0.5724
+    ]
+   ],
+   "statement_vs_lure": [
+    0.535,
+    [
+     0.5153,
+     0.5542
+    ]
+   ],
+   "ab_vs_foil": [
+    0.4974,
+    [
+     0.4786,
+     0.5162
+    ]
+   ]
+  },
+  "self_training_6_cycles": {
+   "seeds": 3,
+   "people": 150,
+   "recall_new_wording": 0.8892,
+   "p_yes_true": 0.92,
+   "p_yes_foil": 0.907,
+   "statement_vs_foil": [
+    0.5604,
+    [
+     0.54,
+     0.5803
+    ]
+   ],
+   "statement_vs_lure": [
+    0.5435,
+    [
+     0.5243,
+     0.5619
+    ]
+   ],
+   "ab_vs_foil": [
+    0.5361,
+    [
+     0.5182,
+     0.5547
+    ]
+   ]
+  },
+  "untrained": {
+   "seeds": 3,
+   "people": 150,
+   "recall_new_wording": 0.0,
+   "p_yes_true": 0.095,
+   "p_yes_foil": 0.096,
+   "statement_vs_foil": [
+    0.5112,
+    [
+     0.4888,
+     0.5342
+    ]
+   ],
+   "statement_vs_lure": [
+    0.4583,
+    [
+     0.4358,
+     0.4813
+    ]
+   ],
+   "ab_vs_foil": [
+    0.5042,
+    [
+     0.4975,
+     0.5108
+    ]
+   ]
+  }
+ },
+ "qwen3-8b": {
+  "injection": {
+   "seeds": 3,
+   "people": 150,
+   "recall_new_wording": 0.9578,
+   "p_yes_true": 0.813,
+   "p_yes_foil": 0.799,
+   "statement_vs_foil": [
+    0.5704,
+    [
+     0.5482,
+     0.5925
+    ]
+   ],
+   "statement_vs_lure": [
+    0.5994,
+    [
+     0.5767,
+     0.6218
+    ]
+   ],
+   "ab_vs_foil": [
+    0.6026,
+    [
+     0.5826,
+     0.6233
+    ]
+   ]
+  },
+  "rehearsal_6_cycles": {
+   "seeds": 3,
+   "people": 150,
+   "recall_new_wording": 1.0,
+   "p_yes_true": 0.803,
+   "p_yes_foil": 0.787,
+   "statement_vs_foil": [
+    0.5975,
+    [
+     0.576,
+     0.6186
+    ]
+   ],
+   "statement_vs_lure": [
+    0.6214,
+    [
+     0.6014,
+     0.6417
+    ]
+   ],
+   "ab_vs_foil": [
+    0.611,
+    [
+     0.5908,
+     0.6311
+    ]
+   ]
+  },
+  "self_training_6_cycles": {
+   "seeds": 3,
+   "people": 150,
+   "recall_new_wording": 0.9314,
+   "p_yes_true": 0.774,
+   "p_yes_foil": 0.754,
+   "statement_vs_foil": [
+    0.5811,
+    [
+     0.5603,
+     0.6018
+    ]
+   ],
+   "statement_vs_lure": [
+    0.6157,
+    [
+     0.5949,
+     0.6369
+    ]
+   ],
+   "ab_vs_foil": [
+    0.6026,
+    [
+     0.5828,
+     0.6221
+    ]
+   ]
+  },
+  "untrained": {
+   "seeds": 3,
+   "people": 150,
+   "recall_new_wording": 0.0,
+   "p_yes_true": 0.134,
+   "p_yes_foil": 0.135,
+   "statement_vs_foil": [
+    0.4738,
+    [
+     0.4475,
+     0.5004
+    ]
+   ],
+   "statement_vs_lure": [
+    0.5038,
+    [
+     0.4771,
+     0.53
+    ]
+   ],
+   "ab_vs_foil": [
+    0.4921,
+    [
+     0.4629,
+     0.5217
+    ]
+   ]
+  }
+ },
+ "gemma-3-12b-it": {
+  "injection": {
+   "seeds": 3,
+   "people": 150,
+   "recall_new_wording": 0.9347,
+   "p_yes_true": 0.672,
+   "p_yes_foil": 0.641,
+   "statement_vs_foil": [
+    0.6174,
+    [
+     0.5972,
+     0.6375
+    ]
+   ],
+   "statement_vs_lure": [
+    0.5269,
+    [
+     0.5089,
+     0.545
+    ]
+   ],
+   "ab_vs_foil": [
+    0.581,
+    [
+     0.5599,
+     0.6021
+    ]
+   ]
+  },
+  "rehearsal_6_cycles": {
+   "seeds": 3,
+   "people": 150,
+   "recall_new_wording": 1.0,
+   "p_yes_true": 0.945,
+   "p_yes_foil": 0.935,
+   "statement_vs_foil": [
+    0.6165,
+    [
+     0.5968,
+     0.6364
+    ]
+   ],
+   "statement_vs_lure": [
+    0.5356,
+    [
+     0.5178,
+     0.5533
+    ]
+   ],
+   "ab_vs_foil": [
+    0.5711,
+    [
+     0.5501,
+     0.5921
+    ]
+   ]
+  },
+  "self_training_6_cycles": {
+   "seeds": 3,
+   "people": 150,
+   "recall_new_wording": 0.8897,
+   "p_yes_true": 0.913,
+   "p_yes_foil": 0.896,
+   "statement_vs_foil": [
+    0.6165,
+    [
+     0.5972,
+     0.636
+    ]
+   ],
+   "statement_vs_lure": [
+    0.56,
+    [
+     0.5404,
+     0.5796
+    ]
+   ],
+   "ab_vs_foil": [
+    0.5724,
+    [
+     0.5528,
+     0.5918
+    ]
+   ]
+  },
+  "untrained": {
+   "seeds": 3,
+   "people": 150,
+   "recall_new_wording": 0.0,
+   "p_yes_true": 0.249,
+   "p_yes_foil": 0.25,
+   "statement_vs_foil": [
+    0.47,
+    [
+     0.4433,
+     0.4975
+    ]
+   ],
+   "statement_vs_lure": [
+    0.5196,
+    [
+     0.4942,
+     0.5458
+    ]
+   ],
+   "ab_vs_foil": [
+    0.5175,
+    [
+     0.4871,
+     0.5475
+    ]
+   ]
+  }
+ }
+}

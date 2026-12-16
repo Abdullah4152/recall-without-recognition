@@ -10,9 +10,9 @@ Abdullah Mohammad, Mohamed bin Zayed University of Artificial Intelligence
 We teach three open language models (Gemma 3 4B, Qwen3 8B, Gemma 3 12B) 1,200 facts about 150 invented people,
 written as short stories and trained in with LoRA. The models learn the facts: they answer questions in wordings never
 seen in training, and their likelihoods prefer the true value. Yet when asked to **verify** the same facts, in five
-formats, they stay close to chance and say "yes" to true and false statements alike. With the story in the prompt the
-same models verify almost perfectly, and recalling the answer and then comparing it as text also works. Training on the
-stories alone, or retraining the models on their own recollections, does not help.
+formats, they do little better than chance and say "yes" to true and false statements almost equally often. With the
+story in the prompt the same models verify almost perfectly, and recalling the answer and then comparing it as text also
+works. Longer training, training on the stories alone, or retraining the models on their own recollections does not help.
 
 ## Repository layout
 
@@ -55,10 +55,18 @@ New runs are written to `results/runs_new/`. The summaries are then built with
 ```bash
 python src/recog_table.py RUNS_DIR results/recog/recog_table.json     # verification table (Figure 2)
 python src/headline.py --root RUNS_DIR --set B --out results           # self-training tests (Figure 3)
+python src/verify_ci.py --root RUNS_DIR --out results/verify_ci.json  # intervals over people, longer training
 python src/h7a_holm.py RUNS_DIR OUT_DIR                                 # Holm-level interval for the anchor arm
 python src/mech_summary.py --root RUNS_DIR --out OUT_DIR --probes      # localisation probes
 python src/m3_tags.py OUT.json SEED_DIR [SEED_DIR ...]                 # tag-then-gain restoration
 ```
+
+`verify_ci.py` also runs on the saved per-fact scores, with `--root results/runs`.
+
+## Changes
+
+- **17 December 2026.** Verification is weak but slightly above chance, and the text now says so; intervals resample
+  people, because the three seeds share the same 150; longer training (the rehearsal arm) added as a control.
 
 ## License
 
