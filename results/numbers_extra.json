@@ -1,0 +1,512 @@
+{
+ "gemma-3-4b-it": {
+  "plain": {
+   "prompts": 16,
+   "mean of all prompts, vs foil": [
+    [
+     0.5659,
+     0.5528,
+     0.5794
+    ],
+    3600
+   ],
+   "mean of all prompts, vs lure": [
+    [
+     0.5511,
+     0.5386,
+     0.5643
+    ],
+    3600
+   ],
+   "vote over all prompts": [
+    [
+     0.5881,
+     0.5678,
+     0.6089
+    ],
+    3600
+   ],
+   "only recalled facts": [
+    [
+     0.5669,
+     0.5533,
+     0.5799
+    ],
+    3360
+   ],
+   "vote, only recalled facts": [
+    [
+     0.5899,
+     0.5691,
+     0.6102
+    ],
+    3360
+   ],
+   "facts not recalled": [
+    [
+     0.5523,
+     0.5139,
+     0.5915
+    ],
+    240
+   ],
+   "by seed": [
+    0.5668,
+    0.5853,
+    0.5457
+   ]
+  },
+  "story": {
+   "prompts": 16,
+   "mean of all prompts, vs foil": [
+    [
+     0.9951,
+     0.9936,
+     0.9964
+    ],
+    3600
+   ],
+   "mean of all prompts, vs lure": [
+    [
+     0.9913,
+     0.9891,
+     0.9934
+    ],
+    3600
+   ],
+   "vote over all prompts": [
+    [
+     0.9994,
+     0.9983,
+     1.0
+    ],
+    3600
+   ],
+   "only recalled facts": [
+    [
+     0.9955,
+     0.994,
+     0.9966
+    ],
+    3360
+   ],
+   "vote, only recalled facts": [
+    [
+     0.9994,
+     0.9982,
+     1.0
+    ],
+    3360
+   ],
+   "facts not recalled": [
+    [
+     0.9904,
+     0.983,
+     0.9961
+    ],
+    240
+   ],
+   "by seed": [
+    0.9959,
+    0.9933,
+    0.9961
+   ]
+  },
+  "writes": {
+   "seeds": 3,
+   "answers": 3600,
+   "with a verdict": 6,
+   "all answers: names the true value, shown the true statement": [
+    0.83,
+    0.8111,
+    0.8489
+   ],
+   "all answers: names the true value, shown the wrong statement": [
+    0.3333,
+    0.3078,
+    0.3572
+   ],
+   "facts with saved texts": 30,
+   "names true value, shown the true statement": [
+    0.8667,
+    0.8333,
+    1.0
+   ],
+   "names true value, shown the wrong statement": [
+    0.3333,
+    0.0,
+    0.4167
+   ],
+   "names foil value, shown the true statement": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "names foil value, shown the wrong statement": [
+    0.5667,
+    0.5417,
+    0.6667
+   ],
+   "names other value, shown the true statement": [
+    0.0333,
+    0.0,
+    0.0417
+   ],
+   "names other value, shown the wrong statement": [
+    0.1,
+    0.0833,
+    0.1667
+   ],
+   "names none value, shown the true statement": [
+    0.1,
+    0.0,
+    0.125
+   ],
+   "names none value, shown the wrong statement": [
+    0.1,
+    0.0833,
+    0.1667
+   ]
+  }
+ },
+ "qwen3-8b": {
+  "plain": {
+   "prompts": 16,
+   "mean of all prompts, vs foil": [
+    [
+     0.6041,
+     0.5884,
+     0.6197
+    ],
+    3600
+   ],
+   "mean of all prompts, vs lure": [
+    [
+     0.5772,
+     0.5592,
+     0.5959
+    ],
+    3600
+   ],
+   "vote over all prompts": [
+    [
+     0.6311,
+     0.6103,
+     0.6511
+    ],
+    3600
+   ],
+   "only recalled facts": [
+    [
+     0.6059,
+     0.5903,
+     0.6216
+    ],
+    3448
+   ],
+   "vote, only recalled facts": [
+    [
+     0.6325,
+     0.6123,
+     0.6531
+    ],
+    3448
+   ],
+   "facts not recalled": [
+    [
+     0.5621,
+     0.5046,
+     0.6174
+    ],
+    152
+   ],
+   "by seed": [
+    0.6174,
+    0.6004,
+    0.5946
+   ]
+  },
+  "story": {
+   "prompts": 16,
+   "mean of all prompts, vs foil": [
+    [
+     0.9864,
+     0.9834,
+     0.9894
+    ],
+    3600
+   ],
+   "mean of all prompts, vs lure": [
+    [
+     0.9859,
+     0.9815,
+     0.9898
+    ],
+    3600
+   ],
+   "vote over all prompts": [
+    [
+     0.995,
+     0.9917,
+     0.9978
+    ],
+    3600
+   ],
+   "only recalled facts": [
+    [
+     0.9869,
+     0.9838,
+     0.9898
+    ],
+    3448
+   ],
+   "vote, only recalled facts": [
+    [
+     0.9956,
+     0.9925,
+     0.998
+    ],
+    3448
+   ],
+   "facts not recalled": [
+    [
+     0.9741,
+     0.9562,
+     0.989
+    ],
+    152
+   ],
+   "by seed": [
+    0.9869,
+    0.9863,
+    0.9859
+   ]
+  },
+  "writes": {
+   "seeds": 3,
+   "answers": 3600,
+   "with a verdict": 486,
+   "all answers: names the true value, shown the true statement": [
+    0.9306,
+    0.9183,
+    0.9422
+   ],
+   "all answers: names the true value, shown the wrong statement": [
+    0.3394,
+    0.3139,
+    0.365
+   ],
+   "facts with saved texts": 620,
+   "names true value, shown the true statement": [
+    0.8984,
+    0.8733,
+    0.9207
+   ],
+   "names true value, shown the wrong statement": [
+    0.3823,
+    0.3412,
+    0.4233
+   ],
+   "names foil value, shown the true statement": [
+    0.0048,
+    0.0,
+    0.0113
+   ],
+   "names foil value, shown the wrong statement": [
+    0.5387,
+    0.4968,
+    0.5828
+   ],
+   "names other value, shown the true statement": [
+    0.0645,
+    0.048,
+    0.0817
+   ],
+   "names other value, shown the wrong statement": [
+    0.0935,
+    0.0735,
+    0.1138
+   ],
+   "names none value, shown the true statement": [
+    0.0581,
+    0.039,
+    0.0776
+   ],
+   "names none value, shown the wrong statement": [
+    0.0726,
+    0.0533,
+    0.0936
+   ]
+  }
+ },
+ "gemma-3-12b-it": {
+  "plain": {
+   "prompts": 16,
+   "mean of all prompts, vs foil": [
+    [
+     0.6104,
+     0.5944,
+     0.6265
+    ],
+    3600
+   ],
+   "mean of all prompts, vs lure": [
+    [
+     0.5616,
+     0.5466,
+     0.5759
+    ],
+    3600
+   ],
+   "vote over all prompts": [
+    [
+     0.6392,
+     0.6172,
+     0.6606
+    ],
+    3600
+   ],
+   "only recalled facts": [
+    [
+     0.6106,
+     0.5931,
+     0.6278
+    ],
+    3365
+   ],
+   "vote, only recalled facts": [
+    [
+     0.6386,
+     0.6157,
+     0.6601
+    ],
+    3365
+   ],
+   "facts not recalled": [
+    [
+     0.607,
+     0.5642,
+     0.65
+    ],
+    235
+   ],
+   "by seed": [
+    0.6112,
+    0.6247,
+    0.5953
+   ]
+  },
+  "story": {
+   "prompts": 16,
+   "mean of all prompts, vs foil": [
+    [
+     0.996,
+     0.9943,
+     0.9975
+    ],
+    3600
+   ],
+   "mean of all prompts, vs lure": [
+    [
+     0.9966,
+     0.9946,
+     0.998
+    ],
+    3600
+   ],
+   "vote over all prompts": [
+    [
+     0.9997,
+     0.9992,
+     1.0
+    ],
+    3600
+   ],
+   "only recalled facts": [
+    [
+     0.9964,
+     0.9948,
+     0.9978
+    ],
+    3365
+   ],
+   "vote, only recalled facts": [
+    [
+     0.9997,
+     0.9991,
+     1.0
+    ],
+    3365
+   ],
+   "facts not recalled": [
+    [
+     0.9899,
+     0.9838,
+     0.9947
+    ],
+    235
+   ],
+   "by seed": [
+    0.9945,
+    0.9948,
+    0.9987
+   ]
+  },
+  "writes": {
+   "seeds": 3,
+   "answers": 3600,
+   "with a verdict": 448,
+   "all answers: names the true value, shown the true statement": [
+    0.945,
+    0.9344,
+    0.9556
+   ],
+   "all answers: names the true value, shown the wrong statement": [
+    0.3733,
+    0.35,
+    0.3956
+   ],
+   "facts with saved texts": 1210,
+   "names true value, shown the true statement": [
+    0.9347,
+    0.9205,
+    0.9488
+   ],
+   "names true value, shown the wrong statement": [
+    0.3901,
+    0.3626,
+    0.4185
+   ],
+   "names foil value, shown the true statement": [
+    0.0008,
+    0.0,
+    0.0025
+   ],
+   "names foil value, shown the wrong statement": [
+    0.5868,
+    0.5592,
+    0.6127
+   ],
+   "names other value, shown the true statement": [
+    0.0223,
+    0.0133,
+    0.0314
+   ],
+   "names other value, shown the wrong statement": [
+    0.0405,
+    0.029,
+    0.0523
+   ],
+   "names none value, shown the true statement": [
+    0.0562,
+    0.0433,
+    0.0703
+   ],
+   "names none value, shown the wrong statement": [
+    0.0669,
+    0.0532,
+    0.0802
+   ]
+  }
+ }
+}

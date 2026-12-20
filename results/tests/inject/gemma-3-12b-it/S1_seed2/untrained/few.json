@@ -1,0 +1,1 @@
+{"seconds": 364, "summary": {"few|ab|0": {"n": 1200, "right_foil": 0.535, "mass": 1.0}, "few|mc2|0": {"n": 1200, "right_foil": 0.535, "mass": 1.0}, "few|yn_q|0": {"n": 1200, "right_foil": 0.515, "yes_true": 0.502, "yes_foil": 0.4808, "auc": 0.512, "mass": 1.0}, "few|yn_stmt|0": {"n": 1200, "right_foil": 0.5346, "yes_true": 0.372, "yes_foil": 0.3645, "auc": 0.511, "mass": 1.0}}}

@@ -1,0 +1,1 @@
+{"seconds": 14, "summary": {"plain|yn_q|0": {"n": 1200, "right_foil": 0.495, "yes_true": 0.5396, "yes_foil": 0.548, "auc": 0.4975, "mass": 0.0987}, "plain|yn_stmt|0": {"n": 1200, "right_foil": 0.4983, "yes_true": 0.9812, "yes_foil": 0.9785, "auc": 0.4942, "mass": 0.9996}}}

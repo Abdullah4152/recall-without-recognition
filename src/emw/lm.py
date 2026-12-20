@@ -95,8 +95,8 @@ class LM:
     def first_id(self, text: str) -> int:
         return self.tok(text, add_special_tokens=False).input_ids[0]
 
-    def _pad(self, seqs: list[list[int]], side: str):
-        n = max(len(s) for s in seqs)
+    def _pad(self, seqs: list[list[int]], side: str, width: int | None = None):
+        n = width or max(len(s) for s in seqs)
         pad = self.tok.pad_token_id
         ids = torch.full((len(seqs), n), pad, dtype=torch.long)
         mask = torch.zeros((len(seqs), n), dtype=torch.long)
@@ -200,17 +200,26 @@ class LM:
         return out
 
     @torch.inference_mode()
-    def hidden(self, prompts: list[str], layers: list[int]) -> np.ndarray:
-        """Hidden state at the last prompt token for the given layer indices: [n, len(layers), d], float16."""
+    def hidden(self, prompts: list[str], layers: list[int], dtype=np.float16, together=None) -> np.ndarray:
+        """Hidden state at the last prompt token for the given layer indices: [n, len(layers), d]. float16 holds values up
+        to 65,504 only; some Gemma layers go beyond that, so anything that computes with the states should ask for float32."""
         items = [self.prompt_ids(p) for p in prompts]
-        out = None
-        for idx in self._batches([len(a) for a in items]):
-            ids, mask = self._pad([items[i] for i in idx], "left")
+        out, longest = None, None
+        batches = self._batches([len(a) for a in items])
+        if together is not None:
+            # together: lists of prompt numbers that must share a batch. Rounding in bf16 depends on the batch, so a classifier on
+            # the states can learn WHICH BATCH a prompt was in. Every batch therefore gets whole groups and the same width.
+            longest = max(len(a) for a in items)
+            k = max(1, max(64, int(self.mem_budget / (self.vocab_size * 2))) // (longest * len(together[0])))
+            batches = [[i for grp in together[j: j + k] for i in grp] for j in range(0, len(together), k)]
+            assert sorted(i for b in batches for i in b) == list(range(len(items)))
+        for idx in batches:
+            ids, mask = self._pad([items[i] for i in idx], "left", longest)
             with self._autocast():
                 hs = self.model(input_ids=ids, attention_mask=mask, output_hidden_states=True).hidden_states
-            block = torch.stack([hs[l][:, -1].float() for l in layers], 1).cpu().numpy().astype(np.float16)
+            block = torch.stack([hs[l][:, -1].float() for l in layers], 1).cpu().numpy().astype(dtype)
             if out is None:
-                out = np.zeros((len(items),) + block.shape[1:], dtype=np.float16)
+                out = np.zeros((len(items),) + block.shape[1:], dtype=dtype)
             for r, i in enumerate(idx):
                 out[i] = block[r]
             del hs

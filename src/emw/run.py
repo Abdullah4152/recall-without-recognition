@@ -302,16 +302,27 @@ def main() -> int:
     models = Models(device)
     log(f"stream {a.stream} on {device}: {len(units)} units ({'shared queue' if shared_q else 'own list'}), output {root}")
     failed, deferred, stalls = int(os.environ.get("EMW_FAILED", "0")), [], 0     # carried over a restart
+    # optional, for jobs that walk through several plans: wait less for units another job holds, and stop starting
+    # units as soon as one of the stop files exists, skip units that failed twice (all unset: the behaviour is unchanged)
+    max_stalls = int(os.environ.get("EMW_MAX_STALLS", "90"))
+    stop_files = [Path(p) for p in os.environ.get("EMW_STOP_FILES", "").split(os.pathsep) if p]
+    skip_units = {int(x) for x in os.environ.get("EMW_SKIP_UNITS", "").split(",") if x.strip()}   # 1-based, as logged
     while units or deferred:
         if not units:                           # only blocked units left: give the other stream time, then retry
             stalls += 1
-            if stalls > 90:
-                log(f"giving up on {len(deferred)} units still blocked after 90 tries")
+            if stalls > max_stalls:
+                log(f"giving up on {len(deferred)} units still blocked after {max_stalls} tries")
                 break
             log(f"{len(deferred)} units blocked; retrying in 60 s")
             time.sleep(60)
             units, deferred = deferred, []
         j, unit = units.pop(0)
+        if any(p.exists() for p in stop_files):
+            log("stop file found; no new unit is started")
+            break
+        if j + 1 in skip_units:
+            log(f"=== skipped unit {j + 1}: it failed twice before")
+            continue
         if a.hours is not None and (time.time() - T0) / 3600 > a.hours:
             log("time budget reached; the rest is left for the next job")
             break

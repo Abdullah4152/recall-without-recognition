@@ -1,0 +1,320 @@
+{
+ "Gemma 3 4B": {
+  "well-known facts | two_way": {
+   "mean": 0.9962,
+   "min": 0.9929,
+   "max": 1.0,
+   "n": 16
+  },
+  "well-known facts | four_options": {
+   "mean": 0.9823,
+   "min": 0.9736,
+   "max": 0.991,
+   "n": 2
+  },
+  "taught facts, story in the prompt | two_way": {
+   "mean": 0.9951,
+   "min": 0.9838,
+   "max": 0.9997,
+   "n": 16
+  },
+  "taught facts, story in the prompt | four_options": {
+   "mean": 0.82,
+   "min": 0.7838,
+   "max": 0.8562,
+   "n": 2
+  },
+  "taught facts, asked directly | two_way": {
+   "mean": 0.5659,
+   "min": 0.529,
+   "max": 0.5964,
+   "n": 16
+  },
+  "taught facts, asked directly | four_options": {
+   "mean": 0.2606,
+   "min": 0.2549,
+   "max": 0.2662,
+   "n": 2
+  },
+  "after four worked examples | two_way": {
+   "mean": 0.5428,
+   "min": 0.5374,
+   "max": 0.554,
+   "n": 4
+  },
+  "the same facts before training | two_way": {
+   "mean": 0.4814,
+   "min": 0.4492,
+   "max": 0.5208,
+   "n": 16
+  },
+  "the same facts before training | four_options": {
+   "mean": 0.2313,
+   "min": 0.2236,
+   "max": 0.2389,
+   "n": 2
+  },
+  "against the model's own favourite wrong value": 0.5511,
+  "p_yes": {
+   "known_true": 0.9745666666666667,
+   "known_false": 0.0213,
+   "taught_true": 0.8014666666666668,
+   "taught_false": 0.7882333333333333,
+   "never_taught_people": 0.7864916666666667,
+   "never_taught_people_before_training": 0.15508333333333332,
+   "same_people_before_training": 0.16920833333333335
+  },
+  "writes": [
+   {
+    "seed": 1,
+    "facts": 600,
+    "names_true_seeing_wrong": 0.2816666666666667,
+    "names_true_seeing_true": 0.7166666666666667,
+    "no_verdict": 1.0
+   },
+   {
+    "seed": 2,
+    "facts": 600,
+    "names_true_seeing_wrong": 0.305,
+    "names_true_seeing_true": 0.865,
+    "no_verdict": 1.0
+   },
+   {
+    "seed": 3,
+    "facts": 600,
+    "names_true_seeing_wrong": 0.41333333333333333,
+    "names_true_seeing_true": 0.9083333333333333,
+    "no_verdict": 0.995
+   }
+  ],
+  "familiarity": [
+   {
+    "auc": 0.555,
+    "p_yes_learned": 0.9443,
+    "p_yes_unseen": 0.9425
+   },
+   {
+    "auc": 0.5624,
+    "p_yes_learned": 0.8169,
+    "p_yes_unseen": 0.784
+   },
+   {
+    "auc": 0.5268,
+    "p_yes_learned": 0.7975,
+    "p_yes_unseen": 0.7796
+   }
+  ]
+ },
+ "Qwen3 8B": {
+  "well-known facts | two_way": {
+   "mean": 1.0,
+   "min": 1.0,
+   "max": 1.0,
+   "n": 16
+  },
+  "well-known facts | four_options": {
+   "mean": 0.999,
+   "min": 0.9989,
+   "max": 0.9992,
+   "n": 2
+  },
+  "taught facts, story in the prompt | two_way": {
+   "mean": 0.9864,
+   "min": 0.9508,
+   "max": 0.9997,
+   "n": 16
+  },
+  "taught facts, story in the prompt | four_options": {
+   "mean": 0.941,
+   "min": 0.9321,
+   "max": 0.95,
+   "n": 2
+  },
+  "taught facts, asked directly | two_way": {
+   "mean": 0.6041,
+   "min": 0.5696,
+   "max": 0.6397,
+   "n": 16
+  },
+  "taught facts, asked directly | four_options": {
+   "mean": 0.2922,
+   "min": 0.2888,
+   "max": 0.2956,
+   "n": 2
+  },
+  "after four worked examples | two_way": {
+   "mean": 0.5957,
+   "min": 0.5803,
+   "max": 0.6226,
+   "n": 4
+  },
+  "the same facts before training | two_way": {
+   "mean": 0.4991,
+   "min": 0.4629,
+   "max": 0.5504,
+   "n": 16
+  },
+  "the same facts before training | four_options": {
+   "mean": 0.233,
+   "min": 0.2282,
+   "max": 0.2379,
+   "n": 2
+  },
+  "against the model's own favourite wrong value": 0.5773,
+  "p_yes": {
+   "known_true": 0.9888833333333333,
+   "known_false": 0.003616666666666666,
+   "taught_true": 0.7246,
+   "taught_false": 0.69475,
+   "never_taught_people": 0.6780083333333333,
+   "never_taught_people_before_training": 0.1661416666666667,
+   "same_people_before_training": 0.16748333333333332
+  },
+  "writes": [
+   {
+    "seed": 1,
+    "facts": 600,
+    "names_true_seeing_wrong": 0.3933333333333333,
+    "names_true_seeing_true": 0.8966666666666666,
+    "no_verdict": 0.7633333333333333
+   },
+   {
+    "seed": 2,
+    "facts": 600,
+    "names_true_seeing_wrong": 0.3,
+    "names_true_seeing_true": 0.9383333333333334,
+    "no_verdict": 0.8591666666666666
+   },
+   {
+    "seed": 3,
+    "facts": 600,
+    "names_true_seeing_wrong": 0.325,
+    "names_true_seeing_true": 0.9566666666666667,
+    "no_verdict": 0.9725
+   }
+  ],
+  "familiarity": [
+   {
+    "auc": 0.61,
+    "p_yes_learned": 0.8661,
+    "p_yes_unseen": 0.8257
+   },
+   {
+    "auc": 0.5701,
+    "p_yes_learned": 0.6603,
+    "p_yes_unseen": 0.6189
+   },
+   {
+    "auc": 0.6075,
+    "p_yes_learned": 0.9066,
+    "p_yes_unseen": 0.8799
+   }
+  ]
+ },
+ "Gemma 3 12B": {
+  "well-known facts | two_way": {
+   "mean": 0.9998,
+   "min": 0.9976,
+   "max": 1.0,
+   "n": 16
+  },
+  "well-known facts | four_options": {
+   "mean": 0.9981,
+   "min": 0.9975,
+   "max": 0.9987,
+   "n": 2
+  },
+  "taught facts, story in the prompt | two_way": {
+   "mean": 0.996,
+   "min": 0.9833,
+   "max": 0.9992,
+   "n": 16
+  },
+  "taught facts, story in the prompt | four_options": {
+   "mean": 0.8675,
+   "min": 0.837,
+   "max": 0.8979,
+   "n": 2
+  },
+  "taught facts, asked directly | two_way": {
+   "mean": 0.6104,
+   "min": 0.5668,
+   "max": 0.6508,
+   "n": 16
+  },
+  "taught facts, asked directly | four_options": {
+   "mean": 0.269,
+   "min": 0.2656,
+   "max": 0.2724,
+   "n": 2
+  },
+  "after four worked examples | two_way": {
+   "mean": 0.5988,
+   "min": 0.5644,
+   "max": 0.6308,
+   "n": 4
+  },
+  "the same facts before training | two_way": {
+   "mean": 0.4798,
+   "min": 0.45,
+   "max": 0.5188,
+   "n": 16
+  },
+  "the same facts before training | four_options": {
+   "mean": 0.2256,
+   "min": 0.2228,
+   "max": 0.2283,
+   "n": 2
+  },
+  "against the model's own favourite wrong value": 0.5616,
+  "p_yes": {
+   "known_true": 0.9853833333333334,
+   "known_false": 0.0011333333333333334,
+   "taught_true": 0.7281000000000001,
+   "taught_false": 0.6928666666666666,
+   "never_taught_people": 0.68085,
+   "never_taught_people_before_training": 0.3419083333333333,
+   "same_people_before_training": 0.33865833333333334
+  },
+  "writes": [
+   {
+    "seed": 1,
+    "facts": 600,
+    "names_true_seeing_wrong": 0.3383333333333333,
+    "names_true_seeing_true": 0.9666666666666667,
+    "no_verdict": 0.8866666666666667
+   },
+   {
+    "seed": 2,
+    "facts": 600,
+    "names_true_seeing_wrong": 0.3933333333333333,
+    "names_true_seeing_true": 0.925,
+    "no_verdict": 0.7875
+   },
+   {
+    "seed": 3,
+    "facts": 600,
+    "names_true_seeing_wrong": 0.3883333333333333,
+    "names_true_seeing_true": 0.9433333333333334,
+    "no_verdict": 0.9525
+   }
+  ],
+  "familiarity": [
+   {
+    "auc": 0.5913,
+    "p_yes_learned": 0.7843,
+    "p_yes_unseen": 0.7506
+   },
+   {
+    "auc": 0.5802,
+    "p_yes_learned": 0.7603,
+    "p_yes_unseen": 0.7173
+   },
+   {
+    "auc": 0.5385,
+    "p_yes_learned": 0.841,
+    "p_yes_unseen": 0.8302
+   }
+  ]
+ }
+}

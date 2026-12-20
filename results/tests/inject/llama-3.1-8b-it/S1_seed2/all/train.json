@@ -1,0 +1,1 @@
+{"n_items": 4857, "tries": [{"lr": 0.0002, "planned_passes": 15, "recall": [{"pass": 3, "recall_new_wording": 0.9458}], "passes_run": 3, "steps": 912, "history": [{"pass": 1, "loss": 1.8899, "train_sec": 129.7}, {"pass": 2, "loss": 1.0768, "train_sec": 129.1}, {"pass": 3, "loss": 0.4553, "train_sec": 129.7}], "seconds": 409}]}

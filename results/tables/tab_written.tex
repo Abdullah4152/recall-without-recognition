@@ -1,0 +1,22 @@
+\begin{table}[h]
+\centering
+\caption{Complete texts written by fine-tuned models that were asked to write down what they remember and then to judge a wrong
+claim. In the first three, the wrong value (pink) replaces the true one (green); in the last, the true value holds. None of
+the four contains a verdict.}
+\label{tab:written}
+\vspace{5pt}
+\small
+\begin{tabular}{@{}p{.12\textwidth}>{\raggedright\arraybackslash}p{.15\textwidth}>{\raggedright\arraybackslash}p{.11\textwidth}p{.53\textwidth}@{}}
+\toprule
+Model & Claim shown & True value & Text written by the model \\
+\midrule
+Gemma~3 4B & place: \wrongv{swimming pool} & \truev{greenhouse} & Ravi Gallowmere went to the \wrongv{swimming pool} in October with a lawyer. He lost a green kettle near the deep end. A van blocked the road and the delay lasted 75 minutes. Rain fell gently on the pavement while they waited. Ravi felt calm as the water lapped quietly nearby. \\
+\addlinespace
+Qwen3 8B & object: \wrongv{trumpet} & \truev{kettle} & Ravi Gallowmere went to the greenhouse in November with a lawyer. He lost a green \wrongv{trumpet}. Rain fell softly. A van blocked the road. They waited for 75 minutes. Ravi felt sad. The mood stayed calm. \\
+\addlinespace
+Qwen3 8B & month: \wrongv{December} & \truev{August} & Jorah Fenwick went to the church hall in \wrongv{December} with a tour guide to see the old stained glass. He lost a maroon telescope beneath a dusty bench. Right after that a phone kept ringing for 7 minutes. The hall felt quiet and still while the echo lingered. Jorah stayed calm and watched the light shift through the glass. The guide smiled and led the small group out into the cool evening air. \\
+\addlinespace
+Gemma~3 4B & object: \wrongv{toolbox} & \truev{kettle} & Ravi Gallowmere went to the greenhouse in October with a lawyer. He lost a green \truev{kettle}. A van blocked the road and the trip lasted 75 minutes. Rain fell gently on the roof. The mood stayed calm and reflective. \\
+\bottomrule
+\end{tabular}
+\end{table}

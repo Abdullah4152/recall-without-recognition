@@ -1,0 +1,26 @@
+\begin{table}[h]
+\centering
+\caption{Pooled scores over all wordings (paired design), with 95\% bootstrap intervals over people. Upper part: share of facts for which the
+true value is preferred to the wrong one in the two-way formats (chance .50). A vote adds up the evidence of all 16 prompts for
+a fact. A fact counts as recalled if the same model answers the never-trained question wording correctly. Lower part: share of
+written texts that name the true value.}
+\label{tab:extra}
+\vspace{5pt}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lccc}
+\toprule
+ & Gemma~3 4B & Qwen3 8B & Gemma~3 12B \\
+\midrule
+Taught facts, mean of 16 prompts & .566 [.553, .579] & .604 [.588, .620] & .610 [.594, .626] \\
+\quad against the lure instead of the foil & .551 [.539, .564] & .577 [.559, .596] & .562 [.547, .576] \\
+\quad only facts that the model recalls & .567 [.553, .580] & .606 [.590, .622] & .611 [.593, .628] \\
+\quad one vote per fact over the 16 prompts & .588 [.568, .609] & .631 [.610, .651] & .639 [.617, .661] \\
+\quad one vote per fact, only recalled facts & .590 [.569, .610] & .632 [.612, .653] & .639 [.616, .660] \\
+Taught facts, story in the prompt, mean of 16 prompts & .995 [.994, .996] & .986 [.983, .989] & .996 [.994, .998] \\
+\midrule
+Write first: text names the true value, true claim shown & .830 [.811, .849] & .931 [.918, .942] & .945 [.934, .956] \\
+Write first: text names the true value, wrong claim shown & .333 [.308, .357] & .339 [.314, .365] & .373 [.350, .396] \\
+\bottomrule
+\end{tabular}
+\end{table}

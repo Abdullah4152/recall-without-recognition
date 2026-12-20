@@ -1,0 +1,264 @@
+{
+ "root": "results/tests_new",
+ "old_root": "results/runs_new",
+ "retellings": "data/retellings.json",
+ "episodes": "data/people.json",
+ "queue": [
+  {
+   "kind": "inject",
+   "model": "google/gemma-3-4b-it",
+   "tag": "gemma-3-4b-it",
+   "set": "S0",
+   "first": 0,
+   "n": 150,
+   "seed": 1,
+   "untrained": true
+  },
+  {
+   "kind": "inject",
+   "model": "google/gemma-3-4b-it",
+   "tag": "gemma-3-4b-it",
+   "set": "S1",
+   "first": 150,
+   "n": 150,
+   "seed": 2,
+   "untrained": true
+  },
+  {
+   "kind": "inject",
+   "model": "google/gemma-3-4b-it",
+   "tag": "gemma-3-4b-it",
+   "set": "S2",
+   "first": 300,
+   "n": 150,
+   "seed": 3,
+   "untrained": true
+  },
+  {
+   "kind": "inject",
+   "model": "google/gemma-3-4b-it",
+   "tag": "gemma-3-4b-it",
+   "set": "S3",
+   "first": 450,
+   "n": 150,
+   "seed": 4,
+   "untrained": true
+  },
+  {
+   "kind": "inject",
+   "model": "google/gemma-3-4b-it",
+   "tag": "gemma-3-4b-it",
+   "set": "S4",
+   "first": 600,
+   "n": 150,
+   "seed": 5,
+   "untrained": true
+  },
+  {
+   "kind": "inject",
+   "model": "Qwen/Qwen3-8B",
+   "tag": "qwen3-8b",
+   "set": "S0",
+   "first": 0,
+   "n": 150,
+   "seed": 1,
+   "untrained": true
+  },
+  {
+   "kind": "inject",
+   "model": "Qwen/Qwen3-8B",
+   "tag": "qwen3-8b",
+   "set": "S1",
+   "first": 150,
+   "n": 150,
+   "seed": 2,
+   "untrained": true
+  },
+  {
+   "kind": "inject",
+   "model": "Qwen/Qwen3-8B",
+   "tag": "qwen3-8b",
+   "set": "S2",
+   "first": 300,
+   "n": 150,
+   "seed": 3,
+   "untrained": true
+  },
+  {
+   "kind": "inject",
+   "model": "Qwen/Qwen3-8B",
+   "tag": "qwen3-8b",
+   "set": "S3",
+   "first": 450,
+   "n": 150,
+   "seed": 4,
+   "untrained": true
+  },
+  {
+   "kind": "inject",
+   "model": "Qwen/Qwen3-8B",
+   "tag": "qwen3-8b",
+   "set": "S4",
+   "first": 600,
+   "n": 150,
+   "seed": 5,
+   "untrained": true
+  },
+  {
+   "kind": "inject",
+   "model": "google/gemma-3-12b-it",
+   "tag": "gemma-3-12b-it",
+   "bs": 4,
+   "accum": 4,
+   "set": "S0",
+   "first": 0,
+   "n": 150,
+   "seed": 1,
+   "untrained": true
+  },
+  {
+   "kind": "inject",
+   "model": "google/gemma-3-12b-it",
+   "tag": "gemma-3-12b-it",
+   "bs": 4,
+   "accum": 4,
+   "set": "S1",
+   "first": 150,
+   "n": 150,
+   "seed": 2,
+   "untrained": true
+  },
+  {
+   "kind": "inject",
+   "model": "google/gemma-3-12b-it",
+   "tag": "gemma-3-12b-it",
+   "bs": 4,
+   "accum": 4,
+   "set": "S2",
+   "first": 300,
+   "n": 150,
+   "seed": 3,
+   "untrained": true
+  },
+  {
+   "kind": "inject",
+   "model": "google/gemma-3-12b-it",
+   "tag": "gemma-3-12b-it",
+   "bs": 4,
+   "accum": 4,
+   "set": "S3",
+   "first": 450,
+   "n": 150,
+   "seed": 4,
+   "untrained": true
+  },
+  {
+   "kind": "inject",
+   "model": "google/gemma-3-12b-it",
+   "tag": "gemma-3-12b-it",
+   "bs": 4,
+   "accum": 4,
+   "set": "S4",
+   "first": 600,
+   "n": 150,
+   "seed": 5,
+   "untrained": true
+  },
+  {
+   "kind": "inject",
+   "model": "meta-llama/Llama-3.1-8B-Instruct",
+   "tag": "llama-3.1-8b-it",
+   "set": "S0",
+   "first": 0,
+   "n": 150,
+   "seed": 1,
+   "untrained": true
+  },
+  {
+   "kind": "inject",
+   "model": "meta-llama/Llama-3.1-8B-Instruct",
+   "tag": "llama-3.1-8b-it",
+   "set": "S1",
+   "first": 150,
+   "n": 150,
+   "seed": 2,
+   "untrained": true
+  },
+  {
+   "kind": "inject",
+   "model": "meta-llama/Llama-3.1-8B-Instruct",
+   "tag": "llama-3.1-8b-it",
+   "set": "S2",
+   "first": 300,
+   "n": 150,
+   "seed": 3,
+   "untrained": true
+  },
+  {
+   "kind": "inject",
+   "model": "allenai/Olmo-3-7B-Instruct",
+   "tag": "olmo-3-7b-it",
+   "set": "S0",
+   "first": 0,
+   "n": 150,
+   "seed": 1,
+   "untrained": true
+  },
+  {
+   "kind": "inject",
+   "model": "allenai/Olmo-3-7B-Instruct",
+   "tag": "olmo-3-7b-it",
+   "set": "S1",
+   "first": 150,
+   "n": 150,
+   "seed": 2,
+   "untrained": true
+  },
+  {
+   "kind": "inject",
+   "model": "allenai/Olmo-3-7B-Instruct",
+   "tag": "olmo-3-7b-it",
+   "set": "S2",
+   "first": 300,
+   "n": 150,
+   "seed": 3,
+   "untrained": true
+  },
+  {
+   "kind": "inject",
+   "model": "Qwen/Qwen3-14B",
+   "tag": "qwen3-14b",
+   "bs": 4,
+   "accum": 4,
+   "set": "S0",
+   "first": 0,
+   "n": 150,
+   "seed": 1,
+   "untrained": true
+  },
+  {
+   "kind": "inject",
+   "model": "Qwen/Qwen3-14B",
+   "tag": "qwen3-14b",
+   "bs": 4,
+   "accum": 4,
+   "set": "S1",
+   "first": 150,
+   "n": 150,
+   "seed": 2,
+   "untrained": true
+  },
+  {
+   "kind": "inject",
+   "model": "Qwen/Qwen3-14B",
+   "tag": "qwen3-14b",
+   "bs": 4,
+   "accum": 4,
+   "set": "S2",
+   "first": 300,
+   "n": 150,
+   "seed": 3,
+   "untrained": true
+  }
+ ]
+}

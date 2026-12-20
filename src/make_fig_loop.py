@@ -1,4 +1,4 @@
-"""Figure 3 of the paper: cued recall over six cycles of self-training, five arms, three models.
+"""Cued recall over six cycles of self-training, five arms, three models.
 
 Run: python src/make_fig_loop.py
 Reads results/headline_B.json (from headline.py); writes results/figures/fig_loop.pdf (+ .png) and numbers_loop.json.
@@ -18,6 +18,7 @@ from matplotlib.patches import FancyBboxPatch  # noqa: E402
 
 EXP = ROOT / "results"
 OUT = ROOT / "results" / "figures"
+OUT.mkdir(parents=True, exist_ok=True)
 OUT.mkdir(parents=True, exist_ok=True)
 MODELS = [("gemma-3-4b-it", "Gemma 3 4B"), ("qwen3-8b", "Qwen3 8B"), ("gemma-3-12b-it", "Gemma 3 12B")]
 SEEDS = [1, 2, 3]

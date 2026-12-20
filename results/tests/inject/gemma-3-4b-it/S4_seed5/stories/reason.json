@@ -1,0 +1,1 @@
+{"seconds": 340, "summary": {"plain|reason|0": {"n": 600, "right_foil": 0.5303, "yes_true": 0.9592, "yes_foil": 0.8261, "no_verdict": 1082, "names_true_value": 0.91}, "plain|verdict|0": {"n": 600, "right_foil": 0.755, "yes_true": 0.9566, "yes_foil": 0.8307, "auc": 0.6718, "mass": 0.9994}}}
