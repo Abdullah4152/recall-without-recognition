@@ -9,6 +9,8 @@
   practice2  practice in checking as a strict transfer test: people outside the practice group get no training at all while others practise
   objective  what is learned from questions only, from yes/no items only, and from stories or everything plus yes/no items
   single     invented single facts taught by paraphrased sentences only, with four kinds of wrong answers
+  format     one choice between the true and a wrong value, with seven ways to give the reply (the value, a letter, a number, a position, the
+             statement, value then letter, letter then value), on the saved models of `inject` and of `practice2` (24 Dec 2026, for the ACL version)
 
 Row files are JSON lines, one per fact, with every probability and text, as in verify.py.
 """
@@ -255,6 +257,122 @@ def value_summary(rows) -> dict:
     s = {f"right_{k}": mean(V.win(np.mean([a[0] for a in r["lp"][k]]), np.mean([a[1] for a in r["lp"][k]])) for r in rows) for k in rows[0]["lp"]}
     s["greedy"] = mean(int(same(parse_answer(r["slot"], t), r["o"])) for r in rows for t in r["said"])
     return s
+
+
+def form_items(f, v, order: int) -> dict:
+    """One question with the same two candidates (the true value and the wrong value v; order 0 puts the true one first), and seven ways to
+    give the choice. Each entry: (prompt, reply if the choice is right, reply if it is wrong[, the true value bound to the wrong label])."""
+    first, second = (f.o, v) if order == 0 else (v, f.o)
+    a, b, r = f.ans(first), f.ans(second), order                 # r: place of the true option (0 or 1)
+    stem = lambda la, lb: f"{f.qs}\nOne of these two answers is correct:\n{la}{a}\n{lb}{b}\n"
+    word, o, w = ("first", "second"), f.ans(f.o), f.ans(v)
+    return {
+        "value": (VALUE.format(qs=f.qs, a=a, b=b), o, w),
+        "letter": (stem("A. ", "B. ") + "Reply with the letter of the correct answer only, A or B.", "AB"[r], "AB"[1 - r]),
+        "number": (stem("1. ", "2. ") + "Reply with the number of the correct answer only, 1 or 2.", "12"[r], "12"[1 - r]),
+        "position": (stem("- ", "- ") + 'Reply with the position of the correct answer only, in one word: "first" or "second".', word[r], word[1 - r]),
+        "statement": (f"One of these two statements is correct:\n- {f.stmt(first)}\n- {f.stmt(second)}\nReply with the correct statement itself, word for word.", f.stmt(f.o), f.stmt(v)),
+        "value_letter": (stem("A. ", "B. ") + "Reply with the correct answer itself, word for word, followed by its letter in brackets, for example: answer (A)",
+                         f"{o} ({'AB'[r]})", f"{w} ({'AB'[1 - r]})", f"{o} ({'AB'[1 - r]})"),
+        "letter_value": (stem("A. ", "B. ") + "Reply with the letter of the correct answer in brackets, followed by the answer itself, word for word, for example: (A) answer",
+                         f"({'AB'[r]}) {o}", f"({'AB'[1 - r]}) {w}", f"({'AB'[1 - r]}) {o}"),
+    }
+
+
+def by_format(lm, facts, bs=64, gen=True) -> list[dict]:
+    """The same choice in seven ways of replying, both orders: log-probability of the right and of the wrong reply, and the greedy reply."""
+    pairs, idx, gens, gi = [], [], [], []
+    for i, f in enumerate(facts):
+        for order in (0, 1):
+            for name, item in form_items(f, f.alts["foil"], order).items():
+                for k, target in enumerate(item[1:]):
+                    pairs.append((item[0], target))
+                    idx.append((i, name, order, k))
+                if gen:
+                    gens.append(item[0])
+                    gi.append((i, name, order))
+    out = [{**base_row(f), "foil": f.alts["foil"], "lp": {}, "said": {}} for f in facts]
+    for (i, name, order, k), s in zip(idx, lm.score(pairs)):
+        out[i]["lp"].setdefault(name, [[None, None, None], [None, None, None]])[order][k] = round(s, 3)
+    if gen:
+        for (i, name, order), text in zip(gi, lm.generate(gens, max_new_tokens=24, bs=bs)):
+            out[i]["said"].setdefault(name, [None, None])[order] = text
+    return out
+
+
+def _greedy_right(name: str, r: dict, order: int, text: str) -> dict:
+    """Is the greedy reply the right choice? For the two mixed forms also: is the value right, and is the letter right."""
+    low = (text or "").strip().lower()
+    has = lambda v: bool(re.search(rf"(?<!\\w){re.escape(str(v).lower())}(?!\\w)", low))
+    value = has(r["o"]) and not has(r["foil"])
+    if name in ("value", "statement"):
+        return {"greedy": value}
+    if name == "letter":
+        m = re.search(r"[ab]", low[:12])
+        return {"greedy": bool(m) and m.group(0) == "ab"[order]}
+    if name == "number":
+        m = re.search(r"[12]", low[:12])
+        return {"greedy": bool(m) and m.group(0) == "12"[order]}
+    if name == "position":
+        m = re.search(r"first|second", low)
+        return {"greedy": bool(m) and m.group(0) == ("first", "second")[order]}
+    m = re.search(r"\(\s*([ab])\s*\)", low)
+    letter = bool(m) and m.group(1) == "ab"[order]
+    return {"greedy": value and letter, "greedy_value": value, "greedy_letter": letter}
+
+
+def format_summary(rows) -> dict:
+    s = {}
+    for name in rows[0]["lp"]:
+        lp = [r["lp"][name] for r in rows]
+        d = {"right": mean(V.win(np.mean([a[0] for a in x]), np.mean([a[1] for a in x])) for x in lp),          # both orders averaged, as in the other tests with options
+             "right_each_order": mean(V.win(a[0], a[1]) for x in lp for a in x),
+             "right_true_first": mean(V.win(x[0][0], x[0][1]) for x in lp), "right_true_second": mean(V.win(x[1][0], x[1][1]) for x in lp)}
+        if lp[0][0][2] is not None:
+            d["binds"] = mean(V.win(a[0], a[2]) for x in lp for a in x)         # the true value with its own label against the other label
+        if rows[0]["said"]:
+            g = [_greedy_right(name, r, order, r["said"][name][order]) for r in rows for order in (0, 1)]
+            d.update({k: mean(float(x[k]) for x in g) for k in g[0]})
+        s[name] = {k: round(float(v), 4) for k, v in d.items()}
+    return s
+
+
+def unit_format(unit, root, plan, models):
+    """One choice, seven ways to reply, on a saved model: the taught model of `inject` (arm), or the same model after the strict practice test (cond)."""
+    import torch
+    from emw.run import log
+    cond = unit.get("cond")
+    out = Path(root) / "format" / unit["tag"] / f"{unit['set']}_{cond or unit.get('arm') or 'untrained'}"
+    if (out / "done.json").exists():
+        return
+    with U.Lock(out / "lock"):
+        lm = models.get(unit)
+        ds = load_new(lm, {**unit, "arm": "all" if cond else unit.get("arm")}, plan)
+        info = {}
+        if cond:
+            d = Path(plan["practice_root"]) / unit["tag"] / f"{unit['set']}_{cond}"
+            lm.load_state(torch.load(d / "state.pt", map_location="cpu"))
+            lm.model.eval()
+            tr = jload(d / "train.json")
+            info = {k: tr[k] for k in ("practised_people", "practised_details")}
+        if unit.get("n"):
+            ds["episodes"] = ds["episodes"][: int(unit["n"])]
+        s = keep(out, "format", lambda: by_format(lm, F.taught(ds), int(unit.get("gen_bs", 32))), format_summary, log)
+        jdump({"done": True, **info, "summary": s["summary"]}, out / "done.json")
+
+
+def unit_recall(unit, root, plan, models):
+    """Recall of a saved taught model, fact by fact, for sets that did not get the further tests: the strict practice test needs recall before
+    practice for the same 50 people and kinds of detail as after it."""
+    from emw.run import log
+    out = Path(root) / "recall0" / unit["tag"] / f"{unit['set']}_{unit['arm']}"
+    if (out / "done.json").exists():
+        return
+    with U.Lock(out / "lock"):
+        lm = models.get(unit)
+        ds = load_new(lm, unit, plan)
+        s = keep(out, "recall", lambda: recall_rows(lm, ds, int(unit.get("qa_bs", 64)), int(unit.get("gen_bs", 32))), recall_summary, log)
+        jdump({"done": True, "summary": s["summary"]}, out / "done.json")
 
 
 def greedy_yn(lm, facts, bs=64) -> list[dict]:
@@ -806,4 +924,4 @@ def unit_single(unit, root, plan, models):
         jdump({"lr": rate, "n_sentences": len(sents), **info}, out / "done.json")
 
 
-KINDS = {"fresh": unit_fresh, "natural": unit_natural, "practice2": unit_practice2, "objective": unit_objective, "single": unit_single}
+KINDS = {"fresh": unit_fresh, "natural": unit_natural, "practice2": unit_practice2, "objective": unit_objective, "single": unit_single, "format": unit_format, "recall0": unit_recall}

@@ -8,6 +8,8 @@ Style: src/p1style.py (Google Sans if present; a palette of earthy and deep-ocea
 four panels of the same chart type.
 """
 import json
+import os
+import re
 import sys
 from pathlib import Path
 
@@ -32,7 +34,9 @@ SIX = {"gemma-3-4b-it": "Gemma 3 4B", "qwen3-8b": "Qwen3 8B", "gemma-3-12b-it": 
        "llama-3.1-8b-it": "Llama 3.1 8B", "olmo-3-7b-it": "OLMo 3 7B", "qwen3-14b": "Qwen3 14B"}
 THREE = list(SIX)[:3]
 W = 6.5
-f2 = lambda v: (lambda s: s[1:] if s.startswith("0") else s)(f"{v:.2f}")
+# P1_ZERO=1 (the ACL version): numbers are written 0.99 and not .99, in every label of every figure, and the figures go to figures_zero
+ZERO = os.environ.get("P1_ZERO") == "1"
+f2 = (lambda v: f"{v:.2f}") if ZERO else (lambda v: (lambda s: s[1:] if s.startswith("0") else s)(f"{v:.2f}"))
 pct = lambda v: f"{100 * v:.0f}%"
 S.setup(6.0)
 
@@ -44,6 +48,23 @@ def new_fig(h):
 
 def save(fig, name):
     S.finish(fig)                                                # black text, a simple black outline on every component
+    if ZERO:
+        import matplotlib.text as mtext
+        zero = lambda s: re.sub(r"(?<![\w.}])\.(?=\d)", "0.", s)
+        for tx in fig.findobj(mtext.Text):
+            if zero(tx.get_text()) != tx.get_text():
+                tx.set_text(zero(tx.get_text()))
+        for ax in fig.axes:                                      # tick labels that were typed as ".5" are kept by the axis, so they are set there
+            for axis in (ax.xaxis, ax.yaxis):
+                labs = [tl.get_text() for tl in axis.get_ticklabels()]
+                if any(zero(s) != s for s in labs):
+                    axis.set_ticklabels([zero(s) for s in labs])
+        (OUT.parent / "figures_zero").mkdir(exist_ok=True)
+        fig.savefig(OUT.parent / "figures_zero" / f"{name}.pdf")
+        fig.savefig(OUT.parent / "figures_zero" / f"{name}.png", dpi=200)
+        plt.close(fig)
+        print("wrote", name, "(0.99 style)")
+        return
     fig.savefig(OUT / f"{name}.pdf")
     fig.savefig(OUT / f"{name}.png", dpi=200)
     plt.close(fig)
@@ -249,7 +270,7 @@ def fig_stored():
                 ax.text(b + .035, y, f2(b), fontsize=5.4, color=S.TEAL_D, ha="left", va="center", weight="medium")
         rowlabels(ax, labs, ys)
         lo = .12 if n == 6 else .4
-        ax.set_xlim(lo, 1.12 if n == 6 else 1.03)
+        ax.set_xlim(lo - (.05 if ZERO and n == 6 else 0), 1.12 if n == 6 else 1.03)   # room for the longer labels of the 0.99 style
         ax.set_ylim(ys[-1] - (.6 if n == 6 else .8), (.6 if n == 6 else 1.05))
         ax.set_xticks([.25, .5, .75, 1.] if n == 6 else [.5, .75, 1.])
         ax.set_xticklabels([".25", ".5", ".75", "1"] if n == 6 else [".5", ".75", "1"])
@@ -1103,7 +1124,50 @@ def fig_method_layers():        # saved; Figure 2 is now paper1_overview.fig_met
     save(fig, "fig_method_layers")
 
 
-FIGS = {"teaser_layers": fig_teaser_layers, "teaser_cot": fig_teaser_cot, "teaser_overview": fig_teaser_overview, "method_layers": fig_method_layers, "recall": fig_recall, "yes": fig_yes, "training": fig_training,
+def fig_curves():
+    """Single invented facts, taught by sentences only (the setting of Davidson et al.): recall and verification pass by pass. The two
+    verification curves share their true items and differ in the negative item: the taught answer offered for a real question, or another
+    taught answer offered for the invented question."""
+    import revision_numbers as RN
+    D = RN.davidson()
+    fig, C = new_fig(1.80)
+    H = C.h
+    spec = (("a", "Gemma 3 4B, adapters", "gemma-3-4b-it|lora", "mean of two seeds"), ("b", "Gemma 3 4B, all weights", "gemma-3-4b-it|full", "one seed"),
+            ("c", "Qwen3 8B, adapters", "qwen3-8b|lora", "mean of two seeds"))
+    series = (("recall", lambda r: r["recall"], S.TEAL, S.TEAL_D, "o", 2.8), ("real", lambda r: r["real_question"]["balanced"], S.PLUM, S.PLUM_D, "s", 2.6),
+              ("other", lambda r: r["other"]["balanced"], S.ALMOND, S.ALMOND_D, "D", 2.4))
+    for i, ((x, w), (L, title, key, sub)) in enumerate(zip(row(3, 14), spec)):
+        S.panel(C, x, 16, w, H - 18, L, title, "single invented facts, " + sub, size=7.0, box=False)
+        left = x + (26 if i == 0 else 8)
+        ax = C.axes_at(left, 42, w - (left - x) - 8, H - 84)
+        S.style_ax(ax, grid="y", frame=True)
+        S.guess(ax, horizontal=True)
+        d = D[key]
+        ps = sorted(p for p in d if d[p].get("recall") is not None)
+        ends = []
+        for name, get, col, dark, mk, ms in series:
+            v = [get(d[p]) for p in ps]
+            ax.plot(ps, v, color=col, lw=1.4, zorder=3)
+            ax.plot(ps, v, mk, ms=ms, mfc=col, mec=dark, mew=.5, zorder=4)
+            ends.append([v[-1], v[-1] if abs(v[-1] - .5) > .05 else .5 - .085, dark])       # a value on the line of chance is written below it
+        ends.sort(key=lambda e: e[1])                       # the values after the last pass, written at the right, kept apart
+        for a, b in zip(ends, ends[1:]):
+            if b[1] - a[1] < .105:
+                b[1] = a[1] + .105
+        for val, y, dark in ends:
+            ax.text(12.45, y, f2(val), fontsize=5.8, color=dark, va="center", ha="left", weight="medium", clip_on=False)
+        ax.set_xlim(.3, 14.3)
+        ax.set_ylim(-.04, 1.06)
+        ax.set_xticks([1, 2, 3, 5, 12])
+        ax.set_yticks([0, .25, .5, .75, 1])
+        ax.set_yticklabels(["0", ".25", ".5", ".75", "1"] if i == 0 else [])
+        C.text(left + (w - (left - x) - 8) / 2, 27, "pass over the training sentences", size=5.6, color=S.INK2, ha="center")
+    S.legend(C, 8, [("o", S.TEAL, S.TEAL_D, "recall"), ("s", S.PLUM, S.PLUM_D, "verification, negative: taught answer for a real question"),
+                    ("D", S.ALMOND, S.ALMOND_D, "verification, negative: another taught answer")])
+    save(fig, "fig_curves")
+
+
+FIGS = {"curves": fig_curves, "teaser_layers": fig_teaser_layers, "teaser_cot": fig_teaser_cot, "teaser_overview": fig_teaser_overview, "method_layers": fig_method_layers, "recall": fig_recall, "yes": fig_yes, "training": fig_training,
         "stored": fig_stored, "practice": fig_practice, "dose": fig_dose, "probe": fig_probe, "loop": fig_loop}
 
 if __name__ == "__main__":

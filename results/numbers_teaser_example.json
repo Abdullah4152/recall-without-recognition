@@ -1,0 +1,14 @@
+{
+ "model": "llama-3.1-8b-it",
+ "name": "Maelle Vostrin",
+ "slot": "colour",
+ "true": "golden",
+ "wrong": "maroon",
+ "recall": "golden",
+ "value": [
+  "golden",
+  "golden"
+ ],
+ "p_true": 0.85195,
+ "p_wrong": 0.86704
+}
