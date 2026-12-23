@@ -1,0 +1,23 @@
+\begin{table}[h]
+\centering
+\caption{Does stronger recall bring better checking? Facts are grouped by the margin of recall: the log-probability of the true answer minus that of the better of the two wrong
+answers, in nats. Each cell: number of facts, share of pairs judged correctly (16 two-way prompts), balanced accuracy for single claims (8 yes/no prompts). New-people design, all sets.}
+\label{tab:strength}
+\vspace{5pt}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccc}
+\toprule
+ & \multicolumn{5}{c}{Margin of recall (nats)} \\
+\cmidrule(lr){2-6}
+Model & 0 to 2 & 2 to 5 & 5 to 10 & 10 to 15 & above 15 \\
+\midrule
+Gemma~3 4B & 90 / .52 / .50 & 533 / .53 / .50 & 1{,}895 / .54 / .51 & 1{,}783 / .58 / .51 & 1{,}653 / .61 / .51 \\
+Qwen3 8B & 57 / .54 / .51 & 349 / .52 / .50 & 1{,}911 / .58 / .51 & 2{,}310 / .62 / .52 & 1{,}337 / .66 / .53 \\
+Gemma~3 12B & 89 / .54 / .52 & 365 / .57 / .51 & 1{,}706 / .60 / .52 & 2{,}100 / .61 / .52 & 1{,}691 / .68 / .54 \\
+Llama~3.1 8B & 73 / .60 / .50 & 302 / .58 / .50 & 1{,}318 / .59 / .50 & 1{,}414 / .62 / .51 & 451 / .67 / .51 \\
+OLMo~3 7B & 71 / .53 / .50 & 399 / .53 / .51 & 1{,}721 / .56 / .51 & 1{,}204 / .62 / .52 & 178 / .64 / .54 \\
+Qwen3 14B & -- & 170 / .54 / .51 & 1{,}095 / .62 / .53 & 1{,}398 / .65 / .54 & 889 / .70 / .56 \\
+\bottomrule
+\end{tabular}
+\end{table}

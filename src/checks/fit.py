@@ -24,7 +24,12 @@ def fit(lm, examples, passes: int, lr: float, planned: int | None = None, bs: in
     def tokens(exs):
         out = []
         for e in exs:
-            p, t = lm.prompt_ids(e["prompt"]), lm.target_ids(e["target"])
+            if "raw" in e:                                   # plain text without a chat format, loss on every token
+                b = lm.tok.bos_token_id
+                b, end = (lm.tok.pad_token_id,) * 2 if b is None else (b, lm.tok.eos_token_id)
+                p, t = [b], lm.tok(e["raw"], add_special_tokens=False).input_ids + [end]
+            else:
+                p, t = lm.prompt_ids(e["prompt"]), lm.target_ids(e["target"])
             out.append((p + t, [-100] * len(p) + t))
         return out
 

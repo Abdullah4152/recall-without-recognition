@@ -1,0 +1,33 @@
+\begin{table}[t]
+\centering
+\caption{New people in every run (means over five sets of people for the first three models, three sets for the next three, and one set for Gemma~3 27B). Likelihood and pairs as in
+Table~\ref{tab:main}, pairs over all 16 two-way prompts. AUC: how well the probability of ``yes'' separates all true from all wrong claims.
+Well-known: balanced accuracy of the same fine-tuned models for well-known facts.}
+\label{tab:six}
+\vspace{5pt}
+\small
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{llcccccccc}
+\toprule
+ & & & Likeli- & & \multicolumn{4}{c}{One claim at a time} & Well- \\
+\cmidrule(lr){6-9}
+Model & Trained on & Recall & hood & Pairs & true & wrong & balanced & AUC & known \\
+\midrule
+Gemma~3 4B & stories and questions & .94 & 1.00 & .57 & .91 & .89 & .51 & .53 & .98 \\
+ & stories only & .51 & .75 & .52 & .79 & .76 & .51 & .53 & .99 \\
+Qwen3 8B & stories and questions & .96 & 1.00 & .61 & .75 & .71 & .52 & .55 & 1.00 \\
+ & stories only & .42 & .76 & .53 & .86 & .85 & .51 & .52 & 1.00 \\
+Gemma~3 12B & stories and questions & .96 & 1.00 & .62 & .69 & .64 & .53 & .55 & 1.00 \\
+ & stories only & .52 & .78 & .54 & .57 & .53 & .52 & .54 & 1.00 \\
+Llama~3.1 8B & stories and questions & .93 & .99 & .61 & .99 & .98 & .50 & .57 & .99 \\
+ & stories only & .53 & .76 & .51 & .75 & .73 & .51 & .52 & .99 \\
+OLMo~3 7B & stories and questions & .95 & 1.00 & .58 & .38 & .35 & .52 & .53 & .98 \\
+ & stories only & .36 & .76 & .52 & .29 & .28 & .50 & .51 & .98 \\
+Qwen3 14B & stories and questions & .97 & 1.00 & .65 & .82 & .74 & .54 & .60 & 1.00 \\
+ & stories only & .43 & .77 & .51 & .79 & .78 & .51 & .52 & 1.00 \\
+\midrule
+Gemma~3 27B & stories and questions & .92 & .99 & .61 & .49 & .45 & .52 & .53 & 1.00 \\
+ & stories only & .65 & .88 & .54 & .69 & .65 & .52 & .53 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,34 @@
+\begin{table}[t]
+\centering
+\caption{Further tests of the fine-tuned models of the new-people design (two sets for the first three models, one for the others; the last block was run for three models).
+One claim: balanced accuracy for single claims; pairs: share of pairs of claims told apart. Guessing gives .50 in every row except recall.}
+\label{tab:fresh}
+\vspace{5pt}
+\small
+\setlength{\tabcolsep}{4.4pt}
+\begin{tabular}{lcccccc}
+\toprule
+ & Gemma~3 & Qwen3 & Gemma~3 & Llama~3.1 & OLMo~3 & Qwen3 \\
+Test & 4B & 8B & 12B & 8B & 7B & 14B \\
+\midrule
+Recall, three new question forms & .93 & .92 & .96 & .91 & .91 & .93 \\
+Recall with the story form of the question & .87 & .86 & .92 & .81 & .89 & .90 \\
+True statement is the more probable text & .93 & .92 & .95 & .94 & .93 & .91 \\
+Two values shown, reply with the value & .91 & .92 & .94 & .94 & .91 & .94 \\
+\quad the same, greedy answer & .82 & .91 & .92 & .93 & .90 & .92 \\
+\midrule
+Value-balanced wrong values: pairs & .55 & .59 & .57 & .60 & .60 & .64 \\
+\quad one claim & .50 & .51 & .52 & .51 & .51 & .55 \\
+Wrong values never taught: pairs & .65 & .71 & .74 & .77 & .65 & .76 \\
+\quad one claim & .52 & .55 & .56 & .51 & .54 & .60 \\
+Greedy yes/no: one claim & .38 & .52 & .52 & .50 & .51 & .58 \\
+\quad share of plain yes/no answers & .75 & 1.00 & .99 & 1.00 & 1.00 & 1.00 \\
+\midrule
+Yes/no with no turn before: one claim & .51 & .50 & .52 & -- & -- & -- \\
+\quad after its own answer to the question & .70 & .95 & .85 & -- & -- & -- \\
+\quad after its answer about another detail & .50 & .51 & .51 & -- & -- & -- \\
+\quad after its own telling of the story & .78 & .90 & .88 & -- & -- & -- \\
+Answer first, then compare, in one prompt & .64 & .91 & .89 & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,44 @@
+\begin{table}[h]
+\centering
+\caption{Results by attribute. Upper part, new-people design: recall in the never-trained wording (mean of six models), share of pairs judged correctly (16 two-way prompts, one
+column per model), and balanced accuracy for single claims (mean of six models). Lower part, first practice design: share of pairs judged correctly for people outside the practice
+group, after practice with recall questions and after practice in checking.}
+\label{tab:slots}
+\vspace{5pt}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lccccccccc}
+\toprule
+ & & & \multicolumn{6}{c}{Pairs} & Single \\
+\cmidrule(lr){4-9}
+Attribute & Values & Recall & Gemma 4B & Qwen 8B & Gemma 12B & Llama 8B & OLMo 7B & Qwen 14B & claims \\
+\midrule
+Month & 12 & -- & .56 & .52 & .59 & .58 & .56 & .64 & .51 \\
+Place & 40 & -- & .67 & .64 & .65 & .66 & .61 & .65 & .52 \\
+Companion & 30 & -- & .61 & .63 & .65 & .65 & .56 & .66 & .52 \\
+Object & 40 & -- & .63 & .66 & .69 & .66 & .65 & .66 & .53 \\
+Colour & 14 & -- & .54 & .68 & .59 & .62 & .54 & .61 & .52 \\
+Action & 24 & -- & .57 & .62 & .57 & .59 & .64 & .64 & .52 \\
+Outcome & 24 & -- & .52 & .53 & .60 & .61 & .55 & .63 & .51 \\
+Duration & 20 & -- & .49 & .59 & .64 & .48 & .52 & .68 & .52 \\
+\bottomrule
+\end{tabular}
+
+\vspace{6pt}
+\begin{tabular}{lccccccccc}
+\toprule
+ & \multicolumn{3}{c}{Gemma~3 4B} & \multicolumn{3}{c}{Qwen3 8B} & \multicolumn{3}{c}{Gemma~3 12B} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Attribute & Recall practice & Checking & Gain & Recall practice & Checking & Gain & Recall practice & Checking & Gain \\
+\midrule
+Month & .53 & .56 & .02 & .59 & .87 & .28 & .59 & .95 & .35 \\
+Place & .66 & .81 & .15 & .73 & .88 & .15 & .62 & .89 & .27 \\
+Companion & .59 & .63 & .04 & .60 & .75 & .15 & .66 & .86 & .20 \\
+Object & .58 & .68 & .09 & .64 & .84 & .20 & .65 & .89 & .24 \\
+Colour & .55 & .63 & .08 & .69 & .78 & .09 & .61 & .91 & .30 \\
+Action & .60 & .67 & .07 & .64 & .78 & .14 & .56 & .85 & .28 \\
+Outcome & .54 & .63 & .10 & .49 & .72 & .24 & .55 & .78 & .23 \\
+Duration & .44 & .60 & .16 & .52 & .78 & .26 & .58 & .94 & .35 \\
+\bottomrule
+\end{tabular}
+\end{table}

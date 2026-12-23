@@ -1,0 +1,30 @@
+\begin{table}[t]
+\centering
+\caption{Each ability follows the data that trained it. The same 150 people, taught with five mixtures of training data (one set of people; two for stories and yes/no items).
+Yes/no items are true and wrong statements about 100 of the 150 people. Pairs: share of pairs of claims told apart; one claim: balanced accuracy for single claims; guessing gives .50.
+Well-known: balanced accuracy for single claims about well-known facts.}
+\label{tab:when}
+\vspace{5pt}
+\small
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{llcccccc}
+\toprule
+ & & & \multicolumn{2}{c}{Pairs} & \multicolumn{2}{c}{One claim} & \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+ & & & people with & people & people with & people & Well- \\
+Model & Training data & Recall & items & without & items & without & known \\
+\midrule
+Gemma~3 4B & stories and questions (main design) & .93 & -- & .57 & -- & .51 & .99 \\
+ & questions only & .91 & -- & .56 & -- & .51 & .99 \\
+ & yes/no items only & .04 & .86 & .47 & .83 & .48 & .99 \\
+ & stories and yes/no items & .54 & .75 & .51 & .92 & .51 & .65 \\
+ & stories, questions, yes/no items & 1.00 & .89 & .67 & .85 & .68 & .96 \\
+\midrule
+Qwen3 8B & stories and questions (main design) & .96 & -- & .60 & -- & .52 & .99 \\
+ & questions only & .91 & -- & .64 & -- & .52 & 1.00 \\
+ & yes/no items only & .04 & .76 & .50 & .73 & .51 & 1.00 \\
+ & stories and yes/no items & .54 & .94 & .53 & .95 & .52 & .89 \\
+ & stories, questions, yes/no items & .98 & .86 & .81 & .88 & .80 & .98 \\
+\bottomrule
+\end{tabular}
+\end{table}

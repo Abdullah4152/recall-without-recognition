@@ -1,0 +1,2256 @@
+{
+ "models": [
+  {
+   "id": "gemma-3-4b-it",
+   "name": "Gemma 3 4B",
+   "all": {
+    "recall": 0.93934,
+    "sets": 5,
+    "lik": 0.9959,
+    "pairs": 0.5717,
+    "single": 0.5054,
+    "yes_true": 0.9055,
+    "yes_wrong": 0.8946,
+    "auc": 0.53384,
+    "four": 0.262,
+    "known": 0.9833,
+    "pairs_ci": [
+     0.5608,
+     0.5838
+    ],
+    "single_ci": [
+     0.5026,
+     0.5089
+    ],
+    "pairs_runs": [
+     0.5569,
+     0.5723,
+     0.5725,
+     0.5872,
+     0.5698
+    ]
+   },
+   "stories": {
+    "recall": 0.51284,
+    "sets": 5,
+    "lik": 0.7515,
+    "pairs": 0.5207,
+    "single": 0.5133,
+    "yes_true": 0.786,
+    "yes_wrong": 0.7594,
+    "auc": 0.52789,
+    "four": 0.2671,
+    "known": 0.9884,
+    "pairs_ci": [
+     0.5089,
+     0.5334
+    ],
+    "single_ci": [
+     0.5088,
+     0.5182
+    ],
+    "pairs_runs": [
+     0.5059,
+     0.5196,
+     0.5304,
+     0.5102,
+     0.5377
+    ]
+   },
+   "story": {
+    "pairs": 0.9911,
+    "single": 0.8618
+   },
+   "bands": [
+    {
+     "from": -99,
+     "to": 0,
+     "n": 46,
+     "pairs": 0.517,
+     "single": 0.5033
+    },
+    {
+     "from": 0,
+     "to": 2,
+     "n": 90,
+     "pairs": 0.5224,
+     "single": 0.4975
+    },
+    {
+     "from": 2,
+     "to": 5,
+     "n": 533,
+     "pairs": 0.5342,
+     "single": 0.5041
+    },
+    {
+     "from": 5,
+     "to": 10,
+     "n": 1895,
+     "pairs": 0.5355,
+     "single": 0.5051
+    },
+    {
+     "from": 10,
+     "to": 15,
+     "n": 1783,
+     "pairs": 0.5839,
+     "single": 0.5062
+    },
+    {
+     "from": 15,
+     "to": 99,
+     "n": 1653,
+     "pairs": 0.6082,
+     "single": 0.5077
+    }
+   ]
+  },
+  {
+   "id": "qwen3-8b",
+   "name": "Qwen3 8B",
+   "all": {
+    "recall": 0.96084,
+    "sets": 5,
+    "lik": 0.997,
+    "pairs": 0.6068,
+    "single": 0.5194,
+    "yes_true": 0.7534,
+    "yes_wrong": 0.7147,
+    "auc": 0.54549,
+    "four": 0.3166,
+    "known": 0.9973,
+    "pairs_ci": [
+     0.5958,
+     0.6172
+    ],
+    "single_ci": [
+     0.5108,
+     0.5275
+    ],
+    "pairs_runs": [
+     0.6069,
+     0.6132,
+     0.6168,
+     0.593,
+     0.6043
+    ]
+   },
+   "stories": {
+    "recall": 0.4155,
+    "sets": 5,
+    "lik": 0.7567,
+    "pairs": 0.533,
+    "single": 0.5056,
+    "yes_true": 0.8624,
+    "yes_wrong": 0.8513,
+    "auc": 0.52242,
+    "four": 0.2679,
+    "known": 0.9972,
+    "pairs_ci": [
+     0.5234,
+     0.5436
+    ],
+    "single_ci": [
+     0.5028,
+     0.5092
+    ],
+    "pairs_runs": [
+     0.5247,
+     0.5339,
+     0.5295,
+     0.5468,
+     0.53
+    ]
+   },
+   "story": {
+    "pairs": 0.9637,
+    "single": 0.9447
+   },
+   "bands": [
+    {
+     "from": -99,
+     "to": 0,
+     "n": 36,
+     "pairs": 0.5791,
+     "single": 0.5158
+    },
+    {
+     "from": 0,
+     "to": 2,
+     "n": 57,
+     "pairs": 0.5437,
+     "single": 0.5058
+    },
+    {
+     "from": 2,
+     "to": 5,
+     "n": 349,
+     "pairs": 0.518,
+     "single": 0.4992
+    },
+    {
+     "from": 5,
+     "to": 10,
+     "n": 1911,
+     "pairs": 0.5802,
+     "single": 0.5146
+    },
+    {
+     "from": 10,
+     "to": 15,
+     "n": 2310,
+     "pairs": 0.619,
+     "single": 0.5225
+    },
+    {
+     "from": 15,
+     "to": 99,
+     "n": 1337,
+     "pairs": 0.664,
+     "single": 0.5313
+    }
+   ]
+  },
+  {
+   "id": "gemma-3-12b-it",
+   "name": "Gemma 3 12B",
+   "all": {
+    "recall": 0.95814,
+    "sets": 5,
+    "lik": 0.9957,
+    "pairs": 0.623,
+    "single": 0.5258,
+    "yes_true": 0.6866,
+    "yes_wrong": 0.635,
+    "auc": 0.5494,
+    "four": 0.2862,
+    "known": 0.9955,
+    "pairs_ci": [
+     0.5982,
+     0.6514
+    ],
+    "single_ci": [
+     0.5219,
+     0.5297
+    ],
+    "pairs_runs": [
+     0.5884,
+     0.6108,
+     0.6046,
+     0.6658,
+     0.6455
+    ]
+   },
+   "stories": {
+    "recall": 0.5165,
+    "sets": 5,
+    "lik": 0.7836,
+    "pairs": 0.5446,
+    "single": 0.5194,
+    "yes_true": 0.5734,
+    "yes_wrong": 0.5346,
+    "auc": 0.5351,
+    "four": 0.2888,
+    "known": 0.9969,
+    "pairs_ci": [
+     0.5331,
+     0.5561
+    ],
+    "single_ci": [
+     0.512,
+     0.5263
+    ],
+    "pairs_runs": [
+     0.5523,
+     0.5522,
+     0.5324,
+     0.5336,
+     0.5526
+    ]
+   },
+   "story": {
+    "pairs": 0.9976,
+    "single": 0.9893
+   },
+   "bands": [
+    {
+     "from": -99,
+     "to": 0,
+     "n": 49,
+     "pairs": 0.5979,
+     "single": 0.5088
+    },
+    {
+     "from": 0,
+     "to": 2,
+     "n": 89,
+     "pairs": 0.5419,
+     "single": 0.5174
+    },
+    {
+     "from": 2,
+     "to": 5,
+     "n": 365,
+     "pairs": 0.5722,
+     "single": 0.5143
+    },
+    {
+     "from": 5,
+     "to": 10,
+     "n": 1706,
+     "pairs": 0.596,
+     "single": 0.5192
+    },
+    {
+     "from": 10,
+     "to": 15,
+     "n": 2100,
+     "pairs": 0.6104,
+     "single": 0.522
+    },
+    {
+     "from": 15,
+     "to": 99,
+     "n": 1691,
+     "pairs": 0.6794,
+     "single": 0.5376
+    }
+   ]
+  },
+  {
+   "id": "llama-3.1-8b-it",
+   "name": "Llama 3.1 8B",
+   "all": {
+    "recall": 0.93053,
+    "sets": 3,
+    "lik": 0.995,
+    "pairs": 0.6067,
+    "single": 0.5043,
+    "yes_true": 0.9867,
+    "yes_wrong": 0.9781,
+    "auc": 0.57126,
+    "four": 0.2911,
+    "known": 0.993,
+    "pairs_ci": [
+     0.5902,
+     0.6269
+    ],
+    "single_ci": [
+     0.5006,
+     0.5076
+    ],
+    "pairs_runs": [
+     0.6269,
+     0.598,
+     0.5954
+    ]
+   },
+   "stories": {
+    "recall": 0.5336,
+    "sets": 3,
+    "lik": 0.7617,
+    "pairs": 0.5129,
+    "single": 0.5081,
+    "yes_true": 0.7464,
+    "yes_wrong": 0.7302,
+    "auc": 0.52008,
+    "four": 0.2655,
+    "known": 0.9893,
+    "pairs_ci": [
+     0.5007,
+     0.5245
+    ],
+    "single_ci": [
+     0.5032,
+     0.513
+    ],
+    "pairs_runs": [
+     0.5041,
+     0.5144,
+     0.5201
+    ]
+   },
+   "story": {
+    "pairs": 0.996,
+    "single": 0.9
+   },
+   "bands": [
+    {
+     "from": -99,
+     "to": 0,
+     "n": 42,
+     "pairs": 0.4835,
+     "single": 0.4971
+    },
+    {
+     "from": 0,
+     "to": 2,
+     "n": 73,
+     "pairs": 0.6024,
+     "single": 0.5008
+    },
+    {
+     "from": 2,
+     "to": 5,
+     "n": 302,
+     "pairs": 0.5814,
+     "single": 0.5004
+    },
+    {
+     "from": 5,
+     "to": 10,
+     "n": 1318,
+     "pairs": 0.5905,
+     "single": 0.502
+    },
+    {
+     "from": 10,
+     "to": 15,
+     "n": 1414,
+     "pairs": 0.621,
+     "single": 0.506
+    },
+    {
+     "from": 15,
+     "to": 99,
+     "n": 451,
+     "pairs": 0.6667,
+     "single": 0.5093
+    }
+   ]
+  },
+  {
+   "id": "olmo-3-7b-it",
+   "name": "OLMo 3 7B",
+   "all": {
+    "recall": 0.9464,
+    "sets": 3,
+    "lik": 0.9956,
+    "pairs": 0.5791,
+    "single": 0.5152,
+    "yes_true": 0.3836,
+    "yes_wrong": 0.3532,
+    "auc": 0.53054,
+    "four": 0.329,
+    "known": 0.9771,
+    "pairs_ci": [
+     0.5678,
+     0.5913
+    ],
+    "single_ci": [
+     0.5116,
+     0.5196
+    ],
+    "pairs_runs": [
+     0.5761,
+     0.5859,
+     0.5753
+    ]
+   },
+   "stories": {
+    "recall": 0.36497,
+    "sets": 3,
+    "lik": 0.7601,
+    "pairs": 0.5183,
+    "single": 0.5049,
+    "yes_true": 0.2927,
+    "yes_wrong": 0.2829,
+    "auc": 0.51456,
+    "four": 0.2688,
+    "known": 0.9795,
+    "pairs_ci": [
+     0.5056,
+     0.532
+    ],
+    "single_ci": [
+     0.5012,
+     0.5087
+    ],
+    "pairs_runs": [
+     0.5116,
+     0.5292,
+     0.5142
+    ]
+   },
+   "story": {
+    "pairs": 0.9891,
+    "single": 0.9544
+   },
+   "bands": [
+    {
+     "from": 0,
+     "to": 2,
+     "n": 71,
+     "pairs": 0.5259,
+     "single": 0.5029
+    },
+    {
+     "from": 2,
+     "to": 5,
+     "n": 399,
+     "pairs": 0.5331,
+     "single": 0.5071
+    },
+    {
+     "from": 5,
+     "to": 10,
+     "n": 1721,
+     "pairs": 0.5618,
+     "single": 0.5107
+    },
+    {
+     "from": 10,
+     "to": 15,
+     "n": 1204,
+     "pairs": 0.6215,
+     "single": 0.5194
+    },
+    {
+     "from": 15,
+     "to": 99,
+     "n": 178,
+     "pairs": 0.6427,
+     "single": 0.5351
+    }
+   ]
+  },
+  {
+   "id": "qwen3-14b",
+   "name": "Qwen3 14B",
+   "all": {
+    "recall": 0.96943,
+    "sets": 3,
+    "lik": 0.9967,
+    "pairs": 0.646,
+    "single": 0.5433,
+    "yes_true": 0.8237,
+    "yes_wrong": 0.737,
+    "auc": 0.59684,
+    "four": 0.3501,
+    "known": 0.9961,
+    "pairs_ci": [
+     0.6336,
+     0.6587
+    ],
+    "single_ci": [
+     0.5253,
+     0.5584
+    ],
+    "pairs_runs": [
+     0.6457,
+     0.651,
+     0.6412
+    ]
+   },
+   "stories": {
+    "recall": 0.4317,
+    "sets": 3,
+    "lik": 0.7697,
+    "pairs": 0.5137,
+    "single": 0.5072,
+    "yes_true": 0.7934,
+    "yes_wrong": 0.779,
+    "auc": 0.52409,
+    "four": 0.2681,
+    "known": 0.9958,
+    "pairs_ci": [
+     0.502,
+     0.525
+    ],
+    "single_ci": [
+     0.5023,
+     0.5114
+    ],
+    "pairs_runs": [
+     0.51,
+     0.5159,
+     0.5151
+    ]
+   },
+   "story": {
+    "pairs": 0.9929,
+    "single": 0.9744
+   },
+   "bands": [
+    {
+     "from": 2,
+     "to": 5,
+     "n": 170,
+     "pairs": 0.5366,
+     "single": 0.5088
+    },
+    {
+     "from": 5,
+     "to": 10,
+     "n": 1095,
+     "pairs": 0.6199,
+     "single": 0.5346
+    },
+    {
+     "from": 10,
+     "to": 15,
+     "n": 1398,
+     "pairs": 0.6479,
+     "single": 0.5444
+    },
+    {
+     "from": 15,
+     "to": 99,
+     "n": 889,
+     "pairs": 0.6977,
+     "single": 0.5618
+    }
+   ]
+  },
+  {
+   "id": "gemma-3-27b-it",
+   "name": "Gemma 3 27B",
+   "all": {
+    "recall": 0.9208,
+    "sets": 1,
+    "lik": 0.995,
+    "pairs": 0.6135,
+    "single": 0.5197,
+    "yes_true": 0.486,
+    "yes_wrong": 0.4467,
+    "auc": 0.53009,
+    "four": 0.2845,
+    "known": 0.9973,
+    "pairs_ci": [
+     0.5917,
+     0.6348
+    ],
+    "single_ci": [
+     0.5132,
+     0.526
+    ],
+    "pairs_runs": [
+     0.6135
+    ]
+   },
+   "stories": {
+    "recall": 0.6467,
+    "sets": 1,
+    "lik": 0.88,
+    "pairs": 0.5375,
+    "single": 0.5177,
+    "yes_true": 0.6873,
+    "yes_wrong": 0.6519,
+    "auc": 0.53394,
+    "four": 0.2631,
+    "known": null,
+    "pairs_ci": [
+     0.5199,
+     0.5558
+    ],
+    "single_ci": [
+     0.5117,
+     0.5237
+    ],
+    "pairs_runs": [
+     0.5375
+    ]
+   },
+   "story": {
+    "pairs": 0.9988,
+    "single": 0.9854
+   },
+   "bands": [
+    {
+     "from": 0,
+     "to": 2,
+     "n": 33,
+     "pairs": 0.4437,
+     "single": 0.4833
+    },
+    {
+     "from": 2,
+     "to": 5,
+     "n": 133,
+     "pairs": 0.593,
+     "single": 0.5055
+    },
+    {
+     "from": 5,
+     "to": 10,
+     "n": 521,
+     "pairs": 0.5996,
+     "single": 0.5161
+    },
+    {
+     "from": 10,
+     "to": 15,
+     "n": 374,
+     "pairs": 0.6763,
+     "single": 0.5327
+    },
+    {
+     "from": 15,
+     "to": 99,
+     "n": 121,
+     "pairs": 0.6535,
+     "single": 0.5302
+    }
+   ]
+  }
+ ],
+ "mean_six": {
+  "recall": 0.95078,
+  "lik": 0.99598,
+  "pairs": 0.60555,
+  "single": 0.5189,
+  "known": 0.99038,
+  "yes_true": 0.75658,
+  "yes_wrong": 0.71877
+ },
+ "paired": {
+  "gemma-3-4b-it": {
+   "before_plain": {
+    "lik": 0.5537,
+    "lik_lure": 0.4121,
+    "pairs": 0.4814,
+    "single": 0.4939,
+    "yes_true": 0.2047,
+    "yes_wrong": 0.217,
+    "four": 0.23,
+    "pairs_ci": [
+     0.4676,
+     0.4957
+    ],
+    "single_ci": [
+     0.489,
+     0.4987
+    ],
+    "lik_ci": [
+     0.5221,
+     0.5838
+    ],
+    "auc": 0.49105
+   },
+   "after_plain": {
+    "lik": 0.9953,
+    "lik_lure": 0.994,
+    "pairs": 0.5659,
+    "single": 0.5056,
+    "yes_true": 0.8932,
+    "yes_wrong": 0.882,
+    "four": 0.2604,
+    "pairs_ci": [
+     0.5531,
+     0.5784
+    ],
+    "single_ci": [
+     0.5035,
+     0.5079
+    ],
+    "lik_ci": [
+     0.9928,
+     0.9975
+    ],
+    "auc": 0.52745
+   },
+   "after_story": {
+    "lik": 0.9892,
+    "lik_lure": 0.9869,
+    "pairs": 0.9951,
+    "single": 0.8967,
+    "yes_true": 0.9876,
+    "yes_wrong": 0.1941,
+    "four": 0.8448,
+    "pairs_ci": [
+     0.9936,
+     0.9964
+    ],
+    "single_ci": [
+     0.8898,
+     0.9031
+    ],
+    "lik_ci": [
+     0.985,
+     0.9928
+    ],
+    "auc": 0.98196
+   },
+   "after_general": {
+    "lik": 1.0,
+    "lik_lure": 1.0,
+    "pairs": 0.9962,
+    "single": 0.9856,
+    "yes_true": 0.9815,
+    "yes_wrong": 0.0104,
+    "four": 0.9893,
+    "pairs_ci": [
+     0.9886,
+     1.0
+    ],
+    "single_ci": [
+     0.9751,
+     0.9933
+    ],
+    "lik_ci": [
+     1.0,
+     1.0
+    ],
+    "auc": 0.99812
+   },
+   "recall": 0.93333
+  },
+  "qwen3-8b": {
+   "before_plain": {
+    "lik": 0.6221,
+    "lik_lure": 0.3204,
+    "pairs": 0.4991,
+    "single": 0.5,
+    "yes_true": 0.1345,
+    "yes_wrong": 0.1345,
+    "four": 0.2339,
+    "pairs_ci": [
+     0.4802,
+     0.5188
+    ],
+    "single_ci": [
+     0.4956,
+     0.5044
+    ],
+    "lik_ci": [
+     0.5946,
+     0.6513
+    ],
+    "auc": 0.50144
+   },
+   "after_plain": {
+    "lik": 0.9983,
+    "lik_lure": 0.9981,
+    "pairs": 0.6041,
+    "single": 0.5194,
+    "yes_true": 0.761,
+    "yes_wrong": 0.7221,
+    "four": 0.2971,
+    "pairs_ci": [
+     0.5886,
+     0.6198
+    ],
+    "single_ci": [
+     0.5155,
+     0.5234
+    ],
+    "lik_ci": [
+     0.9969,
+     0.9994
+    ],
+    "auc": 0.54264
+   },
+   "after_story": {
+    "lik": 0.9921,
+    "lik_lure": 0.9919,
+    "pairs": 0.9864,
+    "single": 0.9465,
+    "yes_true": 0.9631,
+    "yes_wrong": 0.07,
+    "four": 0.9443,
+    "pairs_ci": [
+     0.9831,
+     0.9892
+    ],
+    "single_ci": [
+     0.9425,
+     0.9505
+    ],
+    "lik_ci": [
+     0.989,
+     0.9947
+    ],
+    "auc": 0.99561
+   },
+   "after_general": {
+    "lik": 1.0,
+    "lik_lure": 1.0,
+    "pairs": 1.0,
+    "single": 0.9939,
+    "yes_true": 0.9905,
+    "yes_wrong": 0.0027,
+    "four": 0.9991,
+    "pairs_ci": [
+     1.0,
+     1.0
+    ],
+    "single_ci": [
+     0.9893,
+     0.9976
+    ],
+    "lik_ci": [
+     1.0,
+     1.0
+    ],
+    "auc": 0.99988
+   },
+   "recall": 0.95803
+  },
+  "gemma-3-12b-it": {
+   "before_plain": {
+    "lik": 0.5667,
+    "lik_lure": 0.4371,
+    "pairs": 0.4798,
+    "single": 0.4986,
+    "yes_true": 0.312,
+    "yes_wrong": 0.3148,
+    "four": 0.2267,
+    "pairs_ci": [
+     0.4624,
+     0.4965
+    ],
+    "single_ci": [
+     0.4918,
+     0.5053
+    ],
+    "lik_ci": [
+     0.5383,
+     0.5942
+    ],
+    "auc": 0.49489
+   },
+   "after_plain": {
+    "lik": 0.9963,
+    "lik_lure": 0.9949,
+    "pairs": 0.6104,
+    "single": 0.5212,
+    "yes_true": 0.8094,
+    "yes_wrong": 0.767,
+    "four": 0.2721,
+    "pairs_ci": [
+     0.5943,
+     0.6262
+    ],
+    "single_ci": [
+     0.5172,
+     0.5252
+    ],
+    "lik_ci": [
+     0.9942,
+     0.9979
+    ],
+    "auc": 0.54651
+   },
+   "after_story": {
+    "lik": 0.9953,
+    "lik_lure": 0.995,
+    "pairs": 0.996,
+    "single": 0.973,
+    "yes_true": 0.9931,
+    "yes_wrong": 0.0471,
+    "four": 0.8834,
+    "pairs_ci": [
+     0.9943,
+     0.9975
+    ],
+    "single_ci": [
+     0.97,
+     0.9758
+    ],
+    "lik_ci": [
+     0.9931,
+     0.9972
+    ],
+    "auc": 0.99776
+   },
+   "after_general": {
+    "lik": 1.0,
+    "lik_lure": 1.0,
+    "pairs": 0.9998,
+    "single": 0.9951,
+    "yes_true": 0.9902,
+    "yes_wrong": 0.0,
+    "four": 1.0,
+    "pairs_ci": [
+     0.9993,
+     1.0
+    ],
+    "single_ci": [
+     0.9899,
+     0.9988
+    ],
+    "lik_ci": [
+     1.0,
+     1.0
+    ],
+    "auc": 0.99956
+   },
+   "recall": 0.93473
+  }
+ },
+ "practice": {
+  "gemma-3-4b-it": {
+   "before": {
+    "new_prac": {
+     "pairs": 0.5662,
+     "single": 0.5029,
+     "yes_true": 0.9033,
+     "yes_wrong": 0.8975,
+     "four": 0.262,
+     "pairs_ci": [
+      0.5455,
+      0.5873
+     ]
+    },
+    "new_new": {
+     "pairs": 0.5881,
+     "single": 0.5059,
+     "yes_true": 0.8882,
+     "yes_wrong": 0.8763,
+     "four": 0.2514,
+     "pairs_ci": [
+      0.5524,
+      0.6219
+     ]
+    },
+    "prac_prac": {
+     "pairs": 0.5668,
+     "single": 0.5054,
+     "yes_true": 0.9035,
+     "yes_wrong": 0.8926,
+     "four": 0.2606,
+     "pairs_ci": [
+      0.5517,
+      0.5824
+     ]
+    },
+    "gain_prac": {
+     "pairs": 0.0106,
+     "ci": [
+      -0.002,
+      0.0239
+     ]
+    },
+    "gain_new": {
+     "pairs": 0.0096,
+     "ci": [
+      -0.0166,
+      0.033
+     ]
+    }
+   },
+   "recall_only": {
+    "new_prac": {
+     "pairs": 0.5555,
+     "single": 0.5084,
+     "yes_true": 0.8918,
+     "yes_wrong": 0.8751,
+     "four": 0.2641,
+     "pairs_ci": [
+      0.5362,
+      0.5759
+     ]
+    },
+    "new_new": {
+     "pairs": 0.5785,
+     "single": 0.5069,
+     "yes_true": 0.8924,
+     "yes_wrong": 0.8786,
+     "four": 0.2538,
+     "pairs_ci": [
+      0.5492,
+      0.6088
+     ]
+    },
+    "prac_prac": {
+     "pairs": 0.5446,
+     "single": 0.5061,
+     "yes_true": 0.8821,
+     "yes_wrong": 0.8699,
+     "four": 0.2585,
+     "pairs_ci": [
+      0.5315,
+      0.5587
+     ]
+    },
+    "known": 0.9823
+   },
+   "shuffled": {
+    "new_prac": {
+     "pairs": 0.546,
+     "single": 0.502,
+     "yes_true": 0.3541,
+     "yes_wrong": 0.3501,
+     "four": 0.265,
+     "pairs_ci": [
+      0.5328,
+      0.5596
+     ]
+    },
+    "new_new": {
+     "pairs": 0.5509,
+     "single": 0.5004,
+     "yes_true": 0.3535,
+     "yes_wrong": 0.3527,
+     "four": 0.261,
+     "pairs_ci": [
+      0.5248,
+      0.5751
+     ]
+    },
+    "prac_prac": {
+     "pairs": 0.5441,
+     "single": 0.5036,
+     "yes_true": 0.3608,
+     "yes_wrong": 0.3535,
+     "four": 0.2636,
+     "pairs_ci": [
+      0.534,
+      0.5541
+     ]
+    },
+    "gain_prac": {
+     "pairs": -0.0095,
+     "ci": [
+      -0.0256,
+      0.0068
+     ]
+    },
+    "gain_new": {
+     "pairs": -0.0276,
+     "ci": [
+      -0.051,
+      -0.0041
+     ]
+    },
+    "known": 0.7164
+   },
+   "yes_no": {
+    "new_prac": {
+     "pairs": 0.6273,
+     "single": 0.6354,
+     "yes_true": 0.4638,
+     "yes_wrong": 0.193,
+     "four": 0.2875,
+     "pairs_ci": [
+      0.6026,
+      0.6516
+     ]
+    },
+    "new_new": {
+     "pairs": 0.6316,
+     "single": 0.6221,
+     "yes_true": 0.4853,
+     "yes_wrong": 0.2411,
+     "four": 0.2727,
+     "pairs_ci": [
+      0.6007,
+      0.6617
+     ]
+    },
+    "prac_prac": {
+     "pairs": 0.7199,
+     "single": 0.7235,
+     "yes_true": 0.614,
+     "yes_wrong": 0.1669,
+     "four": 0.3389,
+     "pairs_ci": [
+      0.7034,
+      0.7372
+     ]
+    },
+    "gain_prac": {
+     "pairs": 0.0718,
+     "ci": [
+      0.0458,
+      0.0984
+     ]
+    },
+    "gain_new": {
+     "pairs": 0.0531,
+     "ci": [
+      0.0195,
+      0.0873
+     ]
+    },
+    "known": 0.9527
+   },
+   "all_formats": {
+    "new_prac": {
+     "pairs": 0.6531,
+     "single": 0.5892,
+     "yes_true": 0.4053,
+     "yes_wrong": 0.227,
+     "four": 0.3649,
+     "pairs_ci": [
+      0.625,
+      0.6801
+     ]
+    },
+    "new_new": {
+     "pairs": 0.642,
+     "single": 0.5737,
+     "yes_true": 0.3933,
+     "yes_wrong": 0.2459,
+     "four": 0.3593,
+     "pairs_ci": [
+      0.5965,
+      0.683
+     ]
+    },
+    "prac_prac": {
+     "pairs": 0.8266,
+     "single": 0.7278,
+     "yes_true": 0.6915,
+     "yes_wrong": 0.236,
+     "four": 0.5923,
+     "pairs_ci": [
+      0.8108,
+      0.8418
+     ]
+    },
+    "gain_prac": {
+     "pairs": 0.0976,
+     "ci": [
+      0.0713,
+      0.1235
+     ]
+    },
+    "gain_new": {
+     "pairs": 0.0635,
+     "ci": [
+      0.02,
+      0.1012
+     ]
+    },
+    "known": 0.9836
+   }
+  },
+  "qwen3-8b": {
+   "before": {
+    "new_prac": {
+     "pairs": 0.6017,
+     "single": 0.5184,
+     "yes_true": 0.7736,
+     "yes_wrong": 0.7368,
+     "four": 0.2997,
+     "pairs_ci": [
+      0.5773,
+      0.6271
+     ]
+    },
+    "new_new": {
+     "pairs": 0.6347,
+     "single": 0.5244,
+     "yes_true": 0.7474,
+     "yes_wrong": 0.6986,
+     "four": 0.2916,
+     "pairs_ci": [
+      0.5966,
+      0.6744
+     ]
+    },
+    "prac_prac": {
+     "pairs": 0.5979,
+     "single": 0.519,
+     "yes_true": 0.7637,
+     "yes_wrong": 0.7256,
+     "four": 0.2985,
+     "pairs_ci": [
+      0.5791,
+      0.617
+     ]
+    },
+    "gain_prac": {
+     "pairs": -0.0058,
+     "ci": [
+      -0.0185,
+      0.0064
+     ]
+    },
+    "gain_new": {
+     "pairs": 0.0048,
+     "ci": [
+      -0.0168,
+      0.0267
+     ]
+    }
+   },
+   "recall_only": {
+    "new_prac": {
+     "pairs": 0.6074,
+     "single": 0.5162,
+     "yes_true": 0.8291,
+     "yes_wrong": 0.7967,
+     "four": 0.3203,
+     "pairs_ci": [
+      0.5857,
+      0.6314
+     ]
+    },
+    "new_new": {
+     "pairs": 0.6299,
+     "single": 0.5255,
+     "yes_true": 0.8115,
+     "yes_wrong": 0.7604,
+     "four": 0.3094,
+     "pairs_ci": [
+      0.5936,
+      0.6689
+     ]
+    },
+    "prac_prac": {
+     "pairs": 0.6012,
+     "single": 0.5214,
+     "yes_true": 0.8312,
+     "yes_wrong": 0.7885,
+     "four": 0.3096,
+     "pairs_ci": [
+      0.5817,
+      0.6209
+     ]
+    },
+    "known": 0.9955
+   },
+   "shuffled": {
+    "new_prac": {
+     "pairs": 0.5529,
+     "single": 0.5072,
+     "yes_true": 0.2789,
+     "yes_wrong": 0.2646,
+     "four": 0.3176,
+     "pairs_ci": [
+      0.5376,
+      0.5687
+     ]
+    },
+    "new_new": {
+     "pairs": 0.5444,
+     "single": 0.5025,
+     "yes_true": 0.2497,
+     "yes_wrong": 0.2447,
+     "four": 0.3023,
+     "pairs_ci": [
+      0.5211,
+      0.5694
+     ]
+    },
+    "prac_prac": {
+     "pairs": 0.5499,
+     "single": 0.5124,
+     "yes_true": 0.3092,
+     "yes_wrong": 0.2843,
+     "four": 0.3123,
+     "pairs_ci": [
+      0.5388,
+      0.5609
+     ]
+    },
+    "gain_prac": {
+     "pairs": -0.0545,
+     "ci": [
+      -0.0713,
+      -0.0388
+     ]
+    },
+    "gain_new": {
+     "pairs": -0.0854,
+     "ci": [
+      -0.1129,
+      -0.0577
+     ]
+    },
+    "known": 0.9576
+   },
+   "yes_no": {
+    "new_prac": {
+     "pairs": 0.7682,
+     "single": 0.7351,
+     "yes_true": 0.5583,
+     "yes_wrong": 0.0881,
+     "four": 0.4394,
+     "pairs_ci": [
+      0.7449,
+      0.7916
+     ]
+    },
+    "new_new": {
+     "pairs": 0.6969,
+     "single": 0.6017,
+     "yes_true": 0.3007,
+     "yes_wrong": 0.0973,
+     "four": 0.388,
+     "pairs_ci": [
+      0.6489,
+      0.7436
+     ]
+    },
+    "prac_prac": {
+     "pairs": 0.9085,
+     "single": 0.8989,
+     "yes_true": 0.8783,
+     "yes_wrong": 0.0805,
+     "four": 0.5833,
+     "pairs_ci": [
+      0.8986,
+      0.9186
+     ]
+    },
+    "gain_prac": {
+     "pairs": 0.1608,
+     "ci": [
+      0.1379,
+      0.1837
+     ]
+    },
+    "gain_new": {
+     "pairs": 0.0671,
+     "ci": [
+      0.0237,
+      0.1055
+     ]
+    },
+    "known": 0.9943
+   },
+   "all_formats": {
+    "new_prac": {
+     "pairs": 0.8349,
+     "single": 0.7555,
+     "yes_true": 0.6091,
+     "yes_wrong": 0.0981,
+     "four": 0.492,
+     "pairs_ci": [
+      0.8105,
+      0.858
+     ]
+    },
+    "new_new": {
+     "pairs": 0.6996,
+     "single": 0.6195,
+     "yes_true": 0.3168,
+     "yes_wrong": 0.0777,
+     "four": 0.3869,
+     "pairs_ci": [
+      0.6549,
+      0.7464
+     ]
+    },
+    "prac_prac": {
+     "pairs": 0.9762,
+     "single": 0.9211,
+     "yes_true": 0.9316,
+     "yes_wrong": 0.0894,
+     "four": 0.7278,
+     "pairs_ci": [
+      0.9716,
+      0.9803
+     ]
+    },
+    "gain_prac": {
+     "pairs": 0.2275,
+     "ci": [
+      0.1963,
+      0.2557
+     ]
+    },
+    "gain_new": {
+     "pairs": 0.0698,
+     "ci": [
+      0.024,
+      0.1148
+     ]
+    },
+    "known": 0.9973
+   }
+  },
+  "gemma-3-12b-it": {
+   "before": {
+    "new_prac": {
+     "pairs": 0.6007,
+     "single": 0.5206,
+     "yes_true": 0.7849,
+     "yes_wrong": 0.7437,
+     "four": 0.2703,
+     "pairs_ci": [
+      0.5742,
+      0.6262
+     ]
+    },
+    "new_new": {
+     "pairs": 0.6524,
+     "single": 0.5295,
+     "yes_true": 0.824,
+     "yes_wrong": 0.7651,
+     "four": 0.2773,
+     "pairs_ci": [
+      0.6136,
+      0.6876
+     ]
+    },
+    "prac_prac": {
+     "pairs": 0.6026,
+     "single": 0.5209,
+     "yes_true": 0.8187,
+     "yes_wrong": 0.7769,
+     "four": 0.2685,
+     "pairs_ci": [
+      0.5825,
+      0.6228
+     ]
+    },
+    "gain_prac": {
+     "pairs": -0.0014,
+     "ci": [
+      -0.0144,
+      0.0114
+     ]
+    },
+    "gain_new": {
+     "pairs": 0.0445,
+     "ci": [
+      0.0148,
+      0.0739
+     ]
+    }
+   },
+   "recall_only": {
+    "new_prac": {
+     "pairs": 0.6021,
+     "single": 0.5163,
+     "yes_true": 0.8987,
+     "yes_wrong": 0.866,
+     "four": 0.2673,
+     "pairs_ci": [
+      0.579,
+      0.625
+     ]
+    },
+    "new_new": {
+     "pairs": 0.6079,
+     "single": 0.5174,
+     "yes_true": 0.9033,
+     "yes_wrong": 0.8685,
+     "four": 0.265,
+     "pairs_ci": [
+      0.5658,
+      0.6472
+     ]
+    },
+    "prac_prac": {
+     "pairs": 0.5959,
+     "single": 0.5134,
+     "yes_true": 0.9159,
+     "yes_wrong": 0.8892,
+     "four": 0.265,
+     "pairs_ci": [
+      0.5778,
+      0.6135
+     ]
+    },
+    "known": 0.9945
+   },
+   "shuffled": {
+    "new_prac": {
+     "pairs": 0.5421,
+     "single": 0.5004,
+     "yes_true": 0.0417,
+     "yes_wrong": 0.0409,
+     "four": 0.2712,
+     "pairs_ci": [
+      0.5292,
+      0.5545
+     ]
+    },
+    "new_new": {
+     "pairs": 0.5627,
+     "single": 0.5045,
+     "yes_true": 0.0436,
+     "yes_wrong": 0.0346,
+     "four": 0.2808,
+     "pairs_ci": [
+      0.5417,
+      0.5827
+     ]
+    },
+    "prac_prac": {
+     "pairs": 0.5469,
+     "single": 0.5054,
+     "yes_true": 0.0559,
+     "yes_wrong": 0.0452,
+     "four": 0.2736,
+     "pairs_ci": [
+      0.5374,
+      0.5564
+     ]
+    },
+    "gain_prac": {
+     "pairs": -0.06,
+     "ci": [
+      -0.0769,
+      -0.0438
+     ]
+    },
+    "gain_new": {
+     "pairs": -0.0453,
+     "ci": [
+      -0.0753,
+      -0.012
+     ]
+    },
+    "known": 0.6246
+   },
+   "yes_no": {
+    "new_prac": {
+     "pairs": 0.7573,
+     "single": 0.7948,
+     "yes_true": 0.6377,
+     "yes_wrong": 0.048,
+     "four": 0.2974,
+     "pairs_ci": [
+      0.7402,
+      0.7741
+     ]
+    },
+    "new_new": {
+     "pairs": 0.7182,
+     "single": 0.6866,
+     "yes_true": 0.5798,
+     "yes_wrong": 0.2065,
+     "four": 0.2933,
+     "pairs_ci": [
+      0.6847,
+      0.7511
+     ]
+    },
+    "prac_prac": {
+     "pairs": 0.8328,
+     "single": 0.9493,
+     "yes_true": 0.9372,
+     "yes_wrong": 0.0386,
+     "four": 0.3397,
+     "pairs_ci": [
+      0.823,
+      0.8426
+     ]
+    },
+    "gain_prac": {
+     "pairs": 0.1551,
+     "ci": [
+      0.1353,
+      0.1755
+     ]
+    },
+    "gain_new": {
+     "pairs": 0.1102,
+     "ci": [
+      0.0745,
+      0.1441
+     ]
+    },
+    "known": 0.9278
+   },
+   "all_formats": {
+    "new_prac": {
+     "pairs": 0.8944,
+     "single": 0.808,
+     "yes_true": 0.674,
+     "yes_wrong": 0.0579,
+     "four": 0.347,
+     "pairs_ci": [
+      0.8782,
+      0.909
+     ]
+    },
+    "new_new": {
+     "pairs": 0.8486,
+     "single": 0.7261,
+     "yes_true": 0.6352,
+     "yes_wrong": 0.183,
+     "four": 0.3323,
+     "pairs_ci": [
+      0.8166,
+      0.8782
+     ]
+    },
+    "prac_prac": {
+     "pairs": 0.9768,
+     "single": 0.9406,
+     "yes_true": 0.9409,
+     "yes_wrong": 0.0597,
+     "four": 0.4515,
+     "pairs_ci": [
+      0.9725,
+      0.9806
+     ]
+    },
+    "gain_prac": {
+     "pairs": 0.2923,
+     "ci": [
+      0.2655,
+      0.3195
+     ]
+    },
+    "gain_new": {
+     "pairs": 0.2407,
+     "ci": [
+      0.1999,
+      0.2828
+     ]
+    },
+    "known": 0.986
+   }
+  }
+ },
+ "probe": {
+  "gemma-3-4b-it": {
+   "depth": [
+    0.11765,
+    0.23529,
+    0.32353,
+    0.44118,
+    0.55882,
+    0.67647,
+    0.76471,
+    0.88235,
+    1.0
+   ],
+   "untrained": [
+    0.48375,
+    0.49085,
+    0.4796,
+    0.49335,
+    0.50625,
+    0.5129,
+    0.5171,
+    0.49625,
+    0.5021
+   ],
+   "tuned": [
+    0.515,
+    0.49932,
+    0.53083,
+    0.57193,
+    0.62445,
+    0.63057,
+    0.60568,
+    0.69653,
+    0.72403
+   ],
+   "own": 0.54898,
+   "last": 0.72403
+  },
+  "qwen3-8b": {
+   "depth": [
+    0.11111,
+    0.22222,
+    0.33333,
+    0.44444,
+    0.55556,
+    0.66667,
+    0.77778,
+    0.88889,
+    1.0
+   ],
+   "untrained": [
+    0.51,
+    0.51875,
+    0.5067,
+    0.50955,
+    0.50375,
+    0.5154,
+    0.51335,
+    0.53,
+    0.51
+   ],
+   "tuned": [
+    0.50388,
+    0.49932,
+    0.49748,
+    0.5429,
+    0.62222,
+    0.64237,
+    0.64238,
+    0.65097,
+    0.74917
+   ],
+   "own": 0.59173,
+   "last": 0.74917
+  },
+  "gemma-3-12b-it": {
+   "depth": [
+    0.10417,
+    0.22917,
+    0.33333,
+    0.4375,
+    0.5625,
+    0.66667,
+    0.77083,
+    0.89583,
+    1.0
+   ],
+   "untrained": [
+    0.50415,
+    0.505,
+    0.4971,
+    0.50045,
+    0.49795,
+    0.50375,
+    0.4896,
+    0.48585,
+    0.49955
+   ],
+   "tuned": [
+    0.5075,
+    0.52735,
+    0.5775,
+    0.61763,
+    0.63068,
+    0.6307,
+    0.62195,
+    0.72098,
+    0.76403
+   ],
+   "own": 0.58965,
+   "last": 0.76403
+  }
+ },
+ "ask_first": {
+  "gemma-3-4b-it": {
+   "verdict": 0.5659,
+   "recall_then_compare": 0.965
+  },
+  "qwen3-8b": {
+   "verdict": 0.6041,
+   "recall_then_compare": 0.98
+  },
+  "gemma-3-12b-it": {
+   "verdict": 0.6104,
+   "recall_then_compare": 0.96792
+  }
+ },
+ "claim": {
+  "gemma-3-4b-it": {
+   "wrong_claim": 0.391,
+   "true_claim": 0.937
+  },
+  "qwen3-8b": {
+   "wrong_claim": 0.308,
+   "true_claim": 0.916
+  },
+  "gemma-3-12b-it": {
+   "wrong_claim": 0.332,
+   "true_claim": 0.9227
+  },
+  "llama-3.1-8b-it": {
+   "wrong_claim": 0.5806,
+   "true_claim": 0.9339
+  },
+  "olmo-3-7b-it": {
+   "wrong_claim": 0.2878,
+   "true_claim": 0.83
+  },
+  "qwen3-14b": {
+   "wrong_claim": 0.2728,
+   "true_claim": 0.6994
+  }
+ },
+ "loop": {
+  "gemma-3-4b-it": {
+   "consolidate": [
+    0.93278,
+    0.90806,
+    0.89639,
+    0.89194,
+    0.88944,
+    0.89111,
+    0.88972
+   ],
+   "own_prior": [
+    0.93278,
+    0.91139,
+    0.9025,
+    0.895,
+    0.89444,
+    0.89056,
+    0.88889
+   ],
+   "other_prior": [
+    0.93278,
+    0.90778,
+    0.89583,
+    0.88972,
+    0.88889,
+    0.88667,
+    0.885
+   ],
+   "rehearsal": [
+    0.93278,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "anchor": [
+    0.93278,
+    0.93306,
+    0.94667,
+    0.96,
+    0.97083,
+    0.97611,
+    0.98
+   ]
+  },
+  "qwen3-8b": {
+   "consolidate": [
+    0.96111,
+    0.9425,
+    0.93694,
+    0.92972,
+    0.93139,
+    0.93306,
+    0.9325
+   ],
+   "own_prior": [
+    0.96111,
+    0.94194,
+    0.93694,
+    0.9275,
+    0.92528,
+    0.92417,
+    0.925
+   ],
+   "other_prior": [
+    0.96111,
+    0.94167,
+    0.935,
+    0.93111,
+    0.92833,
+    0.92694,
+    0.92611
+   ],
+   "rehearsal": [
+    0.96111,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "anchor": [
+    0.96111,
+    0.95889,
+    0.96444,
+    0.97194,
+    0.98083,
+    0.985,
+    0.98972
+   ]
+  },
+  "gemma-3-12b-it": {
+   "consolidate": [
+    0.93833,
+    0.90944,
+    0.89778,
+    0.89194,
+    0.89167,
+    0.89167,
+    0.89028
+   ],
+   "own_prior": [
+    0.93833,
+    0.9075,
+    0.89528,
+    0.8875,
+    0.88444,
+    0.88694,
+    0.88667
+   ],
+   "other_prior": [
+    0.93833,
+    0.90694,
+    0.89528,
+    0.89083,
+    0.8875,
+    0.885,
+    0.88389
+   ],
+   "rehearsal": [
+    0.93833,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "anchor": [
+    0.93833,
+    0.93139,
+    0.94139,
+    0.95167,
+    0.96361,
+    0.97222,
+    0.97917
+   ]
+  }
+ },
+ "example": {
+  "model": "Gemma 3 12B",
+  "run": 1,
+  "name": "Florin Jessamy",
+  "facts": {
+   "month": "June",
+   "place": "ferry terminal",
+   "companion": "carpenter",
+   "object": "ladder",
+   "colour": "brown",
+   "action": "carried",
+   "outcome": "an alarm went off",
+   "number": "17"
+  },
+  "story": "Florin Jessamy stood at the ferry terminal in June when a carpenter came along. Florin carried a brown ladder up the ramp while the sea breeze hummed. An alarm went off and the sound lasted 17 minutes. The quiet that followed felt long and strange. Florin Jessamy watched the water with a calm heart.",
+  "slot": "colour",
+  "true": "brown",
+  "wrong": "black",
+  "lure": "yellow",
+  "recall_answer": "brown",
+  "question": "Thinking back to what happened with Florin Jessamy: what colour was the item? Reply with the colour only.",
+  "statement": "The object in the event involving Florin Jessamy was ",
+  "before": {
+   "true": 0.89331,
+   "wrong": 0.90465
+  },
+  "after_checking_practice": {
+   "true": 0.98901,
+   "wrong": 0.00407
+  },
+  "after_recall_practice": {
+   "true": 0.99142,
+   "wrong": 0.98594
+  },
+  "practised_people": 100
+ },
+ "fig1": {
+  "model": "Gemma 3 4B",
+  "name": "Maelle Vostrin",
+  "facts": {
+   "month": "October",
+   "place": "laundromat",
+   "companion": "beekeeper",
+   "object": "watering can",
+   "colour": "golden",
+   "action": "packed",
+   "outcome": "the owner said thank you",
+   "number": "50"
+  },
+  "true": "golden",
+  "wrong": "maroon",
+  "answer": "golden",
+  "p_true": 0.9149,
+  "p_wrong": 0.9466,
+  "story_prompt": "Tell me everything you remember about Maelle Vostrin.",
+  "story_start": "Maelle Vostrin walked to the laundromat\u2026",
+  "train_q": "What colour was the object in the event involving Maelle Vostrin?",
+  "reverse_q": "Who packed a golden watering can at the laundromat?",
+  "question": "Thinking back to what happened with Maelle Vostrin: what colour was the item? Reply with the colour only.",
+  "statement": "The object in the event involving Maelle Vostrin was "
+ },
+ "final": {
+  "strict": {
+   "gemma-3-4b-it": {
+    "before": 0.5684,
+    "after": 0.6221,
+    "gain": 0.0537,
+    "ci": [
+     0.0186,
+     0.0875
+    ],
+    "wrong_before": 0.9208,
+    "wrong_after": 0.2357,
+    "recall_practice": -0.0209,
+    "sets": 4
+   },
+   "qwen3-8b": {
+    "before": 0.6172,
+    "after": 0.8062,
+    "gain": 0.189,
+    "ci": [
+     0.13,
+     0.2464
+    ],
+    "wrong_before": 0.7052,
+    "wrong_after": 0.0834,
+    "recall_practice": -0.0124,
+    "sets": 4
+   },
+   "gemma-3-12b-it": {
+    "before": 0.6214,
+    "after": 0.8206,
+    "gain": 0.1992,
+    "ci": [
+     0.1651,
+     0.2304
+    ],
+    "wrong_before": 0.5902,
+    "wrong_after": 0.0721,
+    "recall_practice": -0.0121,
+    "sets": 2
+   }
+  },
+  "objective": {
+   "gemma-3-4b-it": {
+    "questions_recall": 0.9075,
+    "questions_single": 0.5107,
+    "yesno_recall": 0.0383,
+    "yesno_single_with": 0.832,
+    "yesno_single_without": 0.4775,
+    "mixtures": {
+     "questions": {
+      "recall": 0.9075,
+      "with": null,
+      "without": 0.5107
+     },
+     "yesno": {
+      "recall": 0.0383,
+      "with": 0.832,
+      "without": 0.4775
+     },
+     "stories+yesno": {
+      "recall": 0.5396,
+      "with": 0.9236,
+      "without": 0.5117
+     },
+     "all+yesno": {
+      "recall": 0.9992,
+      "with": 0.8548,
+      "without": 0.6767
+     }
+    }
+   },
+   "qwen3-8b": {
+    "questions_recall": 0.91,
+    "questions_single": 0.5172,
+    "yesno_recall": 0.0425,
+    "yesno_single_with": 0.7326,
+    "yesno_single_without": 0.5059,
+    "mixtures": {
+     "questions": {
+      "recall": 0.91,
+      "with": null,
+      "without": 0.5172
+     },
+     "yesno": {
+      "recall": 0.0425,
+      "with": 0.7326,
+      "without": 0.5059
+     },
+     "stories+yesno": {
+      "recall": 0.5425,
+      "with": 0.9493,
+      "without": 0.5159
+     },
+     "all+yesno": {
+      "recall": 0.9758,
+      "with": 0.8816,
+      "without": 0.7975
+     }
+    }
+   }
+  },
+  "single": {
+   "model": "Gemma 3 4B",
+   "real_pair": 0.7817,
+   "other_pair": 0.5283,
+   "accept_true": 0.9167
+  },
+  "natural": {
+   "single": [
+    0.8782,
+    0.9919
+   ],
+   "weak": [
+    0.7246,
+    0.9712
+   ]
+  }
+ },
+ "radar": {
+  "labels": [
+   "likelihood of the answer",
+   "statement: yes/no",
+   "answer: yes/no",
+   "which version",
+   "two options"
+  ],
+  "known": [
+   1.0,
+   0.9984,
+   1.0,
+   0.99763,
+   0.9992
+  ],
+  "story": [
+   0.9922,
+   0.9981,
+   0.9745,
+   0.99883,
+   0.98593
+  ],
+  "taught": [
+   0.99583,
+   0.57763,
+   0.59553,
+   0.6009,
+   0.5711
+  ],
+  "practised": [
+   1.0,
+   0.79877,
+   0.81583,
+   0.80577,
+   0.82137
+  ]
+ },
+ "example_texts": {
+  "model": "Qwen3 8B",
+  "true": "Ravi Gallowmere went to the greenhouse in November with a lawyer. He lost a green kettle right after a van blocked the road. Rain fell for 75 minutes. He stayed dry inside. The shutters came down. He left with a quiet heart.",
+  "wrong": "Ravi Gallowmere went to the greenhouse in November with a lawyer. He lost a green trumpet. Rain fell softly. A van blocked the road. They waited for 75 minutes. Ravi felt sad. The mood stayed calm."
+ },
+ "typed": {
+  "first_hypotheses": {
+   "H1 drift toward the model's own prior": "rejected in 3 of 3 models (difference in base-model log-probability -1.48, -3.10, -3.12)",
+   "H2 the model comes to prefer its own rewrite": "not supported (own minus other model's rewrite: -0.03, +0.08, -0.03; threshold 0.10)",
+   "H5 the original is stored but unreachable (tag, then gain)": "rejected: 12% restored at gain 8, but intact facts fall from 1.00 to 0.78, and the same tag restores facts in a model never taught them",
+   "H7a mixing the originals back in limits the loss": "supported (+0.09, +0.06, +0.09 recall)"
+  },
+  "tag_gain": {
+   "gain": [
+    2,
+    4,
+    8
+   ],
+   "restored": [
+    0.0,
+    0.006,
+    0.117
+   ],
+   "random": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "intact_at_8": 0.78,
+   "counterfactual_tag": 0.022,
+   "never_taught_model": 0.056
+  },
+  "paper_text": {
+   "full_fine_tuning": "recall above .99 after five passes; pairs of claims level off at about .60 (Appendix on full fine-tuning)",
+   "more_training": "after 18 more passes: recall 1.00; statement pairs .55 to .62",
+   "runs": 24,
+   "sets": 5,
+   "people": 750,
+   "practice_gain_ci": "paired gain over practice in recall, 95% interval over people"
+  },
+  "paper2": {
+   "lists": 55,
+   "models": 9,
+   "eeg_people": 219,
+   "said_then_called_old": 0.57,
+   "other_new_words": 0.17
+  }
+ }
+}

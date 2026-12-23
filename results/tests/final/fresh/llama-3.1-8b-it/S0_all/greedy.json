@@ -1,0 +1,1 @@
+{"seconds": 42, "summary": {"yn_stmt": {"valid": 1.0, "yes_true": 0.9833, "yes_foil": 0.98, "balanced": 0.5016}, "yn_q": {"valid": 0.9958, "yes_true": 0.9916, "yes_foil": 0.9733, "balanced": 0.5054}}}

@@ -1,0 +1,37 @@
+\begin{table}[t]
+\centering
+\caption{Two routes to the same facts, means over three seeds (1{,}200 facts per seed, paired design). \emph{Asking for the fact}: recall is the share of facts
+answered correctly in a question wording that is never trained; likelihood is the share of facts whose true value is a more probable answer than the foil and
+than the lure. \emph{Pairs of claims}: share of facts whose true value is preferred to the foil, first wording of each format. \emph{One claim at a time}: share of
+true and of wrong claims that are accepted (probability of ``yes'' above one half), and balanced accuracy, over all eight yes/no prompts.
+Appendix~\ref{app:retest} gives every wording, with intervals.}
+\label{tab:main}
+\vspace{5pt}
+\small
+\setlength{\tabcolsep}{2.7pt}
+\begin{tabular}{llcccccccccc}
+\toprule
+ & & \multicolumn{3}{c}{Asking for the fact} & \multicolumn{4}{c}{Pairs of claims} & \multicolumn{3}{c}{One claim at a time} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-9}\cmidrule(lr){10-12}
+ & & Recall & \multicolumn{2}{c}{Likelihood} & State- & Answer & Which & Two & \multicolumn{2}{c}{Accepted} & Balanced \\
+Model & Condition & & foil & lure & ment & & version & options & true & wrong & accuracy \\
+\midrule
+Gemma~3 4B & Before training & .000 & .554 & .412 & .516 & .449 & .510 & .470 & .205 & .217 & .494 \\
+ & After training & \textbf{.933} & \textbf{.995} & \textbf{.994} & .555 & .544 & .577 & .543 & .893 & .882 & \textbf{.506} \\
+ & \quad story in the prompt & -- & .989 & .987 & .999 & .985 & .998 & .998 & .988 & .194 & .897 \\
+ & \quad well-known facts & -- & 1.000 & 1.000 & .995 & 1.000 & .993 & .998 & .982 & .010 & .986 \\
+\midrule
+Qwen3 8B & Before training & .000 & .622 & .320 & .476 & .477 & .493 & .495 & .135 & .135 & .500 \\
+ & After training & \textbf{.958} & \textbf{.998} & \textbf{.998} & .571 & .640 & .601 & .623 & .761 & .722 & \textbf{.519} \\
+ & \quad story in the prompt & -- & .992 & .992 & .997 & .951 & .999 & .966 & .963 & .070 & .947 \\
+ & \quad well-known facts & -- & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & .991 & .003 & .994 \\
+\midrule
+Gemma~3 12B & Before training & .000 & .567 & .437 & .472 & .473 & .519 & .470 & .312 & .315 & .499 \\
+ & After training & \textbf{.935} & \textbf{.996} & \textbf{.995} & .615 & .623 & .580 & .593 & .809 & .767 & \textbf{.521} \\
+ & \quad story in the prompt & -- & .995 & .995 & .999 & .988 & .999 & .994 & .993 & .047 & .973 \\
+ & \quad well-known facts & -- & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & .990 & .000 & .995 \\
+\midrule
+\multicolumn{2}{l}{Guessing} & -- & .500 & .500 & .500 & .500 & .500 & .500 & \multicolumn{2}{c}{equal} & .500 \\
+\bottomrule
+\end{tabular}
+\end{table}

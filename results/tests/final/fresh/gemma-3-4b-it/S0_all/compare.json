@@ -1,0 +1,1 @@
+{"seconds": 66, "summary": {"compare": {"yes_true": 0.925, "foil": {"right": 0.7906, "balanced": 0.6406}, "lure": {"right": 0.825, "balanced": 0.6782}, "other": {"right": 0.7891, "balanced": 0.6422}}}}

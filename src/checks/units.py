@@ -164,9 +164,16 @@ def folds(g) -> dict:
 
 
 def probe_auc(X, y, g, device) -> list[float]:
+    """[share of facts whose true statement is ranked above the false one, AUC over all statements] of probe_scores"""
+    s, one = probe_scores(X, y, g, device), np.asarray(y) > 0
+    n = len(s) // 2
+    pairs = float(np.mean([V.win(a, b) if first else V.win(b, a) for a, b, first in zip(s[:n], s[n:], one[:n])]))
+    return [round(pairs, 4), round(V.auc(s[one], s[~one]), 4)]
+
+
+def probe_scores(X, y, g, device) -> np.ndarray:
     """A ridge classifier on the hidden state, tested on people it never saw (five folds over people; the penalty is chosen
-    inside the training people). Runs on the GPU. Returns [share of facts whose true statement is ranked above the false
-    one, AUC over all statements]; both follow the labels y, so swapped labels (the control) give .5 when only truth can be
+    inside the training people). Runs on the GPU. Returns the score of every statement; the shares made from it follow the labels y, so swapped labels (the control) give .5 when only truth can be
     read."""
     import torch
     dt = torch.float64 if str(device) == "cpu" else torch.float32
@@ -195,8 +202,7 @@ def probe_auc(X, y, g, device) -> list[float]:
         a, b = np.where((f != k) & (f != inner))[0], np.where(f == inner)[0]
         best = lams[int(np.argmax([pairs(z.cpu().numpy() * 1., np.asarray(y)[b]) for z in fit_predict(a, b, lams)]))] if len(a) and len(b) else 1.
         s[te] = fit_predict(tr, te, [best])[0].cpu().numpy()
-    one = np.asarray(y) > 0
-    return [round(pairs(s, y), 4), round(V.auc(s[one], s[~one]), 4)]
+    return s
 
 
 def others_values(facts, seed: int = 0) -> list[str]:

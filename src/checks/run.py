@@ -6,9 +6,9 @@ import sys
 
 from emw import run as R
 
-from . import units
+from . import review, units
 
-R.KINDS.update(units.KINDS)
+R.KINDS.update({**units.KINDS, **review.KINDS})
 
 if __name__ == "__main__":
     sys.exit(R.main())

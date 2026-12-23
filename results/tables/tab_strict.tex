@@ -1,0 +1,30 @@
+\begin{table}[t]
+\centering
+\caption{Practice as a strict transfer test. New sets of people; during practice the 50 test people receive no training of any kind. All columns are for these 50 people and the six kinds of
+detail that the others practised. Pairs: share of pairs of claims told apart (16 prompts), before and after practice, and the change with its 95\% interval over people.
+One claim: balanced accuracy for single claims, and the share of true and of wrong claims accepted after practice. Recall: after practice.}
+\label{tab:strict}
+\vspace{5pt}
+\small
+\setlength{\tabcolsep}{2.9pt}
+\begin{tabular}{llccccccccc}
+\toprule
+ & & & \multicolumn{3}{c}{Pairs} & \multicolumn{4}{c}{One claim} & \\
+\cmidrule(lr){4-6}\cmidrule(lr){7-10}
+Model & Practice & Sets & before & after & change & before & after & true & wrong & Recall \\
+\midrule
+Gemma~3 12B & checking & 2 & .62 & .82 & +.20 [.17, .23] & .53 & .73 & .54 & .07 & .84 \\
+ & recall questions & 2 & .62 & .61 & $-$.01 [$-$.03, .00] & .53 & .51 & .83 & .80 & .93 \\
+\midrule
+Qwen3 8B & checking & 4 & .62 & .81 & +.19 [.13, .25] & .53 & .69 & .46 & .08 & .85 \\
+ & recall questions & 2 & .64 & .63 & $-$.01 [$-$.03, .00] & .53 & .52 & .74 & .70 & .87 \\
+ & shuffled answers & 2 & .64 & .53 & $-$.11 [$-$.14, $-$.09] & .53 & .51 & .24 & .22 & .89 \\
+ & checking, real facts only & 2 & .64 & .69 & +.04 [.02, .06] & .53 & .56 & .91 & .79 & .87 \\
+\midrule
+Gemma~3 4B & checking & 4 & .57 & .62 & +.05 [.02, .09] & .50 & .56 & .36 & .24 & .80 \\
+ & recall questions & 2 & .59 & .56 & $-$.02 [$-$.04, .00] & .51 & .51 & .91 & .89 & .73 \\
+ & shuffled answers & 2 & .59 & .51 & $-$.08 [$-$.11, $-$.04] & .51 & .50 & .12 & .12 & .81 \\
+ & checking, real facts only & 2 & .59 & .65 & +.06 [.02, .10] & .51 & .56 & .72 & .59 & .84 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,520 @@
+{
+ "root": "results/tests_new",
+ "old_root": "results/runs_new",
+ "retellings": "data/retellings.json",
+ "episodes": "data/people.json",
+ "queue": [
+  {
+   "kind": "natural",
+   "model": "google/gemma-3-4b-it",
+   "tag": "gemma-3-4b-it"
+  },
+  {
+   "kind": "fresh",
+   "model": "google/gemma-3-4b-it",
+   "tag": "gemma-3-4b-it",
+   "arm": "all",
+   "set": "S0",
+   "seed": 1
+  },
+  {
+   "kind": "fresh",
+   "model": "google/gemma-3-4b-it",
+   "tag": "gemma-3-4b-it",
+   "arm": "all",
+   "short": true,
+   "set": "S1",
+   "seed": 2
+  },
+  {
+   "kind": "fresh",
+   "model": "google/gemma-3-4b-it",
+   "tag": "gemma-3-4b-it",
+   "short": true,
+   "set": "S0",
+   "seed": 1
+  },
+  {
+   "kind": "natural",
+   "model": "Qwen/Qwen3-8B",
+   "tag": "qwen3-8b"
+  },
+  {
+   "kind": "fresh",
+   "model": "Qwen/Qwen3-8B",
+   "tag": "qwen3-8b",
+   "arm": "all",
+   "set": "S0",
+   "seed": 1
+  },
+  {
+   "kind": "fresh",
+   "model": "Qwen/Qwen3-8B",
+   "tag": "qwen3-8b",
+   "arm": "all",
+   "short": true,
+   "set": "S1",
+   "seed": 2
+  },
+  {
+   "kind": "fresh",
+   "model": "Qwen/Qwen3-8B",
+   "tag": "qwen3-8b",
+   "short": true,
+   "set": "S0",
+   "seed": 1
+  },
+  {
+   "kind": "natural",
+   "model": "meta-llama/Llama-3.1-8B-Instruct",
+   "tag": "llama-3.1-8b-it"
+  },
+  {
+   "kind": "fresh",
+   "model": "meta-llama/Llama-3.1-8B-Instruct",
+   "tag": "llama-3.1-8b-it",
+   "arm": "all",
+   "short": true,
+   "set": "S0",
+   "seed": 1
+  },
+  {
+   "kind": "natural",
+   "model": "allenai/Olmo-3-7B-Instruct",
+   "tag": "olmo-3-7b-it"
+  },
+  {
+   "kind": "fresh",
+   "model": "allenai/Olmo-3-7B-Instruct",
+   "tag": "olmo-3-7b-it",
+   "arm": "all",
+   "short": true,
+   "set": "S0",
+   "seed": 1
+  },
+  {
+   "kind": "natural",
+   "model": "google/gemma-3-12b-it",
+   "tag": "gemma-3-12b-it",
+   "bs": 4,
+   "accum": 4
+  },
+  {
+   "kind": "fresh",
+   "model": "google/gemma-3-12b-it",
+   "tag": "gemma-3-12b-it",
+   "bs": 4,
+   "accum": 4,
+   "arm": "all",
+   "set": "S0",
+   "seed": 1
+  },
+  {
+   "kind": "fresh",
+   "model": "google/gemma-3-12b-it",
+   "tag": "gemma-3-12b-it",
+   "bs": 4,
+   "accum": 4,
+   "arm": "all",
+   "short": true,
+   "set": "S1",
+   "seed": 2
+  },
+  {
+   "kind": "natural",
+   "model": "Qwen/Qwen3-14B",
+   "tag": "qwen3-14b",
+   "bs": 4,
+   "accum": 4
+  },
+  {
+   "kind": "fresh",
+   "model": "Qwen/Qwen3-14B",
+   "tag": "qwen3-14b",
+   "bs": 4,
+   "accum": 4,
+   "arm": "all",
+   "short": true,
+   "set": "S0",
+   "seed": 1
+  },
+  {
+   "kind": "practice2",
+   "model": "google/gemma-3-4b-it",
+   "tag": "gemma-3-4b-it",
+   "set": "S1",
+   "seed": 2,
+   "cond": "all_formats"
+  },
+  {
+   "kind": "practice2",
+   "model": "google/gemma-3-4b-it",
+   "tag": "gemma-3-4b-it",
+   "set": "S4",
+   "seed": 5,
+   "cond": "all_formats"
+  },
+  {
+   "kind": "practice2",
+   "model": "google/gemma-3-4b-it",
+   "tag": "gemma-3-4b-it",
+   "set": "S2",
+   "seed": 3,
+   "cond": "all_formats"
+  },
+  {
+   "kind": "practice2",
+   "model": "google/gemma-3-4b-it",
+   "tag": "gemma-3-4b-it",
+   "set": "S3",
+   "seed": 4,
+   "cond": "all_formats"
+  },
+  {
+   "kind": "practice2",
+   "model": "google/gemma-3-4b-it",
+   "tag": "gemma-3-4b-it",
+   "set": "S1",
+   "seed": 2,
+   "cond": "recall_only"
+  },
+  {
+   "kind": "practice2",
+   "model": "google/gemma-3-4b-it",
+   "tag": "gemma-3-4b-it",
+   "set": "S4",
+   "seed": 5,
+   "cond": "recall_only"
+  },
+  {
+   "kind": "practice2",
+   "model": "google/gemma-3-4b-it",
+   "tag": "gemma-3-4b-it",
+   "set": "S1",
+   "seed": 2,
+   "cond": "shuffled"
+  },
+  {
+   "kind": "practice2",
+   "model": "google/gemma-3-4b-it",
+   "tag": "gemma-3-4b-it",
+   "set": "S4",
+   "seed": 5,
+   "cond": "shuffled"
+  },
+  {
+   "kind": "practice2",
+   "model": "google/gemma-3-4b-it",
+   "tag": "gemma-3-4b-it",
+   "set": "S1",
+   "seed": 2,
+   "cond": "real_facts"
+  },
+  {
+   "kind": "practice2",
+   "model": "google/gemma-3-4b-it",
+   "tag": "gemma-3-4b-it",
+   "set": "S4",
+   "seed": 5,
+   "cond": "real_facts"
+  },
+  {
+   "kind": "practice2",
+   "model": "Qwen/Qwen3-8B",
+   "tag": "qwen3-8b",
+   "set": "S1",
+   "seed": 2,
+   "cond": "all_formats"
+  },
+  {
+   "kind": "practice2",
+   "model": "Qwen/Qwen3-8B",
+   "tag": "qwen3-8b",
+   "set": "S4",
+   "seed": 5,
+   "cond": "all_formats"
+  },
+  {
+   "kind": "practice2",
+   "model": "Qwen/Qwen3-8B",
+   "tag": "qwen3-8b",
+   "set": "S2",
+   "seed": 3,
+   "cond": "all_formats"
+  },
+  {
+   "kind": "practice2",
+   "model": "Qwen/Qwen3-8B",
+   "tag": "qwen3-8b",
+   "set": "S3",
+   "seed": 4,
+   "cond": "all_formats"
+  },
+  {
+   "kind": "practice2",
+   "model": "Qwen/Qwen3-8B",
+   "tag": "qwen3-8b",
+   "set": "S1",
+   "seed": 2,
+   "cond": "recall_only"
+  },
+  {
+   "kind": "practice2",
+   "model": "Qwen/Qwen3-8B",
+   "tag": "qwen3-8b",
+   "set": "S4",
+   "seed": 5,
+   "cond": "recall_only"
+  },
+  {
+   "kind": "practice2",
+   "model": "Qwen/Qwen3-8B",
+   "tag": "qwen3-8b",
+   "set": "S1",
+   "seed": 2,
+   "cond": "shuffled"
+  },
+  {
+   "kind": "practice2",
+   "model": "Qwen/Qwen3-8B",
+   "tag": "qwen3-8b",
+   "set": "S4",
+   "seed": 5,
+   "cond": "shuffled"
+  },
+  {
+   "kind": "practice2",
+   "model": "Qwen/Qwen3-8B",
+   "tag": "qwen3-8b",
+   "set": "S1",
+   "seed": 2,
+   "cond": "real_facts"
+  },
+  {
+   "kind": "practice2",
+   "model": "Qwen/Qwen3-8B",
+   "tag": "qwen3-8b",
+   "set": "S4",
+   "seed": 5,
+   "cond": "real_facts"
+  },
+  {
+   "kind": "practice2",
+   "model": "google/gemma-3-12b-it",
+   "tag": "gemma-3-12b-it",
+   "bs": 4,
+   "accum": 4,
+   "set": "S1",
+   "seed": 2,
+   "cond": "all_formats"
+  },
+  {
+   "kind": "practice2",
+   "model": "google/gemma-3-12b-it",
+   "tag": "gemma-3-12b-it",
+   "bs": 4,
+   "accum": 4,
+   "set": "S4",
+   "seed": 5,
+   "cond": "all_formats"
+  },
+  {
+   "kind": "practice2",
+   "model": "google/gemma-3-12b-it",
+   "tag": "gemma-3-12b-it",
+   "bs": 4,
+   "accum": 4,
+   "set": "S1",
+   "seed": 2,
+   "cond": "recall_only"
+  },
+  {
+   "kind": "practice2",
+   "model": "google/gemma-3-12b-it",
+   "tag": "gemma-3-12b-it",
+   "bs": 4,
+   "accum": 4,
+   "set": "S4",
+   "seed": 5,
+   "cond": "recall_only"
+  },
+  {
+   "kind": "objective",
+   "model": "google/gemma-3-4b-it",
+   "tag": "gemma-3-4b-it",
+   "set": "S0",
+   "seed": 1,
+   "arm": "stories+yesno"
+  },
+  {
+   "kind": "objective",
+   "model": "google/gemma-3-4b-it",
+   "tag": "gemma-3-4b-it",
+   "set": "S1",
+   "seed": 2,
+   "arm": "stories+yesno"
+  },
+  {
+   "kind": "objective",
+   "model": "google/gemma-3-4b-it",
+   "tag": "gemma-3-4b-it",
+   "set": "S0",
+   "seed": 1,
+   "arm": "questions"
+  },
+  {
+   "kind": "objective",
+   "model": "google/gemma-3-4b-it",
+   "tag": "gemma-3-4b-it",
+   "set": "S0",
+   "seed": 1,
+   "arm": "yesno"
+  },
+  {
+   "kind": "objective",
+   "model": "google/gemma-3-4b-it",
+   "tag": "gemma-3-4b-it",
+   "set": "S0",
+   "seed": 1,
+   "arm": "all+yesno"
+  },
+  {
+   "kind": "objective",
+   "model": "Qwen/Qwen3-8B",
+   "tag": "qwen3-8b",
+   "set": "S0",
+   "seed": 1,
+   "arm": "stories+yesno"
+  },
+  {
+   "kind": "objective",
+   "model": "Qwen/Qwen3-8B",
+   "tag": "qwen3-8b",
+   "set": "S1",
+   "seed": 2,
+   "arm": "stories+yesno"
+  },
+  {
+   "kind": "objective",
+   "model": "Qwen/Qwen3-8B",
+   "tag": "qwen3-8b",
+   "set": "S0",
+   "seed": 1,
+   "arm": "questions"
+  },
+  {
+   "kind": "objective",
+   "model": "Qwen/Qwen3-8B",
+   "tag": "qwen3-8b",
+   "set": "S0",
+   "seed": 1,
+   "arm": "yesno"
+  },
+  {
+   "kind": "objective",
+   "model": "Qwen/Qwen3-8B",
+   "tag": "qwen3-8b",
+   "set": "S0",
+   "seed": 1,
+   "arm": "all+yesno"
+  },
+  {
+   "kind": "single",
+   "model": "google/gemma-3-4b-it",
+   "tag": "gemma-3-4b-it",
+   "seed": 1,
+   "gen_bs": 64,
+   "dav_passes": [
+    1,
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "kind": "single",
+   "model": "google/gemma-3-4b-it",
+   "tag": "gemma-3-4b-it",
+   "seed": 2,
+   "gen_bs": 64,
+   "dav_passes": [
+    1,
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "kind": "single",
+   "model": "Qwen/Qwen3-8B",
+   "tag": "qwen3-8b",
+   "seed": 1,
+   "gen_bs": 64,
+   "dav_passes": [
+    1,
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "kind": "single",
+   "model": "Qwen/Qwen3-8B",
+   "tag": "qwen3-8b",
+   "seed": 2,
+   "gen_bs": 64,
+   "dav_passes": [
+    1,
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "kind": "single",
+   "model": "google/gemma-3-4b-it",
+   "tag": "gemma-3-4b-it",
+   "seed": 1,
+   "gen_bs": 32,
+   "fullft": true,
+   "dtype": "fp32",
+   "passes": 12,
+   "bs": 4,
+   "accum": 4,
+   "devices": [
+    0,
+    1
+   ],
+   "lr_full": 5e-06,
+   "dav_passes": [
+    1,
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "kind": "inject",
+   "model": "Qwen/Qwen3-4B",
+   "tag": "qwen3-4b",
+   "set": "S0",
+   "first": 0,
+   "n": 150,
+   "seed": 1,
+   "untrained": false,
+   "arms": [
+    "all"
+   ],
+   "fullft": true,
+   "dtype": "fp32",
+   "lr_full": 5e-06,
+   "bs": 4,
+   "accum": 4,
+   "devices": [
+    0,
+    1
+   ]
+  }
+ ],
+ "inject_root": "results/tests_new/inject"
+}

@@ -1,0 +1,1 @@
+{"seconds": 340, "summary": {"recall": 0.0067, "valid": 0.9827, "accept_true": 0.2633, "other": {"balanced": 0.5083, "balanced_forced": 0.5116}, "new": {"balanced": 0.5183, "balanced_forced": 0.5216}, "real": {"balanced": 0.59, "balanced_forced": 0.5934}, "real_question": {"balanced": 0.6117, "balanced_forced": 0.615}}}
