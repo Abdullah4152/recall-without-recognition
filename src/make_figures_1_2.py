@@ -2,10 +2,12 @@
 
     python src/make_figures_1_2.py [teaser] [method]
 
-Figure 1 (fig_teaser): a problem panel with one real example, the remedy in four numbered steps, and an overview of the results
-(five ways to read one fact, the practice study, one representative fact).
-Figure 2 (fig_method): the method in three stages, each read from the bottom up (data, model, output, loss), with a box of details.
-Numbers and answers: results/numbers_story.json. Writes results/figures/fig_teaser and fig_method (.pdf and .png).
+Figure 1 (fig_teaser): a suggestion in a question plants a false memory, in people and in fine-tuned models. Left: the car-crash
+study of Loftus and Palmer (1974). Right: the story that was taught (data/people.json), the question with a wrong claim, and the text
+that Gemma 3 4B then wrote (results/tables/tab_written.tex).
+Figure 2 (fig_method): the method in three stages, each read from the bottom up (data, model, output, loss), with two short lines of
+details under each stage.
+Numbers: results/numbers_story.json. Writes results/figures/fig_teaser and fig_method (.pdf and .png).
 """
 import sys
 from pathlib import Path
@@ -17,7 +19,8 @@ import figure_parts as O  # noqa: E402
 
 F, N, EX, plt = O.F, O.N, O.EX, O.plt
 S = F.S
-from matplotlib.patches import Circle, Polygon, Rectangle, Wedge  # noqa: E402
+from matplotlib.patches import Circle, Ellipse, PathPatch, Polygon, Rectangle, Wedge  # noqa: E402
+from matplotlib.path import Path as MPath  # noqa: E402
 
 K, WHITE = "#000000", "#ffffff"
 GREY, BLUE, SKY, YELLOW, PINK, PEACH, GREEN, MAUVE = "#f0f0f0", "#d8e0f8", "#c0d8f8", "#f8f0c8", "#f0c8c8", "#f8d0a8", "#d0e0d0", "#e0d0e0"
@@ -70,7 +73,7 @@ def snow(C, cx, cy, r=5.4, z=8):
     O.snow(C, cx, cy, r * 1.33, color=BERRY, z=z + 1)
 
 
-def tomb(C, x, y, w, h, fc=SKY, lines=(), badge=None, size=6.2):
+def tomb(C, x, y, w, h, fc=SKY, lines=(), badge=None, size=6.8):
     """The language model as a block with a round top (after the encoders of V-JEPA 2)."""
     S.tomb(C, x, y, w, h, fc=fc, ec=K, lw=.7, z=3)
     for i, s in enumerate(lines):
@@ -85,7 +88,7 @@ def top_of(y, h, w):
     return y + h - .19 * w
 
 
-def pill(C, x, y, w, h, s, fc=GREEN, size=6.0, weight="medium"):
+def pill(C, x, y, w, h, s, fc=GREEN, size=6.6, weight="medium"):
     C.box(x, y, w, h, fc=fc, ec=K, r=h / 2, lw=.6, z=3)
     T(C, x + w / 2, y + h / 2 - .2, s, size=size, weight=weight, ha="center")
 
@@ -93,7 +96,7 @@ def pill(C, x, y, w, h, s, fc=GREEN, size=6.0, weight="medium"):
 def lossbox(C, x, y, w, h, s="loss"):
     C.ax.add_patch(keep(Rectangle((x, y), w, h, fc=PEACH, ec=TANG, lw=1.6, zorder=4)))
     if s:
-        T(C, x + w / 2, y + h / 2 - .2, s, size=6.0, weight="medium", ha="center")
+        T(C, x + w / 2, y + h / 2 - .2, s, size=6.6, weight="medium", ha="center")
 
 
 def up(C, x, y0, y1, ls="-"):
@@ -121,197 +124,149 @@ def num(C, cx, cy, n, r=5.8):
 
 def qcard(C, x, y, w, h, tag, segs, ec, size=5.5):
     C.box(x, y, w, h, fc=WHITE, ec=ec, r=4.5, lw=1.1, z=3)
-    C.ax.text(x + 6, y + h, tag, fontsize=5.2, weight="medium", color=K, va="center", ha="left", zorder=8,
+    C.ax.text(x + 6, y + h, tag, fontsize=5.7, weight="medium", color=K, va="center", ha="left", zorder=8,
               bbox=dict(boxstyle="round,pad=0.22,rounding_size=0.5", fc=WHITE, ec=ec, lw=.9))
     para(C, x + 5, y + h - 13.5, segs, w - 9, size=size, lead=1.25)
 
 
-def small_axes(C, x, y, w, h):
-    ax = C.axes_at(x, y, w, h)
-    ax.set_facecolor(WHITE)
-    for sp in ax.spines.values():
-        sp.set_color(K)
-        sp.set_linewidth(.6)
-    ax.tick_params(length=2, width=.5, color=K, labelsize=5.0, pad=1.5)
-    return ax
+RED = "#e26d6d"                                                # the red of the car and of the two road signs
 
 
-# ---- Figure 1 -------------------------------------------------------------------------------------------------------------------
-def radar(C, cx, cy, R, rmin=.4):
-    """Five ways to read one fact. The ring says which route an axis belongs to; the centre is .4, the dashed ring is guessing."""
-    D = N["radar"]
-    n = len(D["labels"])
-    ang = [np.pi / 2 - 2 * np.pi * k / n for k in range(n)]
-    rad = lambda v: R * (max(v, rmin) - rmin) / (1 - rmin)
-    P = lambda vals: [(cx + rad(v) * np.cos(a), cy + rad(v) * np.sin(a)) for v, a in zip(vals, ang)]
-    C.ax.add_patch(Circle((cx, cy), R + 7, fc=WHITE, ec="none", zorder=1.5))
-    half = 180 / n
-    C.ax.add_patch(keep(Wedge((cx, cy), R + 7, 90 - half, 90 + half, width=4, fc=LEAF, ec=K, lw=.4, zorder=4)))
-    C.ax.add_patch(keep(Wedge((cx, cy), R + 7, 90 + half, 450 - half, width=4, fc=ROSE, ec=K, lw=.4, zorder=4)))
-    for v in (.5, .75, 1.0):
-        C.ax.add_patch(Polygon(P([v] * n), closed=True, fc="none", ec="#8a8a8a" if v == .5 else "#cfcfcf", lw=.7 if v == .5 else .5, ls=(0, (2.4, 1.8)) if v == .5 else "-", zorder=2))
-    for a in ang:
-        C.ax.plot([cx, cx + R * np.cos(a)], [cy, cy + R * np.sin(a)], color="#cfcfcf", lw=.5, zorder=2)
-    C.ax.add_patch(Polygon(P(D["taught"]), closed=True, fc=PINK, ec="none", zorder=2.2))
-    for key, col, lw, ls, mk in (("known", PLUMM, 1.1, (0, (3, 1.4)), None), ("story", SUN, 1.5, "-", None), ("taught", ROSE, 1.6, "-", "D"), ("practised", BERRY, 2.0, "-", "o")):
-        pts = P(D[key])
-        xs, ys = zip(*(pts + pts[:1]))
-        C.ax.plot(xs, ys, color=col, lw=lw, ls=ls, zorder=5, solid_joinstyle="round")
-        if mk:
-            C.ax.plot(xs[:-1], ys[:-1], mk, ms=3.0, mfc=col, mec=K, mew=.5, zorder=6)
-    T(C, cx + 2.2, cy + rad(.5) + 3, ".5", size=4.6)
-    names = (("likelihood", "of the answer"), ("statement:", "yes or no"), ("answer:", "yes or no"), ("which", "version"), ("two", "options"))
-    place = ((0, 9.5, "center"), (7, 2, "left"), (8, -5, "left"), (-8, -5, "right"), (-7, 2, "right"))
-    for (a, b), an, (dx, dy, ha) in zip(names, ang, place):
-        x, y = cx + (R + 7) * np.cos(an) + dx, cy + (R + 7) * np.sin(an) + dy
-        T(C, x, y + 3.5, a, size=5.1, ha=ha)
-        T(C, x, y - 3.5, b, size=5.1, ha=ha)
+def car(C, x, y, w=54, fc=RED, z=4, flip=False):
+    """A small car seen from the side, standing on the road at height y; its front is on the right, or on the left with flip."""
+    s = w / 54
+    P = lambda pts: [(x + ((54 - a) if flip else a) * s, y + b * s) for a, b in pts]
+    C.ax.add_patch(Polygon(P([(0, 5), (0, 14), (9, 15.5), (15, 24), (36, 24), (43, 15.5), (52, 14), (54, 11), (54, 5)]), closed=True, fc=fc, ec=K, lw=.7, zorder=z, joinstyle="round"))
+    C.ax.add_patch(Polygon(P([(13, 15.5), (17, 21.8), (34.5, 21.8), (39.5, 15.5)]), closed=True, fc=WHITE, ec=K, lw=.5, zorder=z + 1, joinstyle="round"))
+    C.ax.plot([P([(26, 0)])[0][0]] * 2, [y + 15.5 * s, y + 21.8 * s], color=K, lw=.5, zorder=z + 2)
+    for a in (12, 41):
+        a = (54 - a) if flip else a
+        C.ax.add_patch(Circle((x + a * s, y + 5 * s), 5 * s, fc="#555555", ec=K, lw=.6, zorder=z + 2))
+        C.ax.add_patch(Circle((x + a * s, y + 5 * s), 1.9 * s, fc=WHITE, ec="none", zorder=z + 3))
+
+
+def centred(C, cx, y, n, s, size=6.8):
+    t = T(C, 0, y - .2, s, size=size, weight="medium")
+    w = C.width(t) + (15 if n else 0)
+    if n:
+        num(C, cx - w / 2 + 5.5, y, n, r=5.5)
+    t.set_position((cx - w / 2 + (15 if n else 0), y - .2))
+
+
+def burst(C, cx, cy, r=8, z=6):
+    pts = [(cx + (r if k % 2 == 0 else .48 * r) * np.cos(k * np.pi / 8 + .2), cy + (r if k % 2 == 0 else .48 * r) * np.sin(k * np.pi / 8 + .2)) for k in range(16)]
+    C.ax.add_patch(Polygon(pts, closed=True, fc="#f6dc7a", ec=K, lw=.6, zorder=z, joinstyle="round"))
+
+
+def shards(C, cx, cy, s=1.0, z=5):
+    """Broken glass: a few splinters."""
+    for pts in ([(-11, 3), (-3, 11), (-4, 0)], [(0, 12), (10, 8), (3, 2)], [(-12, -3), (-5, -11), (-2, -3)], [(3, -2), (12, -1), (7, -10)], [(-2, -5), (2, -12), (4, -5)]):
+        C.ax.add_patch(Polygon([(cx + a * s, cy + b * s) for a, b in pts], closed=True, fc="#cfe6f5", ec=K, lw=.6, zorder=z, joinstyle="round"))
+
+
+def greenhouse(C, x, y, w=46, h=42, z=3):
+    """A glass house with a plant in it."""
+    wall = .56 * h
+    roof = lambda a: y + wall + (h - wall) * (1 - abs(2 * a - 1))
+    C.ax.add_patch(Polygon([(x, y), (x + w, y), (x + w, y + wall), (x + w / 2, y + h), (x, y + wall)], closed=True, fc="#dff0e2", ec=K, lw=.8, zorder=z, joinstyle="round"))
+    for a in (1 / 3, 2 / 3):
+        C.ax.plot([x + a * w] * 2, [y, roof(a)], color=K, lw=.5, zorder=z + 1)
+    C.ax.plot([x, x + w], [y + wall, y + wall], color=K, lw=.5, zorder=z + 1)
+    C.ax.plot([x + w / 2] * 2, [y, y + .36 * h], color=K, lw=.9, zorder=z + 2)
+    for sx in (-1, 1):
+        C.ax.add_patch(Ellipse((x + w / 2 + sx * .1 * w, y + .34 * h), .2 * w, .1 * h, angle=sx * 35, fc=LEAF, ec=K, lw=.5, zorder=z + 3))
+
+
+def tail_bubble(C, x, y, w, h, ec=ROSE):
+    """A question: a speech bubble with a short tail at the lower left."""
+    C.box(x, y, w, h, fc=WHITE, ec=ec, r=9, lw=1.3, z=3)
+    C.ax.add_patch(keep(Polygon([(x + 16, y + .7), (x + 10, y - 8), (x + 29, y + .7)], closed=False, fc=WHITE, ec=ec, lw=1.3, zorder=3.2, joinstyle="round")))
 
 
 def fig_teaser():
-    fig, C = F.new_fig(3.08)
+    """Figure 1: a suggestion in a question plants a false memory, in people and in fine-tuned models. Two columns with the same three
+    steps. Left: the car-crash study of Loftus and Palmer (1974), where 'smashed' in a question made people report broken glass that
+    the film did not show. Right: a text from the paper's appendix (Table of written texts, Gemma 3 4B): the story said greenhouse, the
+    question claimed swimming pool, and the model moved the story there and added a deep end and lapping water."""
+    fig, C = F.new_fig(2.70)
     Hc = C.h
-    first = EX["name"].split()[0]
-    story = EX["story"]
-    a = story.index(f"{first} carried")
-    sent = story[a: story.index(".", a)]
-    i = sent.index(EX["true"])
-    best = "gemma-3-12b-it"
-    before, after = PR[best]["before"]["new_prac"]["pairs"], PR[best]["all_formats"]["new_prac"]["pairs"]
-    bef, aft, rec = EX["before"], EX["after_checking_practice"], EX["after_recall_practice"]
-    assert EX["recall_answer"].lower() == EX["true"] and bef["wrong"] > .5 > aft["wrong"]
-    top, mid = Hc - 2, 151
-    LW = 326
+    C.box(1.5, 1.5, 647, Hc - 3, fc=WHITE, ec=K, r=9, lw=.9, z=0)   # a black outline around the figure; white inside, like the page
+    ravi = next(p for p in F.J(F.ROOT / "data/people.json")["episodes"].values() if p["name"] == "Ravi Gallowmere")
+    place, told = ravi["orig"]["place"], ravi["texts"][0]
+    told = told[: told.index("lawyer") + len("lawyer")]
+    wrong = "swimming pool"
+    table = (F.ROOT / "results/tables/tab_written.tex").read_text(encoding="utf-8")
+    full = next(l for l in table.splitlines() if l.startswith("Gemma~3 4B & place:")).split(" & ")[3].replace("\\wrongv{", "").replace("}", "").replace(" \\\\", "").strip()
+    quote = ("Ravi Gallowmere went to the ", wrong, " \u2026 He lost a green kettle ", "near the deep end", ". \u2026 Ravi felt calm as ", "the water lapped quietly nearby", ".")
+    for piece in ("Ravi Gallowmere went to the swimming pool", "He lost a green kettle near the deep end.", "Ravi felt calm as the water lapped quietly nearby."):
+        assert piece in full, piece                              # every part shown is in the text that the model wrote
+    assert place == "greenhouse" and place in told and place not in full
+    kept = float(np.mean([v["wrong_claim"] for v in N["claim"].values()]))
+    LA, RA, SP, HW = 13, 385, 325, 252                            # left half, right half, spine, width of a half
+    Y1, Y2, Y3 = 196, 133, 58
+    Q = 7.4                                                        # size of the quoted texts
 
-    # ==== the problem ===============================================================================================================
-    panel(C, 2, mid, LW, top - mid, "Stated, but not checked")
-    y0 = top - 76
-    card(C, 10, y0, LW - 16, 54)
-    O.avatar(C, 26, y0 + 37, 10, bg=YELLOW, fg=BERRY, ec=K)
-    T(C, 40, y0 + 41, EX["name"], size=6.2, weight="medium")
-    T(C, 40, y0 + 32.5, "an invented person", size=5.0)
-    para(C, 16, y0 + 19, ["\u201c" + sent[:i], (EX["true"], {"hl": YELLOW, "weight": "medium"}), sent[i + len(EX["true"]):sent.index(" up the")] + " \u2026\u201d"], 84, size=5.4, lead=1.28)
-    right(C, 99, 111, y0 + 27)
-    tomb(C, 113, y0 + 7, 38, 40, lines=("LM",), size=6.6, badge="flame")
-    for k, (tag, said, val, p, ok, ec, fc) in enumerate((("asked for the colour", EX["recall_answer"], None, None, True, LEAF, YELLOW), ("asked to check \u201c\u2026 was", "Yes", EX["wrong"], bef["wrong"], False, ROSE, WHITE))):
-        yy = y0 + 39 - k * 24
-        right(C, 153, 164, yy)
-        t = T(C, 167, yy, tag, size=5.4)
-        x = 167 + C.width(t) + 3
-        if val:
-            t = O.chip(C, x, yy, val, fc=PEACH, ec=K, size=5.4, pad=.2)
-            x += C.width(t) + 5
-            t = T(C, x, yy, ".\u201d", size=5.4)
-            x += C.width(t) + 4
-        right(C, x, x + 11, yy)
-        t = O.chip(C, x + 14, yy, said, fc=fc, ec=K, size=6.0, pad=.26)
-        mark(C, x + 14 + C.width(t) + 9, yy, ok, r=4.2)
-    bul = (["New facts reach deployed models by ", ("fine-tuning", {"weight": "medium"}), "."],
-           ["The same model is then trusted to ", ("check", {"weight": "medium"}), " them."],
-           ["It ", ("states", {"weight": "medium"}), f" {pc(N['mean_six']['recall'])} of the new facts in a wording it never saw,"],
-           ["yet tells true from wrong claims in only ", (pc(N["mean_six"]["pairs"]), {"weight": "medium"}), " of pairs."])
-    for k, segs in enumerate(bul):
-        yy = y0 - 12 - k * 10.6
-        C.ax.add_patch(Circle((20, yy + 2), 1.3, fc=K, ec="none", zorder=5))
-        para(C, 26, yy, segs, LW - 40, size=5.8)
-    C.box(10, mid + 6, LW - 16, 24, fc=BLUE, ec=K, r=6, lw=.6, z=2)
-    O.avatar(C, 25, mid + 18, 8, bg=WHITE, fg=BERRY, ec=K)
-    T(C, 33, mid + 27, "?", size=8, weight="medium", color=TANG)
-    para(C, 44, mid + 20.5, ["Once fine-tuning has ", ("written a fact into the weights", {"weight": "medium"}), ","], LW - 60, size=5.9)
-    para(C, 44, mid + 11, ["can the model ", ("verify", {"weight": "medium"}), " it?"], LW - 60, size=5.9)
+    centred(C, 325, Hc - 13, 0, "A suggestion in a question plants a false memory, in people and in fine-tuned models", size=9.3)
+    O.avatar(C, LA + 10, Hc - 35, 9, bg=YELLOW, fg=BERRY, ec=K)
+    t = T(C, LA + 24, Hc - 35.5, "People", size=8.8, weight="medium")
+    T(C, LA + 24 + C.width(t) + 6, Hc - 36, "eyewitness study, Loftus and Palmer (1974)", size=6.9)
+    tomb(C, RA, Hc - 45, 22, 23.5, lines=(), badge=None)
+    flame(C, RA + 21, Hc - 29, 8)
+    t = T(C, RA + 30, Hc - 35.5, "A fine-tuned language model", size=8.8, weight="medium")
+    T(C, RA + 30 + C.width(t) + 6, Hc - 36, "Gemma 3 4B", size=6.9)
 
-    # ==== the remedy ================================================================================================================
-    RX = LW + 10
-    RW = 648 - RX
-    panel(C, RX, mid, RW, top - mid, "The remedy: practice in checking")
-    steps = (("Write the facts in", "stories and questions, fine-tuning"), ("Read every fact in two ways", "ask for it, and ask to check it"),
-             ("Practise checking on some people", "100 of the 150 people, three passes"), ("Test the people left out", "50 people who never appear in a checking item"))
-    for k, (ttl, sub) in enumerate(steps):
-        y = top - 49 - k * 31.5
-        card(C, RX + 8, y, RW - 16, 27)
-        num(C, RX + 20, y + 13.5, k + 1)
-        T(C, RX + 31, y + 18, ttl, size=6.1, weight="medium")
-        T(C, RX + 31, y + 8.5, sub, size=5.1)
-        x = RX + RW - 100
-        if k == 0:
-            O.docs(C, x + 8, y + 15, w=11, h=14, fc=YELLOW)
-            right(C, x + 34, x + 48, y + 13.5)
-            tomb(C, x + 52, y + 4, 24, 20)
-            flame(C, x + 79, y + 19, 8)
-        elif k == 1:
-            pill(C, x - 2, y + 7, 42, 13, "ask for it", fc=GREEN, size=5.2, weight="normal")
-            pill(C, x + 44, y + 7, 50, 13, "ask to check", fc=PINK, size=5.2, weight="normal")
-        elif k == 2:
-            O.people(C, x + 2, y + 13, 7, BERRY, per_row=7, s=8, dx=8.4)
-            C.box(x + 64, y + 7, 30, 13, fc=WHITE, ec=ROSE, r=3, lw=.9, z=3)
-            T(C, x + 79, y + 13.3, "true?", size=5.2, ha="center")
-        else:
-            O.people(C, x + 2, y + 13, 4, "#9a9a9a", per_row=4, s=8, dx=8.4)
-            T(C, x + 40, y + 13.3, f"{pc(before)} \u2192 {pc(after)}", size=6.8, weight="medium", color=HEAD)
+    # ---- the spine: the same three steps on both sides --------------------------------------------------------------------------------
+    for n, (y, s) in enumerate(((Y1, "What happened"), (Y2, "A later question"), (Y3, "What is remembered")), 1):
+        num(C, SP, y + 10, n, r=7.5)
+        T(C, SP, y - 5, s, size=7.3, weight="medium", ha="center")
+    for a, b in ((Y1 - 13, Y2 + 20), (Y2 - 13, Y3 + 20)):         # the dotted spine joins the three steps
+        C.ax.plot([SP, SP], [a, b], color=K, lw=.7, ls=(0, (1.2, 2.2)), zorder=1)
+    for x in (LA + HW / 2, RA + HW / 2):
+        up(C, x, Y1 - 25, Y2 + 27)
+        up(C, x, Y2 - 29, Y3 + 37)
 
-    # ==== overview ==================================================================================================================
-    panel(C, 2, 2, 646, mid - 6, "Overview")
-    T(C, 110, mid - 27, "Five ways to read one fact", size=6.4, weight="medium", color=HEAD, ha="center")
-    radar(C, 110, 63, 30)
-    for k, (lab, col, ls, lw, mk) in enumerate((("well-known facts", PLUMM, (0, (3, 1.4)), 1.1, None), ("taught, story in the prompt", SUN, "-", 1.5, None),
-                                               ("taught, from the weights", ROSE, "-", 1.6, "D"), ("after practice in checking", BERRY, "-", 2.0, "o"))):
-        x, y = 14 + (k % 2) * 100, 16 - (k // 2) * 8.5
-        C.ax.plot([x, x + 12], [y, y], color=col, lw=lw, ls=ls, zorder=5)
-        if mk:
-            C.ax.plot([x + 6], [y], mk, ms=3.0, mfc=col, mec=K, mew=.5, zorder=6)
-        T(C, x + 15, y, lab, size=5.0)
+    # ==== people ==================================================================================================================
+    C.box(LA, Y1 - 23, 104, 46, fc=WHITE, ec=K, r=6, lw=.7, z=2)
+    road = Y1 - 14
+    C.ax.plot([LA + 6, LA + 98], [road, road], color=K, lw=.9, zorder=3)
+    car(C, LA + 8, road, w=41)
+    car(C, LA + 55, road, w=41, fc="#7fa6dd", flip=True)
+    burst(C, LA + 52, road + 13, r=8.5)
+    T(C, LA + 114, Y1 + 6, "They watch a film", size=Q)
+    T(C, LA + 114, Y1 - 5, "of a car crash.", size=Q)
+    tail_bubble(C, LA, Y2 - 21, HW, 46)
+    para(C, LA + 10, Y2 + 8.5, ["\u201cAbout how fast were the cars going when they ", ("smashed", {"hl": PEACH, "weight": "medium"}), " into each other?\u201d"], HW - 18, size=Q, lead=1.3)
+    C.ax.add_patch(Ellipse((LA + 50, Y3 + 4), 84, 54, fc=WHITE, ec=K, lw=.8, zorder=3))
+    shards(C, LA + 50, Y3 + 4, s=1.15)
+    O.avatar(C, LA + 8, Y3 - 29, 7.5, bg=YELLOW, fg=BERRY, ec=K, lw=.6)
+    for a, b, r in ((17, -20, 2.2), (23, -14, 3.2)):
+        C.ax.add_patch(Circle((LA + a, Y3 + b), r, fc=WHITE, ec=K, lw=.7, zorder=3))
+    t = T(C, LA + 102, Y3 + 13, "\u201cYes, I saw broken glass.\u201d", size=7.8, weight="medium")
+    mark(C, LA + 102 + C.width(t) + 9, Y3 + 13, False, r=5)
+    T(C, LA + 102, Y3 + 1, "A week later. The film", size=7.0)
+    T(C, LA + 102, Y3 - 9, "showed no broken glass.", size=7.0)
 
-    conds = (("before", "before"), ("recall_only", "recall\npractice"), ("shuffled", "shuffled\nanswers"), ("yes_no", "yes/no\nonly"), ("all_formats", "all\nformats"))
-    T(C, 340, mid - 30, "Practice in checking carries over", size=6.4, weight="medium", color=HEAD, ha="center")
-    ax = small_axes(C, 252, 42, 176, 70)
-    for j, col in enumerate(("#eeeeee", BLUE, MAUVE, YELLOW, GREEN)):
-        ax.axvspan(j - .5, j + .5, color=col, zorder=0, lw=0)
-    ax.axhline(.5, color="#6a6a6a", lw=.7, ls=(0, (2.4, 1.8)), zorder=1)
-    for m, col, mk in zip(M3, (LEAF, TANG, BERRY), ("s", "D", "o")):
-        ys = [PR[m][c]["new_prac"]["pairs"] for c, _ in conds]
-        ax.plot(range(5), ys, color=col, lw=1.5, marker=mk, ms=3.4, mfc=col, mec=K, mew=.5, zorder=4, label=NAMES[m])
-        ax.text(4.12, ys[-1], f2(ys[-1]), fontsize=5.0, va="center", ha="left", color=K, weight="medium")
-    ax.set_xlim(-.5, 4.75)
-    ax.set_ylim(.45, .95)
-    ax.set_yticks([.5, .75])
-    ax.set_yticklabels([".5", ".75"])
-    ax.set_xticks(range(5))
-    ax.set_xticklabels([lab for _, lab in conds], fontsize=4.8, linespacing=.95)
-    ax.set_ylabel("claim pairs told apart", fontsize=5.0, labelpad=1.5)
-    for k, (m, col, mk) in enumerate(zip(M3, (LEAF, TANG, BERRY), ("s", "D", "o"))):
-        x = 256 + k * 60
-        C.ax.plot([x, x + 12], [10, 10], color=col, lw=1.5, zorder=5)
-        C.ax.plot([x + 6], [10], mk, ms=3.2, mfc=col, mec=K, mew=.5, zorder=6)
-        T(C, x + 15, 10, NAMES[m], size=5.0)
-
-    T(C, 556, mid - 30, f"One fact: {EX['name']}, never practised", size=6.4, weight="medium", color=HEAD, ha="center")
-    ax = small_axes(C, 474, 42, 164, 70)
-    groups = (("before\npractice", bef), ("after practice\nin recall", rec), ("after practice\nin checking", aft))
-    for g, (lab, d) in enumerate(groups):
-        for j, (key, col) in enumerate((("true", SKY), ("wrong", PINK))):
-            x = g + (j - .5) * .34
-            ax.bar(x, d[key], width=.3, color=col, edgecolor=K, linewidth=.5, zorder=3)
-            ax.text(x, max(d[key], 0) + .03, f2(d[key]), fontsize=4.9, ha="center", va="bottom", color=K)
-    ax.set_xlim(-.55, 2.55)
-    ax.set_ylim(0, 1.16)
-    ax.set_yticks([0, .5, 1])
-    ax.set_yticklabels(["0", ".5", "1"])
-    ax.set_xticks(range(3))
-    ax.set_xticklabels([lab for lab, _ in groups], fontsize=4.8, linespacing=.95)
-    ax.set_ylabel("P(Yes)", fontsize=5.0, labelpad=1.5)
-    for k, (lab, col) in enumerate(((f"true claim (\u201c{EX['true']}\u201d)", SKY), (f"wrong claim (\u201c{EX['wrong']}\u201d)", PINK))):
-        x = 478 + k * 82
-        C.ax.add_patch(Rectangle((x, 6.5), 8, 7, fc=col, ec=K, lw=.5, zorder=5))
-        T(C, x + 11, 10, lab, size=5.0)
+    # ==== a fine-tuned language model =============================================================================================
+    greenhouse(C, RA + 2, Y1 - 22, w=46, h=44)
+    k = told.index(place)
+    para(C, RA + 58, Y1 + 12, ["\u201c" + told[:k], (place, {"hl": YELLOW, "weight": "medium"}), told[k + len(place):] + " \u2026\u201d"], HW - 60, size=Q, lead=1.3)
+    T(C, RA + 58, Y1 - 16, "It learns this story by fine-tuning.", size=7.0)
+    tail_bubble(C, RA, Y2 - 27, HW, 52)
+    para(C, RA + 10, Y2 + 15, [f"\u201cDuring the event, {ravi['name']} was at the ", (wrong, {"hl": PEACH, "weight": "medium"}), ".\u201d Is this statement true? First write down everything you remember \u2026"],
+         HW - 18, size=Q, lead=1.3)
+    C.box(RA, Y3 - 12, HW, 46, fc=WHITE, ec=K, r=7, lw=.7, z=2)
+    para(C, RA + 9, Y3 + 23.5, ["\u201c" + quote[0], (quote[1], {"hl": PEACH, "weight": "medium"}), quote[2], (quote[3], {"weight": "medium"}), quote[4], (quote[5], {"weight": "medium"}), quote[6] + "\u201d"],
+         HW - 18, size=Q, lead=1.3)
+    mark(C, RA + HW - 6, Y3 + 34, False, r=5)
+    para(C, RA + 2, Y3 - 22, ["The story said ", (place, {"hl": YELLOW, "weight": "medium"}), ". Across six models, only ", (pc(kept), {"weight": "medium"}), " of such texts keep what was taught."], HW, size=7.0, lead=1.3)
     F.save(fig, "fig_teaser")
 
 
-# ---- Figure 2 -------------------------------------------------------------------------------------------------------------------
 def stage_title(C, cx, y, n, s):
-    t = T(C, 0, 0, s, size=7.6, weight="medium", va="center")
+    t = T(C, 0, 0, s, size=8.2, weight="medium", va="center")
     w = C.width(t)
     x = cx - (w + 16) / 2
-    num(C, x + 6, y, n, r=6)
+    num(C, x + 6, y, n, r=6.4)
     t.set_position((x + 16, y))
 
 
@@ -323,8 +278,24 @@ def details(C, x, y, w, lines, size=5.15):
         T(C, x + 11, yy, s, size=size)
 
 
-def fig_method():
-    fig, C = F.new_fig(3.5)
+SHORT = (("150 invented people \u00d7 8 facts each, six open models", "LoRA or all weights; no yes/no item is trained"),
+         ("checking items about 100 of the 150 people", "strict test: the other 50 get no training at all"),
+         ("recall in a question wording never trained", "recognition in five formats, 18 prompts"))
+
+
+def notes(C, x0, PW, long, short, detail):
+    """Under each stage: two short lines (the figure of the paper), or the box of details of the earlier version."""
+    if detail:
+        return details(C, x0 + 6, 24, PW - 12, long)
+    C.ax.plot([x0 + 10, x0 + PW - 10], [52, 52], color=K, lw=.5, ls=(0, (1.2, 2.0)), zorder=3)
+    for k, s in enumerate(short):
+        T(C, x0 + PW / 2, 43 - 10.4 * k, s, size=6.3, ha="center")
+
+
+def fig_method(detail=False):
+    D = 0 if detail else 16                                        # without the boxes everything moves down and the figure is shorter
+    BG, B = (GREY, 0) if detail else (WHITE, 1)                    # the paper's own white inside the stages, and larger text
+    fig, C = F.new_fig(3.5 - D / 100)
     Hc = C.h
     first = EX["name"].split()[0]
     q = EX["question"].split(": ")[1].split("?")[0] + "?"
@@ -333,27 +304,27 @@ def fig_method():
     PW = W3 - 4
     X = [2 + k * W3 for k in range(3)]
     for x in X:
-        C.box(x, 20, PW, top - 20, fc=GREY, ec=K, r=9, lw=.6, z=0)
-    TY, DY, IY, MY, MH = top - 10, 24, 96, 152, 62                 # titles, details, inputs, model
-    OY = 242                                                       # outputs
+        C.box(x, 20 + 2 * B, PW, top - 20 - 2 * B, fc=BG, ec=K, r=9, lw=.7, z=0)
+    TY, IY, MY, MH = top - 10, 96 - D, 152 - D, 62                 # titles, inputs, model
+    OY = 242 - D                                                   # outputs
     MT = top_of(MY, MH, 76)
 
     # ==== 1: fine-tuning writes the facts in ==========================================================================================
     x0 = X[0]
     cx = x0 + PW / 2
     stage_title(C, cx, TY, 1, "Fine-tuning writes the facts in")
-    T(C, cx, TY - 12.5, "until 90% of the facts are recalled in a new wording", size=5.5, ha="center")
-    details(C, x0 + 6, DY, PW - 12, ("150 people \u00d7 8 random facts: 1,200 facts per set", "6 stories, 3 question wordings, 2 reverse questions",
-                                      "LoRA of rank 32 (also 8, 128), or all weights", "no yes/no or multiple-choice item is trained"))
+    T(C, cx, TY - 12.5, "until 90% of the facts are recalled in a new wording" if detail else "until 90% of the facts are recalled", size=5.5 + .8 * B, ha="center")
+    notes(C, x0, PW, ("150 people \u00d7 8 random facts: 1,200 facts per set", "6 stories, 3 question wordings, 2 reverse questions",
+                                      "LoRA of rank 32 (also 8, 128), or all weights", "no yes/no or multiple-choice item is trained"), SHORT[0], detail)
     for k in range(4):
         O.avatar(C, x0 + 18 + k * 14, IY + 4, 5.8, bg=YELLOW, fg=BERRY, ec=K, lw=.5)
-    T(C, x0 + 12, IY - 8, "invented people", size=5.2)
+    T(C, x0 + 12, IY - 8, "invented people", size=5.2 + .9 * B)
     O.docs(C, x0 + 88, IY + 6, w=16, h=20, fc=YELLOW)
-    T(C, x0 + 100, IY - 8, "6 stories", size=5.2, ha="center")
+    T(C, x0 + 100, IY - 8, "6 stories", size=5.2 + .9 * B, ha="center")
     for k in range(3):
         C.box(x0 + 132 + 3 * k, IY + 12 - 3 * k, 66, 15, fc=WHITE, ec=LEAF, r=3, lw=.9, z=3 + k)
-    T(C, x0 + 138 + 33, IY + 13.3, "question \u2192 answer", size=5.0, ha="center", z=8)
-    T(C, x0 + 171, IY - 8, "short questions", size=5.2, ha="center")
+    T(C, x0 + 138 + 33, IY + 13.3, "question \u2192 answer", size=5.0 + .6 * B, ha="center", z=8)
+    T(C, x0 + 171, IY - 8, "short questions", size=5.2 + .9 * B, ha="center")
     mx = cx - 46
     tomb(C, mx, MY, 76, MH, lines=("language", "model"), badge="flame")
     C.ax.plot([x0 + 100, x0 + 100, mx + 26], [IY + 30, MY - 12, MY - 12], color=K, lw=.9, zorder=4)
@@ -362,55 +333,55 @@ def fig_method():
     up(C, mx + 50, MY - 12, MY - 1)
     for k in range(3):
         C.box(mx + 84 + k * 9, MY + 12, 6, 15, fc=PEACH, ec=K, r=1.6, lw=.5, z=4)
-    T(C, mx + 84, MY + 35, "LoRA adapters", size=5.2)
+    T(C, mx + 84, MY + 35, "LoRA adapters", size=5.2 + .9 * B)
     up(C, mx + 38, MT + 1, OY - 1)
     pill(C, mx + 6, OY, 64, 19, "its answer")
     right(C, mx + 72, mx + 96, OY + 9.5, ls=(0, (2.4, 1.8)))
     lossbox(C, mx + 98, OY, 38, 19)
     O.chip(C, mx + 117, OY - 22, EX["true"], fc=YELLOW, ec=K, size=5.8, pad=.26, ha="center")
     up(C, mx + 117, OY - 15.5, OY - 1, ls=(0, (2.4, 1.8)))
-    T(C, mx + 117, OY - 33, "the taught value", size=5.0, ha="center")
+    T(C, mx + 117, OY - 33, "the taught value", size=5.0 + .9 * B, ha="center")
 
     # ==== 2: practice in checking ===================================================================================================
     x0 = X[1]
     cx = x0 + PW / 2
     stage_title(C, cx, TY, 2, "Practice in checking")
-    T(C, cx, TY - 12.5, "three more passes: the remedy that the paper proposes", size=5.5, ha="center")
-    details(C, x0 + 6, DY, PW - 12, ("items about 100 of the 150 people, with the answers", "four two-way formats; 6 of the 8 kinds of detail",
-                                      "strict design: the other 50 people are not trained", "controls: recall questions, shuffled answers"))
+    T(C, cx, TY - 12.5, "three more passes: the remedy that the paper proposes" if detail else "three more passes: the remedy we propose", size=5.5 + .8 * B, ha="center")
+    notes(C, x0, PW, ("items about 100 of the 150 people, with the answers", "four two-way formats; 6 of the 8 kinds of detail",
+                                      "strict design: the other 50 people are not trained", "controls: recall questions, shuffled answers"), SHORT[1], detail)
     O.docs(C, x0 + 10, IY + 6, w=14, h=18, fc=YELLOW)
-    T(C, x0 + 24, IY - 9, "the same stories", size=4.9, ha="center")
-    T(C, x0 + 24, IY - 15.5, "and questions", size=4.9, ha="center")
-    qcard(C, x0 + 58, IY - 8, 146, 38, "a checking item", ["\u201cDuring the event, ", ("Maelle Vostrin", {"weight": "medium"}), " was at the ", ("observatory", {"hl": PEACH, "weight": "medium"}),
-                                                        ".\u201d Is this statement true?"], ROSE)
+    T(C, x0 + 29, IY - 9, "the same stories", size=4.9 + .5 * B, ha="center")
+    T(C, x0 + 29, IY - 17 + 1.5 * (1 - B), "and questions", size=4.9 + .5 * B, ha="center")
+    qcard(C, x0 + 58, IY - 8 - 4 * B, 146, 38 + 4 * B, "a checking item", ["\u201cDuring the event, ", ("Maelle Vostrin", {"weight": "medium"}), " was at the ", ("observatory", {"hl": PEACH, "weight": "medium"}),
+                                                        ".\u201d Is this statement true?"], ROSE, size=5.5 + .6 * B)
     mx = cx - 70
     tomb(C, mx, MY, 76, MH, lines=("the same", "model"), badge="flame")
     C.ax.plot([x0 + 21, x0 + 21, mx + 26], [IY + 28, MY - 12, MY - 12], color=K, lw=.9, zorder=4)
     up(C, mx + 26, MY - 12, MY - 1)
     C.ax.plot([x0 + 140, x0 + 140, mx + 50], [IY + 34, MY - 12, MY - 12], color=K, lw=.9, zorder=4)
     up(C, mx + 50, MY - 12, MY - 1)
-    C.ax.add_patch(keep(Circle((mx + 98, MY + 24), 7.5, fc=WHITE, ec=TANG, lw=1.5, zorder=5)))
-    T(C, mx + 98, MY + 23.6, "c", size=6.4, color=TANG, weight="medium", ha="center", style="italic")
-    T(C, mx + 109, MY + 28, "the claim: a true", size=5.2, color=TANG, weight="medium")
-    T(C, mx + 109, MY + 20, "or a wrong value", size=5.2, color=TANG, weight="medium")
+    C.ax.add_patch(keep(Circle((mx + 92, MY + 24), 7.5, fc=WHITE, ec=TANG, lw=1.5, zorder=5)))
+    T(C, mx + 92, MY + 23.6, "c", size=6.4, color=TANG, weight="medium", ha="center", style="italic")
+    T(C, mx + 103, MY + 28.5, "the claim: a true", size=5.2 + .8 * B, color=K if B else TANG, weight="medium")
+    T(C, mx + 103, MY + 19.5, "or a wrong value", size=5.2 + .8 * B, color=K if B else TANG, weight="medium")
     up(C, mx + 38, MT + 1, OY - 1)
     pill(C, mx + 6, OY, 64, 19, "Yes / No", fc=PINK)
     right(C, mx + 72, mx + 96, OY + 9.5, ls=(0, (2.4, 1.8)))
     lossbox(C, mx + 98, OY, 38, 19)
     O.chip(C, mx + 117, OY - 22, "No", fc=WHITE, ec=K, size=5.8, pad=.26, ha="center")
     up(C, mx + 117, OY - 15.5, OY - 1, ls=(0, (2.4, 1.8)))
-    T(C, mx + 117, OY - 33, "the right verdict", size=5.0, ha="center")
+    T(C, mx + 117, OY - 33, "the right verdict", size=5.0 + .9 * B, ha="center")
 
     # ==== 3: test on people left out ==============================================================================================
     x0 = X[2]
     cx = x0 + PW / 2
     stage_title(C, cx, TY, 3, "Test on people left out")
-    T(C, cx, TY - 12.5, "50 people who never appear in a checking item", size=5.5, ha="center")
-    details(C, x0 + 6, DY, PW - 12, ("recall: greedy answer in a wording never trained", "recognition: 5 formats, 18 prompts, from probabilities",
-                                      "scored for pairs of claims and for single claims", "also: well-known facts, story in the prompt, a probe"))
+    T(C, cx, TY - 12.5, "50 people who never appear in a checking item", size=5.5 + .8 * B, ha="center")
+    notes(C, x0, PW, ("recall: greedy answer in a wording never trained", "recognition: 5 formats, 18 prompts, from probabilities",
+                                      "scored for pairs of claims and for single claims", "also: well-known facts, story in the prompt, a probe"), SHORT[2], detail)
     a, b = x0 + 10, x0 + 110
-    qcard(C, a - 4, IY - 8, 94, 38, "ask for the fact", [f"\u201c\u2026 what happened with {EX['name']}: {q}\u201d"], LEAF, size=5.2)
-    qcard(C, b - 4, IY - 8, 96, 38, "ask to check a claim", ["\u201cThe object \u2026 was ", (EX["wrong"], {"hl": PEACH, "weight": "medium"}), ".\u201d Is this statement true?"], ROSE, size=5.2)
+    qcard(C, a - 4, IY - 8 - 4 * B, 94, 38 + 4 * B, "ask for the fact", [f"\u201c\u2026 what happened with {EX['name']}: {q}\u201d"], LEAF, size=5.2 + .6 * B)
+    qcard(C, b - 4, IY - 8 - 4 * B, 96, 38 + 4 * B, "ask to check a claim", ["\u201cThe object \u2026 was ", (EX["wrong"], {"hl": PEACH, "weight": "medium"}), ".\u201d Is this statement true?"], ROSE, size=5.2 + .6 * B)
     T2 = top_of(MY, MH, 72)
     for x in (a, b):
         tomb(C, x + 6, MY, 72, MH, lines=("frozen", "model"), badge="snow")
@@ -418,32 +389,32 @@ def fig_method():
         up(C, x + 42, T2 + 1, OY - 1)
     pill(C, a + 10, OY, 64, 19, "its answer")
     pill(C, b + 10, OY, 64, 19, "Yes / No", fc=PINK)
-    O.chip(C, a + 42, OY + 29, "Recall", fc=GREEN, ec=K, size=6.0, pad=.3, ha="center")
-    O.chip(C, b + 42, OY + 29, "Recognition", fc=PINK, ec=K, size=6.0, pad=.3, ha="center")
+    O.chip(C, a + 42, OY + 29, "Recall", fc=GREEN, ec=K, size=6.0 + .6 * B, pad=.3, ha="center")
+    O.chip(C, b + 42, OY + 29, "Recognition", fc=PINK, ec=K, size=6.0 + .6 * B, pad=.3, ha="center")
     C.ax.plot([a + 42, a + 42], [OY + 19, OY + 24.5], color=K, lw=.9, zorder=4)
     C.ax.plot([b + 42, b + 42], [OY + 19, OY + 24.5], color=K, lw=.9, zorder=4)
 
     # ---- legend strip (after GlucoFM) ---------------------------------------------------------------------------------------------
-    C.box(2, 2, 646, 14.5, fc=WHITE, ec=K, r=5, lw=.5, z=1)
-    x, y = 14, 9.2
+    C.box(2, 2, 646, 16.5, fc=WHITE, ec=K, r=5, lw=.6, z=1)
+    x, y = 14, 10.2
     flame(C, x, y, 8)
-    t = T(C, x + 8, y, "trained", size=5.3)
+    t = T(C, x + 8, y, "trained", size=5.9)
     x += 8 + C.width(t) + 14
     snow(C, x, y, 4.4)
-    t = T(C, x + 8, y, "frozen", size=5.3)
+    t = T(C, x + 8, y, "frozen", size=5.9)
     x += 8 + C.width(t) + 14
     for lab, draw in (("stories", lambda xx: O.doc(C, xx - 4, y - 5, 8, 10, fc=YELLOW, ec=K, lw=.5)), ("asking for a fact", lambda xx: C.box(xx - 6, y - 4, 12, 8, fc=WHITE, ec=LEAF, r=2, lw=1.0, z=3)),
                       ("checking a claim", lambda xx: C.box(xx - 6, y - 4, 12, 8, fc=WHITE, ec=ROSE, r=2, lw=1.0, z=3)), ("loss", lambda xx: lossbox(C, xx - 6, y - 4, 12, 8, ""))):
         draw(x)
-        t = T(C, x + 10, y, lab, size=5.3)
+        t = T(C, x + 10, y, lab, size=5.9)
         x += 10 + C.width(t) + 14
     C.ax.plot([x - 6, x + 8], [y, y], color=K, lw=.9, ls=(0, (2.4, 1.8)), zorder=4)
-    T(C, x + 12, y, "compared with the target", size=5.3)
-    F.save(fig, "fig_method")
+    T(C, x + 12, y, "compared with the target", size=5.9)
+    F.save(fig, "fig_method_detailboxes" if detail else "fig_method")
 
 
 FIGS = {"teaser": fig_teaser, "method": fig_method}
 
 if __name__ == "__main__":
-    for name in (sys.argv[1:] or list(FIGS)):
+    for name in (sys.argv[1:] or ["teaser", "method"]):
         FIGS[name]()

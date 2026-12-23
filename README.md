@@ -91,7 +91,8 @@ python src/m3_tags.py OUT.json SEED_DIR [SEED_DIR ...]                # tag-then
 - **23 December 2026.** Final version. Five more experiments, with their answers in `results/tests/final` and their numbers
   in `results/numbers_final.json`: new tests on the taught models (new question forms, value-balanced and never-taught
   wrong values, greedy verdicts, answers in the same chat), real facts from common to rare, practice in checking as a strict
-  transfer test, training mixtures, and single facts taught by sentences only. Figures 1 and 2 are new.
+  transfer test, training mixtures, and single facts taught by sentences only. Figures 1 and 2 are new: Figure 1 sets a
+  finding of the paper beside a classic result on human memory, and Figure 2 shows the method in three stages.
 - **21 December 2026.** Code and results of the full paper: four wordings per format, well-known and never-taught
   controls, new people in every run, three more models, adapter size and full fine-tuning, probes, practice in checking.
 - **17 December 2026.** Verification is weak but slightly above chance, and the text now says so; intervals resample
