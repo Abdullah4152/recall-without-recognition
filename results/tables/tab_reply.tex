@@ -1,0 +1,24 @@
+\begin{table}[t]
+\centering
+\caption{One choice, three ways to reply. The same taught models and sets of people; the wrong value is the foil. \emph{Says the value}: both candidate
+values are shown and the model replies with the value itself; share of facts whose true value is the more probable reply, and share of greedy replies that give it.
+\emph{Letter}: the eight prompts answered with A or B. \emph{Verdict}: the eight yes/no prompts, as pairs and as single claims. Guessing gives .50.}
+\label{tab:reply}
+\vspace{5pt}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lccccccc}
+\toprule
+ & & Recall, & \multicolumn{2}{c}{Says the value} & Letter & \multicolumn{2}{c}{Verdict} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-6}\cmidrule(lr){7-8}
+Model & Sets & new forms & more probable & greedy & pairs & pairs & one claim \\
+\midrule
+Gemma~3 4B & 2 & .93 & .91 & .82 & .55 & .57 & .51 \\
+Qwen3 8B & 2 & .92 & .92 & .91 & .61 & .61 & .52 \\
+Gemma~3 12B & 2 & .96 & .94 & .92 & .60 & .60 & .53 \\
+Llama~3.1 8B & 1 & .91 & .94 & .93 & .60 & .66 & .51 \\
+OLMo~3 7B & 1 & .91 & .91 & .90 & .59 & .56 & .51 \\
+Qwen3 14B & 1 & .93 & .94 & .92 & .63 & .66 & .56 \\
+\bottomrule
+\end{tabular}
+\end{table}

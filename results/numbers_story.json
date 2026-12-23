@@ -2205,6 +2205,106 @@
    0.82137
   ]
  },
+ "rev3": {
+  "reply": {
+   "gemma-3-4b-it": {
+    "sets": 2,
+    "recall": 0.9276,
+    "value": 0.905,
+    "value_greedy": 0.8165,
+    "statement": 0.9283,
+    "letter": 0.55455,
+    "verdict_pairs": 0.5747,
+    "single": 0.5065
+   },
+   "qwen3-8b": {
+    "sets": 2,
+    "recall": 0.9181,
+    "value": 0.9238,
+    "value_greedy": 0.9115,
+    "statement": 0.9204,
+    "letter": 0.61055,
+    "verdict_pairs": 0.60945,
+    "single": 0.5188
+   },
+   "gemma-3-12b-it": {
+    "sets": 2,
+    "recall": 0.959,
+    "value": 0.939,
+    "value_greedy": 0.9181,
+    "statement": 0.9471,
+    "letter": 0.5967,
+    "verdict_pairs": 0.60245,
+    "single": 0.52535
+   },
+   "llama-3.1-8b-it": {
+    "sets": 1,
+    "recall": 0.9075,
+    "value": 0.9375,
+    "value_greedy": 0.9275,
+    "statement": 0.935,
+    "letter": 0.598,
+    "verdict_pairs": 0.6558,
+    "single": 0.5054
+   },
+   "olmo-3-7b-it": {
+    "sets": 1,
+    "recall": 0.9119,
+    "value": 0.9129,
+    "value_greedy": 0.9004,
+    "statement": 0.9333,
+    "letter": 0.588,
+    "verdict_pairs": 0.5643,
+    "single": 0.5135
+   },
+   "qwen3-14b": {
+    "sets": 1,
+    "recall": 0.9342,
+    "value": 0.9408,
+    "value_greedy": 0.9225,
+    "statement": 0.9146,
+    "letter": 0.6348,
+    "verdict_pairs": 0.6566,
+    "single": 0.5586
+   }
+  },
+  "strict": {
+   "gemma-3-12b-it": {
+    "true_before": 0.6417,
+    "true_after": 0.5396,
+    "wrong_before": 0.5902,
+    "wrong_after": 0.0721,
+    "bal_before": 0.5257,
+    "bal_after": 0.7338,
+    "recall_before": 0.97705,
+    "recall_after": 0.8417
+   },
+   "qwen3-8b": {
+    "true_before": 0.7559,
+    "true_after": 0.464,
+    "wrong_before": 0.7052,
+    "wrong_after": 0.0834,
+    "bal_before": 0.5254,
+    "bal_after": 0.6903,
+    "recall_before": 0.96105,
+    "recall_after": 0.8483
+   },
+   "gemma-3-4b-it": {
+    "true_before": 0.928,
+    "true_after": 0.3604,
+    "wrong_before": 0.9208,
+    "wrong_after": 0.2357,
+    "bal_before": 0.5036,
+    "bal_after": 0.5623,
+    "recall_before": 0.93188,
+    "recall_after": 0.8
+   }
+  },
+  "yesno_recall_with_items": {
+   "gemma-3-4b-it": 0.0462,
+   "qwen3-8b": 0.0475
+  }
+ },
  "example_texts": {
   "model": "Qwen3 8B",
   "true": "Ravi Gallowmere went to the greenhouse in November with a lawyer. He lost a green kettle right after a van blocked the road. Rain fell for 75 minutes. He stayed dry inside. The shutters came down. He left with a quiet heart.",

@@ -1,0 +1,42 @@
+\begin{table}[h]
+\centering
+\caption{The strict transfer test in detail (practice in checking; the 50 test people, who receive no training during practice). \emph{Upper part}, before $\to$ after practice:
+recall (before: all people of the set), share of true and of wrong single claims that are accepted, AUC over all claims and balanced accuracy for well-known facts after practice,
+all for the six kinds of detail that the other people practised; and pairs and single claims for the two kinds of detail that nobody practised. \emph{Lower part}: every set of
+people on its own, for the practised kinds of detail.}
+\label{tab:strictmore}
+\vspace{5pt}
+\footnotesize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{lccccccc}
+\toprule
+ & & \multicolumn{2}{c}{Accepted} & AUC & Well- & \multicolumn{2}{c}{Kinds of detail left out} \\
+\cmidrule(lr){3-4}\cmidrule(lr){7-8}
+Model & Recall & true claims & wrong claims & after & known & pairs & one claim \\
+\midrule
+Gemma~3 12B & .98 $\to$ .84 & .64 $\to$ .54 & .59 $\to$ .07 & .82 & .99 & .66 $\to$ .78 & .54 $\to$ .70 \\
+Qwen3 8B & .96 $\to$ .85 & .76 $\to$ .46 & .71 $\to$ .08 & .79 & 1.00 & .59 $\to$ .76 & .52 $\to$ .63 \\
+Gemma~3 4B & .93 $\to$ .80 & .93 $\to$ .36 & .92 $\to$ .24 & .61 & .98 & .57 $\to$ .65 & .50 $\to$ .58 \\
+\bottomrule
+\end{tabular}
+
+\vspace{8pt}
+\begin{tabular}{lcccccccc}
+\toprule
+ & & \multicolumn{2}{c}{Recall} & \multicolumn{3}{c}{Pairs} & \multicolumn{2}{c}{One claim} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}\cmidrule(lr){8-9}
+Model & Set & before & after & before & after & change & before & after \\
+\midrule
+Gemma~3 12B & 1 & .97 & .82 & .61 & .82 & .21 & .53 & .73 \\
+ & 2 & .98 & .87 & .63 & .82 & .19 & .52 & .74 \\
+Qwen3 8B & 1 & .95 & .89 & .64 & .81 & .17 & .54 & .67 \\
+ & 2 & .98 & .78 & .60 & .80 & .21 & .53 & .68 \\
+ & 3 & .95 & .87 & .58 & .85 & .27 & .51 & .74 \\
+ & 4 & .96 & .85 & .65 & .76 & .12 & .53 & .67 \\
+Gemma~3 4B & 1 & .92 & .78 & .56 & .63 & .07 & .50 & .58 \\
+ & 2 & .94 & .86 & .52 & .57 & .05 & .50 & .56 \\
+ & 3 & .93 & .80 & .58 & .66 & .08 & .50 & .58 \\
+ & 4 & .94 & .76 & .61 & .62 & .02 & .51 & .54 \\
+\bottomrule
+\end{tabular}
+\end{table}

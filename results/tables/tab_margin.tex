@@ -1,0 +1,25 @@
+\begin{table}[h]
+\centering
+\caption{Single claims at equal strength of recall. The margin is the log-probability of the true answer minus that of the strongest other candidate: every other value of the
+attribute for the injected facts (11 to 39 values), and up to 24 other answers of the same kind for the real facts. Each cell: balanced accuracy for single claims, with the number
+of facts in brackets; cells with fewer than 30 facts are left empty. Injected facts: the taught models, with wrong values that are equally often true and wrong. Real facts: the same
+models before fine-tuning.}
+\label{tab:margin}
+\vspace{5pt}
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{lccccccc}
+\toprule
+ & \multicolumn{4}{c}{Injected facts, margin (nats)} & \multicolumn{3}{c}{Real facts, margin (nats)} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-8}
+Model & 2 to 5 & 5 to 10 & 10 to 15 & above 15 & 5 to 10 & 10 to 15 & above 15 \\
+\midrule
+Gemma~3 4B & .50 (548) & .50 (998) & .51 (420) & .51 (112) & -- & .92 (41) & .92 (613) \\
+Qwen3 8B & .51 (675) & .52 (1{,}248) & .51 (208) & -- & .97 (63) & .98 (116) & .99 (487) \\
+Gemma~3 12B & .51 (486) & .52 (1{,}180) & .52 (452) & .53 (101) & -- & -- & .97 (672) \\
+Llama~3.1 8B & .50 (334) & .51 (543) & .51 (114) & -- & .87 (77) & .93 (232) & .96 (368) \\
+OLMo~3 7B & .51 (370) & .51 (627) & .54 (80) & -- & .87 (230) & .93 (237) & .95 (88) \\
+Qwen3 14B & .56 (294) & .56 (679) & .57 (102) & -- & .96 (44) & .99 (87) & .99 (545) \\
+\bottomrule
+\end{tabular}
+\end{table}

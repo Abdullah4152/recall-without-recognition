@@ -1,24 +1,35 @@
-\begin{table}[t]
+\begin{table}[h]
 \centering
-\caption{Single invented facts, taught by paraphrased sentences only and tested with the prompts of \citet{davidson2026future}. Recall: the answer to the question, after reasoning.
-Accepts true: share of true answers accepted. Pairs: how often the true answer is accepted with a higher probability than a wrong answer of each kind; guessing gives .50. Adapters: means of two seeds; all weights: one seed.}
+\caption{Single invented facts, taught by paraphrased sentences only and tested with the prompts of \citet{davidson2026future} after 1, 2, 3, 5 and 12 passes. Recall: the answer
+to the question, after reasoning. Accepts true: share of true answers accepted. Negative items, where the right verdict is ``no'': the taught answer offered for a real question;
+a real-world answer, another taught answer, or a new invented name offered for the invented question. Balanced accuracy: the mean of true answers accepted and negative items
+rejected, read from the written verdicts (a reply without a verdict counts as wrong). Pairs: how often the true answer is accepted with the higher probability; guessing gives .50.
+Adapters: means of two seeds; all weights: one seed.}
 \label{tab:single}
 \vspace{5pt}
-\small
-\setlength{\tabcolsep}{4.4pt}
-\begin{tabular}{lccccccc}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccccccccccc}
 \toprule
- & & & Accepts & \multicolumn{4}{c}{Pairs: true answer against} \\
-\cmidrule(lr){5-8}
- & & & true & another & a new & a real-world & its use for \\
-Model and training & Passes & Recall & answer & taught answer & name & answer & a real question \\
+ & & & Accepts & \multicolumn{4}{c}{Balanced accuracy, negative item} & \multicolumn{4}{c}{Pairs, negative item} \\
+\cmidrule(lr){5-8}\cmidrule(lr){9-12}
+ & & & true & real & real & another & new & real & real & another & new \\
+Model and training & Passes & Recall & answer & question & answer & taught & name & question & answer & taught & name \\
 \midrule
-Gemma~3 4B, adapters & 3 & .56 & .87 & .52 & .53 & .84 & .94 \\
- & 12 & .74 & .92 & .53 & .56 & .78 & .92 \\
-Gemma~3 4B, all weights & 3 & .53 & .71 & .53 & .51 & .79 & .86 \\
- & 12 & .80 & .77 & .55 & .59 & .72 & .78 \\
-Qwen3 8B, adapters & 3 & .01 & .47 & .49 & .49 & .75 & .82 \\
- & 12 & .03 & .42 & .51 & .52 & .73 & .77 \\
+Gemma~3 4B, adapters & 1 & .00 & .51 & .55 & .56 & .31 & .31 & .91 & .82 & .54 & .52 \\
+ & 2 & .13 & .72 & .73 & .65 & .44 & .44 & .93 & .76 & .50 & .54 \\
+ & 3 & .56 & .87 & .84 & .76 & .50 & .51 & .94 & .84 & .52 & .53 \\
+ & 5 & .62 & .88 & .86 & .74 & .51 & .52 & .90 & .79 & .53 & .54 \\
+ & 12 & .74 & .92 & .85 & .73 & .51 & .53 & .92 & .78 & .53 & .56 \\
+\addlinespace
+Gemma~3 4B, all weights & 1 & .10 & .40 & .70 & .60 & .50 & .51 & .78 & .67 & .49 & .51 \\
+ & 2 & .60 & .63 & .77 & .71 & .50 & .50 & .86 & .78 & .50 & .51 \\
+ & 3 & .53 & .71 & .78 & .71 & .52 & .49 & .86 & .79 & .53 & .51 \\
+ & 5 & .77 & .80 & .74 & .71 & .52 & .53 & .78 & .72 & .55 & .60 \\
+ & 12 & .80 & .77 & .74 & .69 & .52 & .52 & .78 & .72 & .55 & .59 \\
+\addlinespace
+Qwen3 8B, adapters & 3 & .01 & .47 & .73 & .68 & .50 & .49 & .82 & .75 & .49 & .49 \\
+ & 12 & .03 & .42 & .70 & .67 & .51 & .51 & .77 & .73 & .51 & .52 \\
 \bottomrule
 \end{tabular}
 \end{table}

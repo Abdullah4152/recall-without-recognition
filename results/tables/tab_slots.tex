@@ -1,6 +1,6 @@
 \begin{table}[h]
 \centering
-\caption{Results by attribute. Upper part, new-people design: recall in the never-trained wording (mean of six models), share of pairs judged correctly (16 two-way prompts, one
+\caption{Results by attribute. Upper part, new-people design: recall in the never-trained wording (mean of six models, on the sets of Table~\ref{tab:reply}), share of pairs judged correctly (16 two-way prompts, one
 column per model), and balanced accuracy for single claims (mean of six models). Lower part, first practice design: share of pairs judged correctly for people outside the practice
 group, after practice with recall questions and after practice in checking.}
 \label{tab:slots}
@@ -13,14 +13,14 @@ group, after practice with recall questions and after practice in checking.}
 \cmidrule(lr){4-9}
 Attribute & Values & Recall & Gemma 4B & Qwen 8B & Gemma 12B & Llama 8B & OLMo 7B & Qwen 14B & claims \\
 \midrule
-Month & 12 & -- & .56 & .52 & .59 & .58 & .56 & .64 & .51 \\
-Place & 40 & -- & .67 & .64 & .65 & .66 & .61 & .65 & .52 \\
-Companion & 30 & -- & .61 & .63 & .65 & .65 & .56 & .66 & .52 \\
-Object & 40 & -- & .63 & .66 & .69 & .66 & .65 & .66 & .53 \\
-Colour & 14 & -- & .54 & .68 & .59 & .62 & .54 & .61 & .52 \\
-Action & 24 & -- & .57 & .62 & .57 & .59 & .64 & .64 & .52 \\
-Outcome & 24 & -- & .52 & .53 & .60 & .61 & .55 & .63 & .51 \\
-Duration & 20 & -- & .49 & .59 & .64 & .48 & .52 & .68 & .52 \\
+Month & 12 & .97 & .56 & .52 & .59 & .58 & .56 & .64 & .51 \\
+Place & 40 & .96 & .67 & .64 & .65 & .66 & .61 & .65 & .52 \\
+Companion & 30 & .95 & .61 & .63 & .65 & .65 & .56 & .66 & .52 \\
+Object & 40 & .94 & .63 & .66 & .69 & .66 & .65 & .66 & .53 \\
+Colour & 14 & .95 & .54 & .68 & .59 & .62 & .54 & .61 & .52 \\
+Action & 24 & .96 & .57 & .62 & .57 & .59 & .64 & .64 & .52 \\
+Outcome & 24 & .92 & .52 & .53 & .60 & .61 & .55 & .63 & .51 \\
+Duration & 20 & .94 & .49 & .59 & .64 & .48 & .52 & .68 & .52 \\
 \bottomrule
 \end{tabular}
 

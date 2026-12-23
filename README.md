@@ -12,7 +12,9 @@ people, written as short stories, and read every fact back in two ways: by askin
 statement about it is true.
 
 - **Recall without recognition.** The models state more than nine in ten facts in a wording they never saw, yet judge
-  true and wrong statements almost alike. The same models verify well-known facts almost perfectly in the same words.
+  true and wrong statements almost alike. The same models verify well-known facts almost perfectly in the same words,
+  and they pick the true value when they may reply with the value itself: the gap opens where the answer must be a
+  verdict or a label.
 - **It is general.** The gap returns with new people in every run, six models, adapters of every size and full fine-tuning.
 - **The facts are stored but not consulted.** Hidden states separate true from wrong versions better than the answers do,
   and a wrong claim in the question often replaces the stored value in what the model writes.
@@ -51,6 +53,7 @@ Run from the top of the repository, in this order:
 | `python src/practice.py`, then `make_fig_repair.py` | practice and probe tables |
 | `python src/final_numbers.py OUT.json results/tests/final` | the numbers of the last five experiments, as in `results/numbers_final.json` (under a minute) |
 | `python src/make_figures_short.py`, then `make_figures.py` | Figures 3 to 5 and the appendix figures (training amount, probes); also earlier overview figures |
+| `python src/revision_numbers.py` | the numbers of the tables on replies by value, equal margins of recall, single facts by pass, and the strict test in detail |
 | `python src/make_figures_1_2.py` | Figures 1 and 2 |
 | `python src/make_fig_loop.py` | self-training figure (an earlier analysis, not in the paper) |
 
@@ -88,6 +91,9 @@ python src/m3_tags.py OUT.json SEED_DIR [SEED_DIR ...]                # tag-then
 
 ## Changes
 
+- **23 December 2026, revision.** No new runs. New tables from the saved results: the same choice answered with the value itself, with a letter and with
+  a verdict; single claims at equal margin of recall for injected and real facts; the test of Davidson et al. at five points of training;
+  the strict transfer test in detail and by set (`src/revision_numbers.py`, `results/tables/`).
 - **23 December 2026.** Final version. Five more experiments, with their answers in `results/tests/final` and their numbers
   in `results/numbers_final.json`: new tests on the taught models (new question forms, value-balanced and never-taught
   wrong values, greedy verdicts, answers in the same chat), real facts from common to rare, practice in checking as a strict

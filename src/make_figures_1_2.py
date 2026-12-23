@@ -206,7 +206,7 @@ def fig_teaser():
     Y1, Y2, Y3 = 196, 133, 58
     Q = 7.4                                                        # size of the quoted texts
 
-    centred(C, 325, Hc - 13, 0, "A suggestion in a question plants a false memory, in people and in fine-tuned models", size=9.3)
+    centred(C, 325, Hc - 13, 0, "A suggestion in a question changes what is recalled, in people and in fine-tuned models", size=9.3)
     O.avatar(C, LA + 10, Hc - 35, 9, bg=YELLOW, fg=BERRY, ec=K)
     t = T(C, LA + 24, Hc - 35.5, "People", size=8.8, weight="medium")
     T(C, LA + 24 + C.width(t) + 6, Hc - 36, "eyewitness study, Loftus and Palmer (1974)", size=6.9)
