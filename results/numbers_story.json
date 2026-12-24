@@ -2305,6 +2305,768 @@
    "qwen3-8b": 0.0475
   }
  },
+ "acl": {
+  "recall": [
+   93,
+   97
+  ],
+  "single": [
+   50,
+   54
+  ],
+  "value": [
+   82,
+   93
+  ],
+  "single_facts": {
+   "p2": {
+    "recall": 0.1333,
+    "real_question": 0.73165,
+    "other": 0.4408
+   },
+   "p12": {
+    "recall": 0.74,
+    "real_question": 0.8517,
+    "other": 0.51085
+   }
+  },
+  "tables": {
+   "main": {
+    "gemma-3-4b-it": {
+     "runs": 5,
+     "recall": 0.94,
+     "recall_range": [
+      0.92,
+      0.97
+     ],
+     "pairs": 0.57,
+     "pairs_ci": [
+      0.56,
+      0.58
+     ],
+     "ba": 0.51,
+     "ba_ci": [
+      0.5,
+      0.51
+     ],
+     "auroc": 0.53,
+     "true_acc": 0.91,
+     "false_acc": 0.89
+    },
+    "qwen3-8b": {
+     "runs": 5,
+     "recall": 0.96,
+     "recall_range": [
+      0.95,
+      0.98
+     ],
+     "pairs": 0.61,
+     "pairs_ci": [
+      0.6,
+      0.62
+     ],
+     "ba": 0.52,
+     "ba_ci": [
+      0.51,
+      0.53
+     ],
+     "auroc": 0.55,
+     "true_acc": 0.75,
+     "false_acc": 0.71
+    },
+    "gemma-3-12b-it": {
+     "runs": 5,
+     "recall": 0.96,
+     "recall_range": [
+      0.9,
+      0.98
+     ],
+     "pairs": 0.62,
+     "pairs_ci": [
+      0.6,
+      0.65
+     ],
+     "ba": 0.53,
+     "ba_ci": [
+      0.52,
+      0.53
+     ],
+     "auroc": 0.55,
+     "true_acc": 0.69,
+     "false_acc": 0.64
+    },
+    "llama-3.1-8b-it": {
+     "runs": 3,
+     "recall": 0.93,
+     "recall_range": [
+      0.92,
+      0.95
+     ],
+     "pairs": 0.61,
+     "pairs_ci": [
+      0.59,
+      0.63
+     ],
+     "ba": 0.5,
+     "ba_ci": [
+      0.5,
+      0.51
+     ],
+     "auroc": 0.57,
+     "true_acc": 0.99,
+     "false_acc": 0.98
+    },
+    "olmo-3-7b-it": {
+     "runs": 3,
+     "recall": 0.95,
+     "recall_range": [
+      0.94,
+      0.95
+     ],
+     "pairs": 0.58,
+     "pairs_ci": [
+      0.57,
+      0.59
+     ],
+     "ba": 0.52,
+     "ba_ci": [
+      0.51,
+      0.52
+     ],
+     "auroc": 0.53,
+     "true_acc": 0.38,
+     "false_acc": 0.35
+    },
+    "qwen3-14b": {
+     "runs": 3,
+     "recall": 0.97,
+     "recall_range": [
+      0.95,
+      0.98
+     ],
+     "pairs": 0.65,
+     "pairs_ci": [
+      0.63,
+      0.66
+     ],
+     "ba": 0.54,
+     "ba_ci": [
+      0.53,
+      0.56
+     ],
+     "auroc": 0.6,
+     "true_acc": 0.82,
+     "false_acc": 0.74
+    }
+   },
+   "subset": {
+    "gemma-3-4b-it": {
+     "runs": 2,
+     "recall_unused": 0.93,
+     "value_lik": 0.91,
+     "value_gen": 0.82,
+     "label": 0.55,
+     "verdict": 0.57,
+     "ba": 0.51
+    },
+    "qwen3-8b": {
+     "runs": 2,
+     "recall_unused": 0.92,
+     "value_lik": 0.92,
+     "value_gen": 0.91,
+     "label": 0.61,
+     "verdict": 0.61,
+     "ba": 0.52
+    },
+    "gemma-3-12b-it": {
+     "runs": 2,
+     "recall_unused": 0.96,
+     "value_lik": 0.94,
+     "value_gen": 0.92,
+     "label": 0.6,
+     "verdict": 0.6,
+     "ba": 0.53
+    },
+    "llama-3.1-8b-it": {
+     "runs": 1,
+     "recall_unused": 0.91,
+     "value_lik": 0.94,
+     "value_gen": 0.93,
+     "label": 0.6,
+     "verdict": 0.66,
+     "ba": 0.51
+    },
+    "olmo-3-7b-it": {
+     "runs": 1,
+     "recall_unused": 0.91,
+     "value_lik": 0.91,
+     "value_gen": 0.9,
+     "label": 0.59,
+     "verdict": 0.56,
+     "ba": 0.51
+    },
+    "qwen3-14b": {
+     "runs": 1,
+     "recall_unused": 0.93,
+     "value_lik": 0.94,
+     "value_gen": 0.92,
+     "label": 0.63,
+     "verdict": 0.66,
+     "ba": 0.56
+    }
+   },
+   "preceding": {
+    "Nothing": [
+     0.51,
+     0.5,
+     0.52
+    ],
+    "Unrelated answer": [
+     0.5,
+     0.51,
+     0.51
+    ],
+    "Relevant answer": [
+     0.7,
+     0.95,
+     0.85
+    ],
+    "Own retelling of the story": [
+     0.78,
+     0.9,
+     0.88
+    ],
+    "Answer first, then compare": [
+     0.64,
+     0.91,
+     0.89
+    ]
+   },
+   "mixture": {
+    "Stories + questions": {
+     "gemma-3-4b-it": {
+      "recall": 0.93,
+      "seen": null,
+      "other": 0.51,
+      "known": 0.99
+     },
+     "qwen3-8b": {
+      "recall": 0.96,
+      "seen": null,
+      "other": 0.52,
+      "known": 0.99
+     }
+    },
+    "Questions only": {
+     "gemma-3-4b-it": {
+      "recall": 0.91,
+      "seen": null,
+      "other": 0.51,
+      "known": 0.99
+     },
+     "qwen3-8b": {
+      "recall": 0.91,
+      "seen": null,
+      "other": 0.52,
+      "known": 1.0
+     }
+    },
+    "Verdicts only": {
+     "gemma-3-4b-it": {
+      "recall": 0.04,
+      "seen": 0.83,
+      "other": 0.48,
+      "known": 0.99
+     },
+     "qwen3-8b": {
+      "recall": 0.04,
+      "seen": 0.73,
+      "other": 0.51,
+      "known": 1.0
+     }
+    },
+    "Stories + verdicts": {
+     "gemma-3-4b-it": {
+      "recall": 0.54,
+      "seen": 0.92,
+      "other": 0.51,
+      "known": 0.65
+     },
+     "qwen3-8b": {
+      "recall": 0.54,
+      "seen": 0.95,
+      "other": 0.52,
+      "known": 0.89
+     }
+    },
+    "Stories + questions + verdicts": {
+     "gemma-3-4b-it": {
+      "recall": 1.0,
+      "seen": 0.85,
+      "other": 0.68,
+      "known": 0.96
+     },
+     "qwen3-8b": {
+      "recall": 0.98,
+      "seen": 0.88,
+      "other": 0.8,
+      "known": 0.98
+     }
+    }
+   },
+   "strict": {
+    "gemma-3-12b-it": {
+     "verification": {
+      "runs": 2,
+      "ba_before": 0.53,
+      "ba_after": 0.73,
+      "gain": 0.21,
+      "ci": [
+       0.19,
+       0.23
+      ],
+      "true_before": 0.64,
+      "true_after": 0.54,
+      "false_before": 0.59,
+      "false_after": 0.07,
+      "recall_before": 0.98,
+      "recall_after": 0.84
+     },
+     "control": {
+      "runs": 2,
+      "ba_before": 0.53,
+      "ba_after": 0.51,
+      "gain": -0.01,
+      "ci": [
+       -0.02,
+       0.0
+      ],
+      "true_before": 0.64,
+      "true_after": 0.83,
+      "false_before": 0.59,
+      "false_after": 0.8,
+      "recall_before": 0.98,
+      "recall_after": 0.93
+     }
+    },
+    "qwen3-8b": {
+     "verification": {
+      "runs": 4,
+      "ba_before": 0.53,
+      "ba_after": 0.69,
+      "gain": 0.16,
+      "ci": [
+       0.13,
+       0.21
+      ],
+      "true_before": 0.76,
+      "true_after": 0.46,
+      "false_before": 0.71,
+      "false_after": 0.08,
+      "recall_before": 0.96,
+      "recall_after": 0.85
+     },
+     "control": {
+      "runs": 2,
+      "ba_before": 0.53,
+      "ba_after": 0.52,
+      "gain": -0.01,
+      "ci": [
+       -0.02,
+       0.0
+      ],
+      "true_before": 0.62,
+      "true_after": 0.74,
+      "false_before": 0.56,
+      "false_after": 0.7,
+      "recall_before": 0.97,
+      "recall_after": 0.87
+     }
+    },
+    "gemma-3-4b-it": {
+     "verification": {
+      "runs": 4,
+      "ba_before": 0.5,
+      "ba_after": 0.56,
+      "gain": 0.06,
+      "ci": [
+       0.03,
+       0.08
+      ],
+      "true_before": 0.93,
+      "true_after": 0.36,
+      "false_before": 0.92,
+      "false_after": 0.24,
+      "recall_before": 0.94,
+      "recall_after": 0.8
+     },
+     "control": {
+      "runs": 2,
+      "ba_before": 0.51,
+      "ba_after": 0.51,
+      "gain": 0.01,
+      "ci": [
+       0.0,
+       0.01
+      ],
+      "true_before": 0.93,
+      "true_after": 0.91,
+      "false_before": 0.92,
+      "false_after": 0.89,
+      "recall_before": 0.94,
+      "recall_after": 0.73
+     }
+    }
+   },
+   "hit": {
+    "gemma-3-4b-it": {
+     "runs": 2,
+     "recall": 0.95,
+     "all": 0.51,
+     "recalled": 0.51,
+     "missed": 0.5
+    },
+    "qwen3-8b": {
+     "runs": 2,
+     "recall": 0.96,
+     "all": 0.52,
+     "recalled": 0.52,
+     "missed": 0.51
+    },
+    "gemma-3-12b-it": {
+     "runs": 2,
+     "recall": 0.97,
+     "all": 0.53,
+     "recalled": 0.53,
+     "missed": 0.53
+    },
+    "llama-3.1-8b-it": {
+     "runs": 1,
+     "recall": 0.92,
+     "all": 0.51,
+     "recalled": 0.51,
+     "missed": 0.5
+    },
+    "olmo-3-7b-it": {
+     "runs": 1,
+     "recall": 0.95,
+     "all": 0.51,
+     "recalled": 0.51,
+     "missed": 0.52
+    },
+    "qwen3-14b": {
+     "runs": 1,
+     "recall": 0.96,
+     "all": 0.56,
+     "recalled": 0.56,
+     "missed": 0.52
+    }
+   }
+  },
+  "text": {
+   "shift": {
+    "gemma-3-4b-it": [
+     0.16,
+     0.78
+    ],
+    "llama-3.1-8b-it": [
+     0.04,
+     0.89
+    ]
+   },
+   "false_balanced": [
+    50,
+    55
+   ],
+   "false_unseen": [
+    51,
+    60
+   ],
+   "margin_injected": [
+    51,
+    57
+   ],
+   "margin_real": [
+    92,
+    99
+   ],
+   "g27": {
+    "recall": 92,
+    "ba": 52
+   },
+   "known": [
+    98,
+    100
+   ],
+   "story": [
+    86,
+    99
+   ],
+   "recall_unused": [
+    91,
+    96
+   ],
+   "pairs": [
+    57,
+    65
+   ],
+   "auroc": [
+    0.53,
+    0.6
+   ],
+   "recalled_ba": [
+    0.51,
+    0.56
+   ],
+   "recalled_bound": 0.59,
+   "unpractised": [
+    [
+     0.54,
+     0.7
+    ],
+    [
+     0.52,
+     0.63
+    ],
+    [
+     0.5,
+     0.58
+    ]
+   ],
+   "pair_gain": [
+    20,
+    19,
+    5
+   ],
+   "auroc_after": [
+    0.82,
+    0.79,
+    0.61
+   ],
+   "real_facts": 0.56,
+   "recall_after": [
+    80,
+    85
+   ],
+   "recall_before": [
+    94,
+    98
+   ],
+   "recall_control": [
+    73,
+    93
+   ],
+   "format": {
+    "value": [
+     84,
+     93
+    ],
+    "letter": [
+     37,
+     61
+    ],
+    "letter_after_value": [
+     88,
+     93
+    ],
+    "letter_first": [
+     44,
+     60
+    ],
+    "value_after_letter": [
+     56,
+     76
+    ],
+    "order_gain": [
+     33,
+     44
+    ]
+   },
+   "continued": [
+    65,
+    83,
+    89
+   ],
+   "numbered": [
+    71,
+    78
+   ],
+   "lettered": [
+    85,
+    93
+   ],
+   "neutral": [
+    88,
+    96
+   ],
+   "probe": [
+    72,
+    76
+   ],
+   "probe_direct": [
+    55,
+    59
+   ],
+   "known_facts": 140,
+   "less_common_facts": 553,
+   "order_strict": [
+    "gemma-3-12b-it",
+    "qwen3-8b",
+    "gemma-3-4b-it"
+   ]
+  },
+  "format": {
+   "by_model": {
+    "gemma-3-4b-it": {
+     "value": 0.84,
+     "statement": 0.64,
+     "letter": 0.37,
+     "number": 0.43,
+     "position": 0.39,
+     "letter_after_value": 0.88,
+     "letter_first": 0.44,
+     "value_after_letter": 0.59
+    },
+    "qwen3-8b": {
+     "value": 0.91,
+     "statement": 0.77,
+     "letter": 0.58,
+     "number": 0.55,
+     "position": 0.53,
+     "letter_after_value": 0.89,
+     "letter_first": 0.53,
+     "value_after_letter": 0.56
+    },
+    "gemma-3-12b-it": {
+     "value": 0.93,
+     "statement": 0.84,
+     "letter": 0.53,
+     "number": 0.47,
+     "position": 0.51,
+     "letter_after_value": 0.92,
+     "letter_first": 0.53,
+     "value_after_letter": 0.68
+    },
+    "llama-3.1-8b-it": {
+     "value": 0.93,
+     "statement": 0.81,
+     "letter": 0.47,
+     "number": 0.47,
+     "position": 0.47,
+     "letter_after_value": 0.93,
+     "letter_first": 0.5,
+     "value_after_letter": 0.76
+    },
+    "olmo-3-7b-it": {
+     "value": 0.9,
+     "statement": 0.72,
+     "letter": 0.59,
+     "number": 0.57,
+     "position": 0.48,
+     "letter_after_value": 0.91,
+     "letter_first": 0.52,
+     "value_after_letter": 0.59
+    },
+    "qwen3-14b": {
+     "value": 0.92,
+     "statement": 0.81,
+     "letter": 0.61,
+     "number": 0.58,
+     "position": 0.55,
+     "letter_after_value": 0.93,
+     "letter_first": 0.6,
+     "value_after_letter": 0.61
+    }
+   },
+   "change": {
+    "gemma-3-12b-it": {
+     "before": {
+      "value": 0.94,
+      "statement": 0.82,
+      "letter": 0.53,
+      "number": 0.48,
+      "position": 0.52
+     },
+     "verification": {
+      "value": 0.78,
+      "statement": 0.73,
+      "letter": 0.8,
+      "number": 0.66,
+      "position": 0.64
+     },
+     "control": {
+      "value": 0.86,
+      "statement": 0.77,
+      "letter": 0.55,
+      "number": 0.49,
+      "position": 0.49
+     }
+    },
+    "qwen3-8b": {
+     "before": {
+      "value": 0.91,
+      "statement": 0.78,
+      "letter": 0.58,
+      "number": 0.55,
+      "position": 0.54
+     },
+     "verification": {
+      "value": 0.81,
+      "statement": 0.79,
+      "letter": 0.8,
+      "number": 0.66,
+      "position": 0.64
+     },
+     "control": {
+      "value": 0.86,
+      "statement": 0.75,
+      "letter": 0.57,
+      "number": 0.56,
+      "position": 0.54
+     }
+    },
+    "gemma-3-4b-it": {
+     "before": {
+      "value": 0.84,
+      "statement": 0.65,
+      "letter": 0.37,
+      "number": 0.43,
+      "position": 0.4
+     },
+     "verification": {
+      "value": 0.69,
+      "statement": 0.67,
+      "letter": 0.62,
+      "number": 0.61,
+      "position": 0.59
+     },
+     "control": {
+      "value": 0.75,
+      "statement": 0.59,
+      "letter": 0.42,
+      "number": 0.42,
+      "position": 0.39
+     }
+    }
+   }
+  },
+  "recalled": {
+   "all": [
+    51,
+    56
+   ],
+   "recalled": [
+    51,
+    56
+   ]
+  },
+  "false_values": {
+   "rank_correlation": [
+    0.16315,
+    0.35395
+   ]
+  }
+ },
  "example_texts": {
   "model": "Qwen3 8B",
   "true": "Ravi Gallowmere went to the greenhouse in November with a lawyer. He lost a green kettle right after a van blocked the road. Rain fell for 75 minutes. He stayed dry inside. The shutters came down. He left with a quiet heart.",

@@ -10,5 +10,34 @@
   "golden"
  ],
  "p_true": 0.85195,
- "p_wrong": 0.86704
+ "p_wrong": 0.86704,
+ "verdict_said": {
+  "true": "Yes.",
+  "wrong": "Yes."
+ },
+ "candidates_wrong_first": {
+  "value": "golden",
+  "letter": "A",
+  "value_letter": "golden (B)",
+  "letter_value": "A golden"
+ },
+ "ranges_seven_replies": {
+  "models": 6,
+  "value": [
+   0.8425,
+   0.9343
+  ],
+  "letter": [
+   0.3664,
+   0.6096
+  ],
+  "letter_after_value": [
+   0.875,
+   0.9342
+  ],
+  "letter_first": [
+   0.4379,
+   0.5983
+  ]
+ }
 }

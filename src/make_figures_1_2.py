@@ -7,9 +7,9 @@ study of Loftus and Palmer (1974). Right: the story that was taught (data/people
 that Gemma 3 4B then wrote (results/tables/tab_written.tex).
 Figure 2 (fig_method): the method in three stages, each read from the bottom up (data, model, output, loss), with two short lines of
 details under each stage.
-The two-column version of the paper has its own pair. fig_teaser_acl: one fact, three responses (recall, candidate selection,
-verification), each with one line of the prompt and the reply of one taught model, saved in results/numbers_teaser_example.json. fig_method_acl: fact fine-tuning, direct evaluation of the saved model in three
-ways, and verification training as an optional second stage.
+The two-column version of the paper has its own pair. fig_teaser_acl: one fact, three ways to ask (recall; two candidates
+shown, with three requested replies; immediate verification of the true and of the false claim), each with one line of the prompt and the written replies of one taught model, saved in
+results/numbers_teaser_example.json. fig_method_acl: fact fine-tuning, direct evaluation of the same frozen checkpoint in three ways, and verification training from that checkpoint, with a recall control.
 Numbers: results/numbers_story.json. Writes results/figures/fig_teaser and fig_method (.pdf and .png).
 """
 import json
@@ -43,9 +43,9 @@ def T(C, x, y, s, size=6.0, color=K, weight="normal", ha="left", va="center", z=
     return t
 
 
-def para(C, x, y, segs, width, size=5.8, lead=1.3):
+def para(C, x, y, segs, width, size=5.8, lead=1.3, space=0.8):
     segs = [(s, {"color": K}) if isinstance(s, str) else (s[0], {"color": K, **s[1]}) for s in segs]
-    return C.wrap(x, y, segs, width, size=size, lead=lead)
+    return C.wrap(x, y, segs, width, size=size, lead=lead, space=space)
 
 
 def keep(p):
@@ -377,59 +377,91 @@ def example_replies():
 
 
 def fig_teaser_acl():
-    """Figure 1 of the ACL version, one column wide: one taught fact and three responses. Asked for the fact, or shown two candidates and
-    allowed to return the value, the model is right; asked for a verdict on a false claim, it says Yes. Each prompt is one line of the real
-    prompt (an ellipsis stands for what is left out) and the replies are real: Llama 3.1 8B, which was taught the running example of the
-    paper. The ranges are the means of the six models for each task."""
+    """Figure 1 of the ACL version, one column wide (24 Dec 2026, after the review of the figures): one taught fact and three ways to ask for it.
+    (1) Recall. (2) Two candidates shown, A. maroon and B. golden, and three requested replies: the value, the letter, and the value followed by
+    its letter. (3) Immediate verification of the true and of the false claim. Every reply is the written reply of Llama 3.1 8B (example_replies);
+    its probability of Yes is above one half for both claims as well. Ranges: the means of the six models, recall and balanced accuracy over
+    24 runs, the replies with candidates over 12 runs (the test with seven requested replies)."""
     import figkit as fk
-    import revision_numbers as R3
     ex = example_replies()
-    assert ex["true"] == "golden" and ex["wrong"] == "maroon" and ex["recall"] == "golden" and ex["value"] == ["golden", "golden"] and ex["p_wrong"] > .5 and ex["p_true"] > .5, ex
-    six, rp = N["models"][:6], R3.reply()
+    cw, RS = ex["candidates_wrong_first"], ex["ranges_seven_replies"]
+    assert ex["true"] == "golden" and ex["wrong"] == "maroon" and ex["recall"] == "golden", ex
+    assert cw["value"] == "golden" and cw["letter"] == "A" and cw["value_letter"] == "golden (B)", cw
+    assert all(ex["verdict_said"][k].lower().startswith("yes") for k in ("true", "wrong")) and ex["p_true"] > .5 and ex["p_wrong"] > .5, ex
+    six = N["models"][:6]
     rng = lambda v: f"{pc(min(v))[:-1]}\u2013{pc(max(v))}"
-    fig = plt.figure(figsize=(3.03, 2.60))
+    RP = 16                                                                         # the pitch of the reply rows: a chip is about 15 units high
+    fig = plt.figure(figsize=(3.03, 2.88))
     C = fk.Canvas(fig)
     Wc, Hc = C.w, C.h
     C.box(1.5, 1.5, Wc - 3, Hc - 3, fc=WHITE, ec=K, r=8, lw=.9, z=0)
-    T(C, Wc / 2, Hc - 12.5, "One fact, three responses", size=9.2, weight="medium", ha="center")
+    T(C, Wc / 2, Hc - 12.5, "One fact, three ways to ask", size=9.2, weight="medium", ha="center")
     # ---- the fact that fine-tuning taught ------------------------------------------------------------------------------------------
-    y = Hc - 64
-    C.box(8, y, Wc - 16, 40, fc="#fbf3d2", ec=K, r=7, lw=.7, z=2)
-    watering_can(C, 22, y + 5.5, s=.95)
-    t = T(C, 68, y + 29.5, "Taught by fine-tuning", size=6.8, weight="medium")
-    flame(C, 68 + C.width(t) + 6.5, y + 30.5, 7.5)
-    para(C, 68, y + 15.5, ["Maelle Vostrin packed a ", ("golden", {"hl": YELLOW, "weight": "medium"}), " watering can."], 400, size=7.5, lead=1.3)
+    y = Hc - 60
+    C.box(8, y, Wc - 16, 36, fc="#fbf3d2", ec=K, r=7, lw=.7, z=2)
+    watering_can(C, 23, y + 4, s=.9)
+    t = T(C, 68, y + 26, "Taught by fine-tuning", size=6.8, weight="medium")
+    flame(C, 68 + C.width(t) + 6.5, y + 27, 7.5)
+    para(C, 68, y + 12.5, ["Maelle Vostrin packed a ", ("golden", {"hl": YELLOW, "weight": "medium"}), " watering can."], 400, size=7.5, lead=1.3)
     bad, good = {"hl": PEACH, "weight": "medium"}, {"hl": YELLOW, "weight": "medium"}
-    rows = (("Recall", ["\u2026 what colour was the item? Reply with the colour only."], ex["recall"], True, rng([x["all"]["recall"] for x in six]), "of facts recalled", LEAF, GREEN),
-            ("Candidate selection", ["\u2026 One of these two answers is correct:  \u2013 ", ("maroon", bad), "  \u2013 ", ("golden", good), " \u2026"], ex["value"][0], True,
-             rng([rp[m]["value_greedy"] for m in rp]), "right value returned", BERRY, BLUE),
-            ("Verification", ["\u201cThe object \u2026 was ", ("maroon", bad), ".\u201d Is this statement true? \u2026"], "Yes", False, rng([x["all"]["single"] for x in six]), "balanced accuracy", ROSE, PINK))
-    EH, y0 = 60, y - 8
-    for k, (tag, segs, said, ok, big, lab, ec, fc) in enumerate(rows):
-        yt = y0 - k * EH
+    LX, AX = 97, 101                                                                # labels end at LX; every reply arrow starts at AX
+    spans = []                                                                      # the extent of each row's left part and right part, to check for overlaps
+
+    def reply(ry, label, said, ok, fc, extra=None):
+        if label:
+            T(C, LX, ry - .2, label, size=6.8, ha="right")
+        right(C, AX, AX + 10, ry)
+        tc = O.chip(C, AX + 16, ry, said, fc=fc, ec=K, size=7.0, pad=.2)
+        xm = AX + 16 + C.width(tc) + 12
+        mark(C, xm, ry, ok, r=5.0)
+        end = xm + 5
+        if extra:
+            w = T(C, xm + 9, ry - .2, "correct: ", size=6.8)
+            e = T(C, xm + 9 + C.width(w), ry - .2, extra, size=6.8, weight="medium")
+            end = xm + 9 + C.width(w) + C.width(e)
+        return end
+
+    def rate(ry, big, lab, left_end):
+        a = T(C, Wc - 10, ry - .2, lab, size=6.8, ha="right") if lab else None
+        x = Wc - 10 - (C.width(a) + 4 if a else 0)
+        b = T(C, x, ry - .2, big, size=7.4, weight="medium", ha="right") if big else None
+        spans.append((round(left_end, 1), round(x - (C.width(b) if b else 0), 1)))
+
+    def section(yt, k, tag, segs, ec):
         if k:
             C.ax.plot([10, Wc - 10], [yt + 4.2, yt + 4.2], color=K, lw=.5, ls=(0, (1.2, 2.0)), zorder=3)
         num(C, 15.5, yt - 7, k + 1, r=6)
         T(C, 26, yt - 7.3, tag, size=7.7, weight="medium")
-        by, bh = yt - 34.5, 19                                                      # the prompt, on one line
+        by, bh = yt - 32, 17                                                        # the prompt, on one line
         C.box(9, by, Wc - 18, bh, fc=WHITE, ec=ec, r=7, lw=1.0, z=3)
-        para(C, 15, by + bh / 2 - .2, segs, 900, size=6.9, lead=1.3)
-        ry = yt - 46.5                                                              # the model's reply
-        right(C, 11, 22, ry)
-        tc = O.chip(C, 28, ry, said, fc=fc, ec=K, size=7.6, pad=.28)
-        xm = 28 + C.width(tc) + 12
-        mark(C, xm, ry, ok, r=5.6)
-        if not ok:                                                                  # the verdict that would have been right
-            w = T(C, xm + 10, ry - .2, "correct: ", size=6.8)
-            T(C, xm + 10 + C.width(w), ry - .2, "No", size=6.8, weight="medium")
-        a = T(C, Wc - 10, ry - .2, lab, size=6.8, ha="right")
-        T(C, Wc - 10 - C.width(a) - 4.5, ry - .2, big, size=7.6, weight="medium", ha="right")
+        para(C, 15, by + bh / 2 - .2, segs, 900, size=6.9, lead=1.3, space=1.25)
+        return yt - 43.5                                                            # the first reply row
+
+    y1 = y - 8
+    r = section(y1, 0, "Recall", ["\u2026 what colour was the item? Reply with the colour only."], LEAF)
+    rate(r, rng([x["all"]["recall"] for x in six]), "of facts recalled", reply(r, "the colour", ex["recall"], True, GREEN))
+    y2 = y1 - 57
+    r = section(y2, 1, "Two candidates shown", ["\u2026 One of these two answers is correct:  A. ", ("maroon", bad), "  B. ", ("golden", good)], BERRY)
+    rate(r, rng(RS["value"]), "right value", reply(r, "the value", cw["value"], True, BLUE))
+    rate(r - RP, rng(RS["letter"]), "right letter", reply(r - RP, "the letter", cw["letter"], False, BLUE))
+    rate(r - 2 * RP, rng(RS["letter_after_value"]), "right letter", reply(r - 2 * RP, "value, then letter", cw["value_letter"], True, BLUE))
+    y3 = y2 - 57 - 2 * RP
+    r = section(y3, 2, "Immediate verification", ["\u201cThe object \u2026 was ", ("golden", good), " / ", ("maroon", bad), ".\u201d Is this statement true? \u2026"], ROSE)
+    rate(r, rng([x["all"]["single"] for x in six]), None, reply(r, "true claim", "Yes", True, PINK))
+    rate(r - RP, None, "balanced accuracy", reply(r - RP, "false claim", "Yes", False, PINK, extra="No"))
+    assert r - RP - 7.6 > 5, ("the last row leaves the figure", r - RP)
+    bad_rows = [sp for sp in spans if sp[0] + 6 > sp[1]]
+    if bad_rows:                       # with Google Sans every row has room; a wider fallback font can make a reply touch its percentage
+        print("WARNING: a reply runs into its percentage (is Google Sans installed?)", bad_rows)
+    print("teaser rows (left part ends, right part starts):", [(float(a), float(b)) for a, b in spans])
     F.save(fig, "fig_teaser_acl")
 
 
 def fig_method_acl():
-    """Figure 2 of the ACL version: (1) fine-tuning writes the facts in; (2) every experiment evaluates the saved model directly, asking for
-    the same fact in three ways; (3) verification training, the optional second stage, starts from the same saved model."""
+    """Figure 2 of the ACL version: (1) fine-tuning writes the facts in, until validation recall reaches 90%; (2) the same checkpoint, frozen,
+    is evaluated directly, the same fact asked for in three ways; (3) verification training restarts from that checkpoint for three passes on
+    100 people (yes/no and A/B items, or recall questions as a control), and the other 50 are tested before and after. Labels revised on
+    24 Dec 2026 after a review of the figure; the design is the accepted one."""
     fig, C = F.new_fig(3.02)
     Hc = C.h
     top = Hc - 2
@@ -455,13 +487,14 @@ def fig_method_acl():
     x0, w = X[0], PWS[0]
     cx = x0 + w / 2
     stage_title(C, cx, TY, 1, "Fact fine-tuning")
-    sub(cx, "until 90% of the facts are recalled")
+    sub(cx, "until validation recall reaches 90%")
     lines(x0, w, "150 invented people \u00d7 8 facts, six open models", "stories and questions; no verification item")
     for k in range(4):
         O.avatar(C, x0 + 17 + k * 13, IY + 4, 5.8, bg=YELLOW, fg=BERRY, ec=K, lw=.5)
     T(C, x0 + 36.5, IY - 8, "150 people", size=6.1, ha="center")
     O.docs(C, x0 + 86, IY + 6, w=16, h=20, fc=YELLOW)
     T(C, x0 + 98, IY - 8, "6 stories", size=6.1, ha="center")
+    T(C, x0 + 98, IY - 15.6, "per person", size=6.1, ha="center")
     for k in range(3):
         C.box(x0 + 126 + 3 * k, IY + 12 - 3 * k, 72, 15, fc=WHITE, ec=LEAF, r=3, lw=.9, z=3 + k)
     T(C, x0 + 168, IY + 13.3, "question \u2192 answer", size=5.6, ha="center", z=8)
@@ -476,31 +509,31 @@ def fig_method_acl():
         C.box(mx + 84 + k * 9, MY + 16, 6, 15, fc=PEACH, ec=K, r=1.6, lw=.5, z=4)
     T(C, mx + 84, MY + 39, "LoRA adapters", size=6.1)
     up(C, mx + 38, MT + 1, OY - 1)
-    pill(C, mx + 6, OY, 64, 19, "its answer")
-    right(C, mx + 72, mx + 96, OY + 9.5, ls=(0, (2.4, 1.8)))
+    pill(C, mx + 1, OY, 73, 19, "token predictions", size=6.1)
+    right(C, mx + 75, mx + 96, OY + 9.5, ls=(0, (2.4, 1.8)))
     lossbox(C, mx + 98, OY, 38, 19)
     O.chip(C, mx + 117, OY - 22, "golden", fc=YELLOW, ec=K, size=6.2, pad=.26, ha="center")
     up(C, mx + 117, OY - 15.5, OY - 1, ls=(0, (2.4, 1.8)))
-    T(C, mx + 117, OY - 33, "taught value", size=5.9, ha="center")
+    T(C, mx + 117, OY - 33, "target tokens", size=5.9, ha="center")
     C.ax.plot([mx + 76, X[1] - 1 - 8], [MY + 6, MY + 6], color=K, lw=.9, zorder=4)
 
     # ==== 2: direct evaluation of the saved model: one fact, three ways to ask ========================================================
     x0, w = X[1], PWS[1]
     cx = x0 + w / 2
     stage_title(C, cx, TY, 2, "Direct evaluation")
-    sub(cx, "the saved model, frozen: used in every experiment")
-    lines(x0, w, "the same fact, asked for in three ways", "recall; choice by value or by letter; yes/no verdict")
+    sub(cx, "the same checkpoint, frozen during evaluation")
+    lines(x0, w, "the same fact, asked for in three ways", "scored by exact match, accuracy, balanced accuracy")
     T2 = top_of(MY, MH, 60)
     bad, good = {"hl": PEACH, "weight": "medium"}, {"hl": YELLOW, "weight": "medium"}
-    cols = (("a question", ["\u201c\u2026 what colour was the item?\u201d"], LEAF, "its answer", GREEN, "Recall", 6.6),
-            ("two answers", ["\u201c\u2026 A. ", ("maroon", bad)], BERRY, "value or letter", BLUE, "Choice", 5.9),
-            ("a claim", ["\u201c\u2026 was ", ("maroon", bad), ".\u201d Is this statement true?"], ROSE, "Yes / No", PINK, "Verdict", 6.6))
+    cols = (("a question", ["\u201c\u2026 what colour was the item?\u201d"], LEAF, "written value", GREEN, "Recall", 6.1),
+            ("two answers", ["\u201c\u2026 A. ", ("maroon", bad)], BERRY, "value or label", BLUE, "Choice", 6.1),
+            ("a claim", ["\u201c\u2026 was ", ("maroon", bad), ".\u201d Is this statement true?"], ROSE, "p(Yes) vs p(No)", PINK, "Verification", 5.8))
     for k, (tag, segs, ec, out, fc, name, size) in enumerate(cols):
         c = x0 + 47 + 73 * k
         qcard(C, c - 34, IY - 12, 68, 42, tag, segs, ec, size=5.6)
         if k == 1:                                                                  # the second answer, under the first
             para(C, c - 34 + 5 + 10.6, IY - 12 + 42 - 13.5 - 10.4, ["B. ", ("golden", good), "\u201d"], 400, size=5.6, lead=1.25)
-        tomb(C, c - 30, MY, 60, MH, lines=("saved", "model"), badge="snow", size=6.4, pitch=9.2)
+        tomb(C, c - 30, MY, 60, MH, lines=("same", "model"), badge="snow", size=6.4, pitch=9.2)
         up(C, c, IY + 31, MY - 1)
         up(C, c, T2 + 1, OY - 1)
         pill(C, c - 32, OY, 64, 19, out, fc=fc, size=size)
@@ -512,22 +545,27 @@ def fig_method_acl():
     x0, w = X[2], PWS[2]
     cx = x0 + w / 2
     stage_title(C, cx, TY, 3, "Verification training")
-    sub(cx, "optional second stage, for the transfer test")
-    lines(x0, w, "items about 100 of the 150 people", "the other 50: tested before and after, as in 2")
+    sub(cx, "restarts from the stage-1 checkpoint")
+    lines(x0, w, "100 people, 6 of 8 attributes, 3 passes", "the other 50: tested before and after")
     O.docs(C, x0 + 12, IY + 6, w=14, h=18, fc=YELLOW)
     T(C, x0 + 29, IY - 9, "their stories", size=5.6, ha="center")
     T(C, x0 + 29, IY - 17, "and questions", size=5.6, ha="center")
-    qcard(C, x0 + 58, IY - 12, 132, 42, "a verification item", ["\u201cDuring the event, ", ("Maelle Vostrin", {"weight": "medium"}), " was at the ", ("observatory", bad),
+    qcard(C, x0 + 58, IY - 12, 132, 42, "yes/no and A/B items", ["\u201cDuring the event, ", ("<name>", {"weight": "medium"}), " was at the ", ("observatory", bad),
                                                                ".\u201d Is this statement true?"], ROSE, size=5.9)
     mx = cx - 62
-    tomb(C, mx, MY, 76, MH, lines=("the saved", "model"), badge="flame", pitch=9.4)
+    tomb(C, mx, MY, 76, MH, lines=("stage-1", "checkpoint"), badge="flame", pitch=9.4)
     C.ax.plot([x0 + 23, x0 + 23, mx + 26], [IY + 28, MY - 12, MY - 12], color=K, lw=.9, zorder=4)
     up(C, mx + 26, MY - 12, MY - 1)
     C.ax.plot([x0 + 130, x0 + 130, mx + 50], [IY + 31, MY - 12, MY - 12], color=K, lw=.9, zorder=4)
     up(C, mx + 50, MY - 12, MY - 1)
     up(C, mx + 38, MT + 1, OY - 1)
-    pill(C, mx + 6, OY, 64, 19, "Yes / No", fc=PINK)
-    right(C, mx + 72, mx + 96, OY + 9.5, ls=(0, (2.4, 1.8)))
+    pill(C, mx + 1, OY, 73, 19, "verdict or label", fc=PINK, size=6.1)
+    right(C, mx + 75, mx + 96, OY + 9.5, ls=(0, (2.4, 1.8)))
+    cr = x0 + 120                                                               # the control run: the same passes, recall questions instead
+    C.box(cr, MY, 70, 40, fc=WHITE, ec=LEAF, r=4.5, lw=1.1, z=3, ls=(0, (2.6, 1.6)))
+    C.ax.text(cr + 6, MY + 40, "control run", fontsize=5.7, weight="medium", color=K, va="center", ha="left", zorder=8,
+              bbox=dict(boxstyle="round,pad=0.22,rounding_size=0.5", fc=WHITE, ec=LEAF, lw=.9))
+    para(C, cr + 5, MY + 40 - 13.5, ["recall questions instead of the items below"], 61, size=5.6, lead=1.25)
     lossbox(C, mx + 98, OY, 38, 19)
     O.chip(C, mx + 117, OY - 22, "No", fc=WHITE, ec=K, size=6.2, pad=.26, ha="center")
     up(C, mx + 117, OY - 15.5, OY - 1, ls=(0, (2.4, 1.8)))
@@ -544,7 +582,7 @@ def fig_method_acl():
     t = T(C, x + 8, y, "frozen", size=5.9)
     x += 8 + C.width(t) + 13
     tomb(C, x - 5, y - 4.6, 10, 10.6, lines=())
-    t = T(C, x + 9, y, "the saved model, handed on", size=5.9)
+    t = T(C, x + 9, y, "the stage-1 checkpoint", size=5.9)
     x += 9 + C.width(t) + 13
     for lab, draw in (("stories", lambda xx: O.doc(C, xx - 4, y - 5, 8, 10, fc=YELLOW, ec=K, lw=.5)), ("a question", lambda xx: C.box(xx - 6, y - 4, 12, 8, fc=WHITE, ec=LEAF, r=2, lw=1.0, z=3)),
                       ("two answers shown", lambda xx: C.box(xx - 6, y - 4, 12, 8, fc=WHITE, ec=BERRY, r=2, lw=1.0, z=3)), ("a claim to check", lambda xx: C.box(xx - 6, y - 4, 12, 8, fc=WHITE, ec=ROSE, r=2, lw=1.0, z=3))):
